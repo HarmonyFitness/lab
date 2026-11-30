@@ -2409,3 +2409,36 @@ h2 { letter-spacing: -.025em; }
   .preuves-ligne { flex-direction: column; align-items: flex-start; gap: 2px; margin-top: var(--e-5); }
   .preuves-ligne > span + span::before { content: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Catégories de clubs : pastille lettre + nom (Hugo, 2026-11-30)       */
+/* Le même code que la carte : G et E en rond vide (contour clair puis  */
+/* foncé), P en rond plein. Noir et gris, jamais de couleur. Le nom de  */
+/* la catégorie reste toujours à côté de la lettre.                     */
+/* ------------------------------------------------------------------ */
+.label-cat, .badge-cat { display: inline-flex; align-items: center; gap: 6px; padding: 0; min-height: 0;
+  background: transparent; border: 0; border-radius: 0; color: var(--ink-muted);
+  font-size: var(--t-2); font-weight: 500; letter-spacing: 0; line-height: 20px; white-space: normal; }
+.label-cat--essential, .label-cat--premium, .label-cat--gym,
+.badge-cat--essential, .badge-cat--premium, .badge-cat--gym { background: transparent; border: 0; color: var(--ink-muted); }
+.badge-cat { cursor: pointer; font-family: inherit; text-align: left; }
+.badge-cat:hover { border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pastille-cat { flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--ink); color: var(--ink);
+  font-size: 11px; font-weight: 600; line-height: 1; text-decoration: none; }
+.pastille-cat--gym { border-color: #b5b5b5; color: var(--ink-muted); }
+.pastille-cat--premium { background: var(--ink); color: #fff; }
+.label-cat__ouvre { color: var(--ink-muted); font-weight: 400; }
+h3 .label-cat { font-size: inherit; color: var(--ink); padding: 0; gap: 10px; }
+h3 .pastille-cat { width: 26px; height: 26px; font-size: var(--t-2); }
+/* Hero de la page club : version longue, sur sa ligne. */
+.hero-club__cat { margin: 0 0 var(--e-2); }
+.hero-club__cat .badge-cat { color: var(--ink); font-size: var(--t-3); }
+/* Choix du club : le nom, puis la catégorie et ce qu'elle ouvre, puis l'adresse. */
+.club-ligne__cat { display: block; margin: 4px 0 2px; }
+.club-ligne__meta { display: block; }
+/* Carte des clubs : même code que la pastille. */
+.carte__repere--gym { background: #fff; color: var(--ink-muted); box-shadow: 0 0 0 1px #b5b5b5, 0 1px 4px rgba(0, 0, 0, .2); }
+.carte__repere--essential { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 1px 4px rgba(0, 0, 0, .2); }
+.carte__repere--premium { background: var(--ink); color: #fff; }
+.club-ligne__cat .label-cat { align-items: flex-start; }

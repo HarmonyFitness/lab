@@ -174,6 +174,9 @@ window.DATA = {
   categories: [
     {
       id: 'gym',
+      /* Ce que la catégorie ouvre, en version courte : pastille longue
+         (hero de la page club, choix du club). À valider par Harmony. */
+      ouvre: 'plateau fitness, horaires élargis',
       nom: 'Gym',
       lettre: 'G',
       forme: 'triangle',
@@ -189,6 +192,9 @@ window.DATA = {
     },
     {
       id: 'essential',
+      /* Ce que la catégorie ouvre, en version courte : pastille longue
+         (hero de la page club, choix du club). À valider par Harmony. */
+      ouvre: 'plateau fitness et cours collectifs en salle',
       nom: 'Essential',
       lettre: 'E',
       forme: 'carre',
@@ -204,6 +210,9 @@ window.DATA = {
     },
     {
       id: 'premium',
+      /* Ce que la catégorie ouvre, en version courte : pastille longue
+         (hero de la page club, choix du club). À valider par Harmony. */
+      ouvre: 'plateau fitness, cours collectifs et cours aquatiques',
       nom: 'Premium',
       lettre: 'P',
       forme: 'cercle',

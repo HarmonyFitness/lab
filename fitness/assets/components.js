@@ -804,9 +804,18 @@ window.HF.vues = (function () {
      marqué (Gym gris, Essential bleu clair, Premium bleu de marque). Plus
      de forme (carré, rond, triangle) : on ne dessine pas d'icône pour
      une catégorie. Le mot porte le sens, la couleur ne dit rien seule. */
-  function labelCat(cat, texteLabel) {
-    return '<span class="label-cat label-cat--' + cat.id + '">' +
-      esc(texteLabel || ('Club ' + cat.nom)) + '</span>';
+  /* Catégorie de club (Hugo, 2026-11-30) : la pastille lettre de la carte
+     (G, E, P ; Premium plein) et le nom, sans « Club » quand le nom du
+     club est à côté. Noir et gris, jamais de couleur. opts.long ajoute ce
+     que la catégorie ouvre, là où l'on choisit un club. */
+  function pastilleCat(cat) {
+    return '<span class="pastille-cat pastille-cat--' + cat.id + '" aria-hidden="true">' + esc(cat.lettre) + '</span>';
+  }
+  function labelCat(cat, texteLabel, long) {
+    return '<span class="label-cat label-cat--' + cat.id + '">' + pastilleCat(cat) +
+      '<span>' + esc(texteLabel || cat.nom) +
+      (long && cat.ouvre ? '<span class="label-cat__ouvre"> · ' + esc(cat.ouvre) + '</span>' : '') +
+      '</span></span>';
   }
   /* Gardé pour les appels existants : ne dessine plus rien. */
   function forme() { return ''; }
@@ -1156,7 +1165,9 @@ window.HF.vues = (function () {
     return '<span data-spec="B.3 > Catégories de clubs > Règles d\'affichage">' +
       '<button type="button" class="badge-cat badge-cat--' + cat.id + '" data-act="panneau-cat" data-id="' + cle + '"' +
       ' aria-expanded="' + (o.ouvert ? 'true' : 'false') + '">' +
-      'Club ' + esc(cat.nom) + '</button>' +
+      pastilleCat(cat) + '<span>' + (o.long ? 'Club ' : '') + esc(cat.nom) +
+      (o.long && cat.ouvre ? '<span class="label-cat__ouvre"> · ' + esc(cat.ouvre) + '</span>' : '') +
+      '</span></button>' +
       (o.sansLigne ? '' : ' <span class="ligne-acces">' + esc(cat.ligneAcces) + '</span>') +
       (o.ouvert ? panneauCategorie(idCat) : '') + '</span>';
   }
@@ -1181,7 +1192,7 @@ window.HF.vues = (function () {
          cartes produit. */
       '<div class="grille grille--3">' + D.categories.map(function (cat) {
         return '<div class="colonne">' +
-          '<h3>' + labelCat(cat) + '</h3>' +
+          '<h3>' + labelCat(cat, 'Club ' + cat.nom) + '</h3>' +
           '<p>' + esc(cat.promesse) + aValider(cat.promesseAValider) + '</p>' +
           (o.court ? '' : '<ul>' + cat.socle.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>') +
           '<p class="ligne-acces">' + esc(cat.ligneAcces) + '</p>' +
@@ -1273,8 +1284,9 @@ window.HF.vues = (function () {
               ' href="?club=' + c.id + '"' +
               ' data-act="choisir-club" data-id="' + c.id + '"' +
               ' data-survol="' + c.id + '">' +
-              '<span><span class="club-ligne__nom">' + esc(c.nom) + '</span> ' + labelCat(cat) +
-              '<span class="club-ligne__meta"><br>' +
+              '<span><span class="club-ligne__nom">' + esc(c.nom) + '</span>' +
+              '<span class="club-ligne__cat">' + labelCat(cat, null, true) + '</span>' +
+              '<span class="club-ligne__meta">' +
               esc(H.adresseClub(c)) + '</span></span></a>';
           }).join('');
       }).join('') +
