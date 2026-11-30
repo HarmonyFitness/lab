@@ -2,7 +2,7 @@
 
 > Source : Notion, "Annexe A – Spécifications des composants partagés"
 > (Livrables / Cahier des charges : Refonte digitale Harmony Groupe).
-> Miroir du 2026-10-01. **Notion fait foi.** Ce fichier en est une copie,
+> Miroir du 2026-11-30. **Notion fait foi.** Ce fichier en est une copie,
 > tenue à jour en même temps que la page Notion : toute décision se reporte
 > dans les deux, jamais dans un seul.
 
@@ -45,7 +45,7 @@ Ce tableau recense les composants mutualisés entre plusieurs sites. La colonne 
 | Composant | Rôle métier | Sites concernés | Interactivité | Complexité |
 |---|---|---|---|---|
 | Header groupe (barre inter-sites) | Circulation entre les 5 univers de l'écosystème. Porte aussi, à droite, le lien « Espace membre », commun aux cinq sites | TOUS | Interactif | M |
-| Header verticale | Navigation propre à chaque site (4 à 5 entrées), menus déroulants pour les sous-rubriques (trois niveaux), burger en accordéon sur mobile | TOUS | Interactif | M |
+| Header verticale | Navigation propre à chaque site (4 à 5 entrées alignées à gauche après le logo), menus déroulants pour les sous-rubriques (trois niveaux), une entrée à un seul lien sans menu, burger en accordéon sur mobile. Pendant une campagne, la barre promo s'affiche au-dessus | TOUS | Interactif | M |
 | Footer commun | Liens Besoin d'aide, Espace membre, Actualités, mentions légales, confidentialité, lien vers le formulaire de contact. Aucune adresse e-mail affichée : un e-mail ne se compte pas, ne présélectionne pas le club et ne se dispatche pas | TOUS | Statique | S |
 | Sélecteur de langue | Bascule entre FR / DE / EN (voir section 9) | TOUS | Interactif | S |
 
@@ -72,7 +72,7 @@ Ce tableau recense les composants mutualisés entre plusieurs sites. La colonne 
 
 | Composant | Rôle métier | Sites concernés | Interactivité | Complexité |
 |---|---|---|---|---|
-| Carte géographique | FIT : 10 clubs, un seul composant pour /clubs, /tarifs et l'offre du moment. Repères distingués par catégorie (couleur du label et lettre, pas seulement la couleur), chargement à la demande, compatible avec le consentement cookies, plein écran sur mobile. AQ : 3 bassins. Marqueurs aux couleurs Harmony | FIT, AQ | Interactif | M |
+| Carte géographique | FIT : 10 clubs, un seul composant pour /clubs, /tarifs et l'offre du moment. Repères distingués par catégorie (lettre G, E, P : rond vide ou plein, même code que la pastille catégorie partout sur le site), chargement à la demande, compatible avec le consentement cookies, plein écran sur mobile. AQ : 3 bassins. Marqueurs aux couleurs Harmony | FIT, AQ | Interactif | M |
 | Filtres multi-critères | FIT : cours par formule, club, objectif, intensité et format, plus une recherche par nom ; le filtre formule commande la liste des clubs, et l'accès aux cours est cumulatif. AQ : cours par bassin. Coaching : coachs par club / spécialité | FIT, AQ | Interactif | M |
 | Grille filtrable de professionnels | Coachs, instructeurs, moniteurs saisis une fois dans le CMS, filtrables par lieu et spécialité | FIT, MAA, AQ | Interactif | M |
 | Planning des cours collectifs | Planning de la semaine lu dans Echino (Hugo, 2026-10-23). Les sept jours à l'horizontale, aujourd'hui choisi par défaut, les cours du jour en dessous, les uns sous les autres. Même composant sur ordinateur et sur mobile. Navigation par semaine | FIT | Interactif | M |

@@ -2,7 +2,7 @@
 
 > Source : Notion, "7. Modèle de contenu et back-office"
 > (Livrables / Cahier des charges : Refonte digitale Harmony Groupe).
-> Miroir du 2026-10-01. **Notion fait foi.** Ce fichier en est une copie,
+> Miroir du 2026-11-30. **Notion fait foi.** Ce fichier en est une copie,
 > tenue à jour en même temps que la page Notion : toute décision se reporte
 > dans les deux, jamais dans un seul.
 
@@ -98,10 +98,11 @@ Les templates définis en 7.1 sont alimentés par les collections suivantes. Cha
 
 **Note.** Cette liste est indicative et pourra être affinée en phase de conception. Certaines collections peuvent être fusionnées ou décomposées selon les recommandations du développeur.
 
-**Trois collections de plus, mises au jour par les prototypes.**
+**Quatre collections de plus, mises au jour par les prototypes.**
 
 - **Séance** (FIT) : un créneau du planning type, avec son cours, son club, son jour, son heure, sa durée et son coach. C'est une collection à part entière et pas un champ de Cours, parce que presque tout s'en déduit : les clubs où un cours est donné, les Small Group Training d'un club, le nombre de cours qu'une formule ouvre, le caractère Extra club par club. Saisie au CMS pour la mise en ligne, remplaçable par l'API Echino ensuite sans refonte du composant (principe de découplage, section 8.2).
 - **Promotion** (FIT, MAA) : une remise appliquée à des produits qui existent déjà, à ne pas confondre avec une offre, qui est un produit (voir 6.2). Champs : nom, dates de validité, remise en pourcentage **ou** en montant, produits visés, engagements concernés. Le prix remisé est calculé, jamais saisi. Sans cette collection, une remise de saison obligerait à dupliquer chaque produit.
+- **Campagne** (FIT, MAA, ajoutée le 2026-11-30 avec le gabarit de landing d'offre) : une offre de l'année telle qu'on la vend (222, 888, -250). Champs : nom, type (promo chiffre ou remise), badge, couleur et couleur du texte, dates d'ouverture et de fin, textes du hero, formules (produit, durée, prix, prix avant remise, mention de paiement, inclusions), choix du club requis ou non, conditions, FAQ. Elle pointe vers des produits (offre dédiée) ou vers une Promotion (remise). Une même fiche nourrit la landing, la barre promo et le bloc offre du moment de l'accueil.
 - **Soin** (FIT, ajoutée le 2026-10-28 avec la page Massage et physiothérapie) : un soin proposé en club par un praticien externe. Champs : nom, types (massage sportif, relaxant, ciblé), praticien ou partenaire, outil et lien de réservation (facultatif : la physio n'en a pas aujourd'hui), remboursement, tarifs et durées. Les clubs ne se saisissent pas sur le soin : c'est un champ « soins » de la fiche Club, comme les équipements, et la page en déduit où chaque soin est proposé.
 
 ## 7.3 Champs et structure de chaque collection
