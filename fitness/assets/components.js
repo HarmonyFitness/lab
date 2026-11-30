@@ -2761,8 +2761,11 @@ Object.assign(window.HF.vues, (function () {
          avec sa ligne Extra, pour ne pas le faire passer pour inclus. */
       carte('Photo : un cours collectif en salle, énergie du groupe', 'En groupe', cours,
         '<p><strong>Cours collectifs</strong></p><p>L\'énergie du groupe pour aller plus loin.</p><p class="mention">' + cours.inclus + '</p>' +
-        '<p style="margin-top:8px"><a class="lien-texte" href="' + sgt.href + '">Small Group Training</a></p>' +
-        '<p class="mention">' + sgt.inclus + '</p>',
+        /* Le Small Group Training en une mention (2026-11-30) : en deux
+           paragraphes, il allongeait la carte et creusait un vide dans les
+           trois autres. */
+        '<p class="mention">Aussi en <a class="lien-texte" href="' + sgt.href + '">Small Group Training</a> : ' +
+        sgt.inclus.charAt(0).toLowerCase() + sgt.inclus.slice(1) + '.</p>',
         'Découvrir les cours') +
       carte('Photo : une membre en cours d\'aquagym, souriante', 'Dans l\'eau',
         { href: H.lienFamille(aqua, b) },

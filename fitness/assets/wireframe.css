@@ -2238,12 +2238,17 @@ h2 { letter-spacing: -.025em; }
   border-radius: 0; padding: var(--e-5) 0; margin-bottom: 0; }
 .extra:first-of-type { border-top: 1px solid var(--line); }
 .extra__inclus { color: var(--ink); background: var(--surface-tint); }
-/* Les quatre façons de s'entraîner : des colonnes, pas des cartes. Le
-   vide sous un texte court redevient du blanc, pas une boîte vide. */
-.modes .produit { background: transparent; border: 0; padding: 0; }
-.modes .produit__photo { margin: 0 0 var(--e-4); }
-.modes .produit__photo .img { border-radius: var(--rayon); }
-.modes .produit .carte__action { padding-top: var(--e-3); }
+/* Les quatre façons de s'entraîner : des cartes blanches à contour fin
+   (Hugo, 2026-11-30 : en colonnes ouvertes, « les éléments volent »). La
+   photo va d'un bord à l'autre, le lien ferme la carte, aligné d'une
+   carte à l'autre. */
+.modes .produit { background: var(--surface); border: 1px solid var(--line-bloc); border-radius: var(--rayon);
+  padding: 0 var(--e-5) var(--e-5); overflow: hidden; }
+.modes .produit__photo { margin: 0 calc(-1 * var(--e-5)) var(--e-5); }
+.modes .produit__photo .img { border-radius: 0; aspect-ratio: 4 / 3; min-height: 0; }
+.modes .produit .titre-carte { margin-bottom: var(--e-1); }
+.modes .produit .carte__action { margin-top: auto; padding-top: var(--e-5); }
+.modes .produit--lien:hover { border-color: var(--line-bloc-survol); }
 
 /* 2. Des titres qui portent la page. */
 .h-display { font-size: 80px; line-height: 80px; letter-spacing: -.04em; }
@@ -2264,7 +2269,6 @@ h2 { letter-spacing: -.025em; }
 /* 4. Le bleu ne sert qu'à agir : boutons, liens du texte, état choisi. */
 .btn--tertiaire::after { color: inherit; }
 .coach__photo { color: var(--ink); border: 1px solid var(--line-bloc); }
-.modes .produit .carte__action { margin-top: var(--e-3); }
 .apercu-clubs__categories .lien-texte { display: inline-block; }
 /* Page club : le H1 des pages intérieures (44 px), le grand titre reste
    réservé à l'accueil. */
