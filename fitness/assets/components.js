@@ -2531,6 +2531,51 @@ Object.assign(window.HF.vues, (function () {
       'sport/cours-collectifs/">Tous les cours</a></p></section>';
   }
 
+  /* Cartes par objectif : composant partagé (annexe A), un seul dessin pour
+     l'accueil et la page club (Hugo, 2026-11-30, « une cohérence sur tout
+     le site »). Le nombre de cours en grand tient lieu de visuel, puis le
+     nom de l'objectif. Les objectifs viennent des données, le composant ne
+     sait rien de Fitness : une autre verticale le prend avec son propre
+     référentiel. Deux modes :
+     - apercu (défaut, accueil) : trois exemples ; la carte entière mène à
+       la section de l'objectif dans le hub (carte cliquable, bouton
+       tertiaire qui le montre). Défile à l'horizontale sur mobile.
+     - liste (page club) : tous les cours en liens, avec intensité et
+       format en tags, et le nombre de séances seulement au-delà d'une par
+       semaine (« 1 par semaine » partout ne distinguait rien). La carte
+       contient des liens, elle n'est donc pas cliquable en entier : c'est un
+       .bloc, et un vrai lien en pied mène à la section du hub. Empilée sur
+       mobile : B.3 veut cette liste indexable, jamais en slider.
+     o.lienObjectif(objectif) : adresse de la section de l'objectif.
+     o.lienCours(cours) et o.seances(cours) : mode liste seulement. */
+  function cartesObjectif(groupes, o) {
+    var liste = o.mode === 'liste';
+    return '<div class="grille grille--3 ' + (liste ? 'objectifs-liste' : 'defile-mobile') + '">' +
+      groupes.map(function (g) {
+        var nombre = '<p class="objectif-carte__nombre">' + g.cours.length + ' <span>cours</span></p>';
+        var href = o.lienObjectif(g.objectif);
+        if (!liste) {
+          var noms = g.cours.slice(0, 3).map(function (c) { return c.nom; });
+          /* Cartes texte, sans photo (Hugo, 2026-10-28) : six photos
+             distinctes pour des objectifs abstraits se produisent mal. */
+          return '<div class="produit produit--lien objectif-carte">' + nombre +
+            '<h3 class="titre-carte"><a href="' + href + '">' + esc(g.objectif.nom) + '</a></h3>' +
+            '<p class="mention">' + esc(noms.join(', ')) +
+            (g.cours.length > 3 ? '…' : '') + '</p>' + V.actionCarte('Voir les cours') + '</div>';
+        }
+        return '<div class="bloc objectif-carte objectif-carte--liste">' + nombre +
+          '<h3 class="titre-carte">' + esc(g.objectif.nom) + H.aValider(g.aValider) + '</h3>' +
+          '<ul class="objectif-carte__cours">' + g.cours.map(function (co) {
+            var n = o.seances ? o.seances(co) : 0;
+            return '<li><a class="lien-texte" href="' + o.lienCours(co) + '">' + esc(co.nom) + '</a>' +
+              (n > 1 ? ' <span class="objectif-carte__freq">' + n + ' par semaine</span>' : '') +
+              V.attributsCours(co, { sansObjectif: true, sansSecondaire: true }) + '</li>';
+          }).join('') + '</ul>' +
+          '<p class="carte__action"><a class="btn btn--tertiaire btn--petit" href="' + href + '">' +
+          'Tous les cours de cet objectif</a></p></div>';
+      }).join('') + '</div>';
+  }
+
   /* Les cours collectifs sur l'accueil : une entrée par objectif, pas une
      sélection de cours (Hugo, 2026-10-23). On arrive avec un but (se
      dépenser, se détendre…), pas avec un nom de cours en tête. Chaque
@@ -2558,19 +2603,8 @@ Object.assign(window.HF.vues, (function () {
       /* Relecture du 2026-10-28 : le nombre est dans la preuve du hero et
          l'eau a sa carte plus haut ; l'intro dit seulement le rangement. */
       '<p class="bloc__intro">Tous nos cours collectifs, rangés par ce que vous venez chercher.</p>' +
-      '<div class="grille grille--3 defile-mobile">' + groupes.map(function (g) {
-        var noms = g.cours.slice(0, 3).map(function (c) { return c.nom; });
-        /* Cartes texte, sans photo (Hugo, 2026-10-28) : six photos
-           distinctes pour des objectifs abstraits se produisent mal, et le
-           bloc répétait la grille de photos du manifeste juste au-dessus.
-           Le contenu fait le visuel : le nombre de cours en grand. */
-        return '<div class="produit produit--lien objectif-carte">' +
-          '<p class="objectif-carte__nombre">' + g.cours.length + ' <span>cours</span></p>' +
-          '<h3 class="titre-carte"><a href="' + b + 'sport/cours-collectifs/#objectif-' + g.objectif.id + '">' +
-          esc(g.objectif.nom) + '</a></h3>' +
-          '<p class="mention">' + esc(noms.join(', ')) +
-          (g.cours.length > 3 ? '…' : '') + '</p>' + V.actionCarte('Voir les cours') + '</div>';
-      }).join('') + '</div>' +
+      cartesObjectif(groupes, { lienObjectif: function (o) {
+        return b + 'sport/cours-collectifs/#objectif-' + o.id; } }) +
       '<p class="bloc__action"><a class="lien-texte" href="' + b +
       'sport/cours-collectifs/">Voir tous les cours et le planning</a></p></section>';
   }
@@ -2748,6 +2782,7 @@ Object.assign(window.HF.vues, (function () {
     pourquoiHarmony: pourquoiHarmony, apercuClubs: apercuClubs, teaserOffre: teaserOffre,
     teaserTarifs: teaserTarifs, coursEnAvant: coursEnAvant, teaserBienEtre: teaserBienEtre,
     piliersSport: piliersSport, sportEnAvant: sportEnAvant, objectifsCours: objectifsCours,
+    cartesObjectif: cartesObjectif,
     blocPrix: blocPrix, ligneRemise: ligneRemise, annoncePromo: annoncePromo,
     infoClubs: infoClubs,
     ligneRemiseAilleurs: ligneRemiseAilleurs,
@@ -3209,27 +3244,24 @@ Object.assign(window.HF.vues, (function () {
   }
 
   /* B.3 > Trame de la page club > 5. Texte stable et indexable : c'est lui
-     qui capte "[cours] [commune]". Une ligne par objectif, les cours en
-     liens à la suite, avec leur nombre de séances par semaine compté sur le
-     planning (Hugo, 2026-10-28) : la liste à puces redisait le planning sans
-     rien apprendre de plus, et prenait 700 px sur mobile. */
-  function coursDuClub(c) {
+     qui capte "[cours] [commune]". Les cartes par objectif de l'accueil, en
+     mode liste (Hugo, 2026-11-30) : la ligne par objectif du 2026-10-28 se
+     lisait comme un plan du site. Chaque cours reste un lien, avec son
+     intensité et son format, et son nombre de séances par semaine compté
+     sur le planning quand il y en a plus d'une. */
+  function coursDuClub(c, base) {
+    var b = base === undefined ? '../../' : base;
     var groupes = R.coursParObjectif(c.id);
     if (!groupes.length) return '';
     var seances = R.seancesDuClub(c.id);
-    function parSemaine(co) {
-      var n = seances.filter(function (s) { return s.cours === co.id; }).length;
-      return n === 1 ? '1 par semaine' : n + ' par semaine';
-    }
     return '<section data-spec="B.3 > Trame de la page club > 5">' +
       '<h2>Les cours de ' + esc(c.nom) + '</h2>' +
-      '<dl class="cours-club">' + groupes.map(function (g) {
-        return '<div class="cours-club__ligne"><dt>' + esc(g.objectif.nom) + H.aValider(g.aValider) + '</dt>' +
-          '<dd>' + g.cours.map(function (co) {
-            return '<span class="cours-club__cours"><a href="' + H.lienCours(co, '../../') + '">' + esc(co.nom) +
-              '</a> <span class="cours-club__freq">' + parSemaine(co) + '</span></span>';
-          }).join('') + '</dd></div>';
-      }).join('') + '</dl></section>';
+      V.cartesObjectif(groupes, {
+        mode: 'liste',
+        lienObjectif: function (o) { return b + 'sport/cours-collectifs/#objectif-' + o.id; },
+        lienCours: function (co) { return H.lienCours(co, b); },
+        seances: function (co) { return seances.filter(function (s) { return s.cours === co.id; }).length; }
+      }) + '</section>';
   }
 
   /* B.3 > Trame de la page club > 6. Partie extras masquée si le club n'en a pas. */
@@ -3699,7 +3731,7 @@ Object.assign(window.HF.vues, (function () {
        ligne et passe seul à la ligne suivante quand il ne tient pas. */
     if (nomIntensite(co.intensite)) tags.push({ texte: nomIntensite(co.intensite) });
     if (nomFormat(co.format)) tags.push({ texte: nomFormat(co.format) });
-    if (co.objectifSecondaire) {
+    if (co.objectifSecondaire && !o.sansSecondaire) {
       tags.push({ texte: 'aussi ' + nomObjectif(co.objectifSecondaire).toLowerCase(),
                   classe: ' tag--secondaire' });
     }

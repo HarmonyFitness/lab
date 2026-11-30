@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Composants partagés · Lab Harmony Fitness</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30a">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30b">
 </head>
 <body>
 
@@ -311,6 +311,8 @@
     <div x-html="HF.vues.teaserOffre(etat, '../')" style="margin-top:20px"></div>
     <div x-html="HF.vues.apercuClubs(etat, '../')" style="margin-top:20px"></div>
     <div x-html="HF.vues.objectifsCours('../')" style="margin-top:20px"></div>
+    <p class="mention" style="margin-top:20px">Cartes par objectif, composant partagé (<code>cartesObjectif</code>, 2026-11-30) : ci-dessus en aperçu (accueil, carte cliquable, défile sur mobile), ci-dessous en liste (page club, Genève · La Praille : tous les cours en liens, intensité et format en tags, séances seulement au-delà d'une par semaine, empilé sur mobile).</p>
+    <div x-html="HF.vues.coursDuClub(HF.data.clubs.filter(function (c) { return c.id === 'geneve-la-praille'; })[0], '../')"></div>
     <div x-html="HF.vues.teaserBienEtre('../')" style="margin-top:20px"></div>
     <p class="mention" style="margin-top:20px">« Pourquoi Harmony » : sur la landing de campagne seulement depuis le 2026-10-28.</p>
     <div x-html="HF.vues.pourquoiHarmony()"></div>
@@ -342,10 +344,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-11-30a"></script>
+<script src="../data/data.js?v=2026-11-30b"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../data/google.js?v=2026-11-30a&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-11-30a"></script>
+<script>document.write('<script src="../data/google.js?v=2026-11-30b&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-11-30b"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('galerie', function () {
@@ -387,7 +389,7 @@ document.addEventListener('alpine:init', function () {
 });
 </script>
 <!-- Alpine 3.14.1, copie locale : les wireframes s'ouvrent sans serveur et sans réseau. -->
-<script defer src="../assets/alpine.min.js?v=2026-11-30a"></script>
+<script defer src="../assets/alpine.min.js?v=2026-11-30b"></script>
 
 </body>
 </html>
