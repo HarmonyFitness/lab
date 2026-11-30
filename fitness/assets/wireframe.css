@@ -2251,7 +2251,7 @@ h2 { letter-spacing: -.025em; }
 .modes .produit--lien:hover { border-color: var(--line-bloc-survol); }
 
 /* 2. Des titres qui portent la page. */
-.h-display { font-size: 80px; line-height: 80px; letter-spacing: -.04em; }
+.h-display { font-size: 64px; line-height: 66px; letter-spacing: -.035em; }
 /* Les autres H1 gardent leur taille (Hugo, 2026-11-30) : seul l'accueil
    prend le grand titre. */
 @media (max-width: 760px) {
