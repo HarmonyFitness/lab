@@ -2824,3 +2824,23 @@ body:has(.barre-promo) .hero-plein { --haut-entetes: 145px; }
 /* Nom de l'objectif en bleu de la verticale (Hugo, 2026-11-30), accueil
    et page club : il porte la couleur, le nombre reste en anthracite. */
 .objectif-carte .titre-carte, .objectif-carte .titre-carte a { color: var(--accent); }
+/* Page club : équipements et bien-être côte à côte, photo en haut de
+   chaque carte (Hugo, 2026-11-30 : couchés l'un sous l'autre, ils
+   laissaient de grands vides). Seul, un bloc garde sa forme couchée. */
+@media (min-width: 1100px) {
+  .club-duo:not(:has(> div:empty)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5); align-items: stretch; }
+  .club-duo:not(:has(> div:empty)) > div, .club-duo:not(:has(> div:empty)) > div > * { height: 100%; }
+  .club-duo:not(:has(> div:empty)) .bloc--couche { height: 100%; grid-template-columns: 1fr; gap: var(--e-5); align-content: start; align-items: start; padding: var(--e-5); }
+  .club-duo:not(:has(> div:empty)) .bloc--couche > :not(.bloc--couche__texte) { order: -1; }
+  .club-duo:not(:has(> div:empty)) .bloc--couche .img { aspect-ratio: 16 / 9; }
+  .club-duo:not(:has(> div:empty)) .titre-section { font-size: var(--t-6); line-height: 1.2; }
+}
+/* Carte coach : prénom et spécialités à côté de la photo, la présentation
+   dessous, sur toute la largeur de la carte (Hugo, 2026-11-30). */
+.coach { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--e-4); row-gap: 6px; align-items: center; }
+.coach__photo { grid-row: 1 / span 2; }
+.coach__corps { display: contents; }
+.coach__prenom { grid-column: 2; align-self: end; }
+.coach__badges { grid-column: 2; align-self: start; }
+.coach__bio { grid-column: 1 / -1; margin-top: var(--e-2); }
+.coach { align-content: start; }
