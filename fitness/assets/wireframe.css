@@ -2444,19 +2444,46 @@ h3 .pastille-cat { width: 26px; height: 26px; font-size: var(--t-2); }
 .club-ligne__cat .label-cat { align-items: flex-start; }
 
 /* ------------------------------------------------------------------ */
-/* Revue du header (Hugo, 2026-11-30)                                   */
-/* Le header est noir et blanc : rubrique active et « Séance d'essai »  */
-/* en anthracite, le bleu reste aux boutons de la page. Menus           */
-/* déroulants au style des blocs : contour fin, ombre légère.           */
+/* Header (Hugo, 2026-11-30, sur le modèle de webflow.com : « fais pas  */
+/* tout blanc non plus »). Rubrique active en bleu, soulignée au ras du */
+/* header ; « S'abonner » en bouton plein bleu ; « Séance d'essai » en  */
+/* lien anthracite. Menus en panneau gris pleine largeur, grands liens  */
+/* en colonnes, sans ombre.                                             */
 /* ------------------------------------------------------------------ */
-.nav-rub__lien[aria-current] { color: var(--ink); text-decoration-color: var(--ink); }
+@media (min-width: 761px) { .entete__inner { padding-top: 0; padding-bottom: 0; min-height: 74px; } }
+.entete__nav { align-self: stretch; }
+.nav-rub { position: static; align-self: stretch; }
+.nav-rub__lien { align-self: stretch; display: flex; align-items: center; border-radius: 0; }
+.nav-rub__lien:hover { text-decoration: none; box-shadow: inset 0 -2px 0 var(--line-strong); }
+.nav-rub__lien[aria-current] { color: var(--accent); text-decoration: none; box-shadow: inset 0 -2px 0 var(--accent); }
 .nav-rub--simple .nav-rub__lien { padding-right: 14px; }
 .entete__essai { color: var(--ink); font-weight: 500; }
 .entete__essai:hover { color: var(--ink); background: var(--surface-tint); }
-.nav-rub__boite { border: 1px solid var(--line-bloc); box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
-.nav-rub__tous { color: var(--ink); }
-.nav-rub__tous::after { content: " →"; }
-.burger__rub > summary[aria-current] { color: var(--ink); }
+.btn.btn--entete { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.btn--entete:hover { background: var(--accent-fonce); border-color: var(--accent-fonce); color: #fff; }
+.nav-rub__panneau { left: 0; right: 0; top: 100%; transform: none; padding-top: 0;
+  background: var(--surface-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nav-rub__boite { max-width: var(--large); min-width: 0; margin: 0 auto; padding: var(--e-7) var(--gouttiere);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2) var(--e-6);
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.nav-rub--large .nav-rub__boite { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nav-rub:not(.nav-rub--large) .nav-rub__groupe { grid-column: 1 / -1; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--e-6); }
+.nav-rub__groupe a { font-size: var(--t-5); line-height: 30px; padding: 5px 0; white-space: normal; }
+.nav-rub__titre { font-size: var(--t-3); font-weight: 500; color: var(--ink-muted); margin: 0 0 var(--e-2); }
+.nav-rub__tous { margin-top: var(--e-4); padding-top: var(--e-4); border-top-color: var(--line-bloc);
+  color: var(--ink); font-size: var(--t-3); }
+.nav-rub__tous::after { content: " →"; color: var(--accent); }
+.burger__rub > summary[aria-current] { color: var(--accent); }
 .burger__rub--lien { display: flex; align-items: center; padding: var(--e-4) 0; font-size: var(--t-4); font-weight: 500;
   color: var(--ink); text-decoration: none; }
-.burger__rub--lien[aria-current] { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.burger__rub--lien[aria-current] { color: var(--accent); font-weight: 600; }
+/* Menu aligné à gauche, juste après le logo (Hugo, 2026-11-30 : « la
+   lecture du header est meilleure ») : remplace le menu centré du
+   2026-10-23. Les actions restent à droite. */
+@media (min-width: 761px) {
+  .entete__inner { grid-template-columns: auto 1fr auto; }
+  .entete__nav { justify-self: start; }
+}
+@media (min-width: 1041px) { .entete__inner { column-gap: var(--e-8); } }
+.nav-rub__lien { white-space: nowrap; }
