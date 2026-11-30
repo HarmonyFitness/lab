@@ -2176,10 +2176,14 @@ h2 { letter-spacing: -.025em; }
 
 /* Bandeau essai : le bloc noir de la page, bouton à la couleur de la verticale. */
 /* Le bloc fort : un anthracite, pas un noir pur (Hugo, 2026-11-30). */
-.cta-essai { background: #222222; }
-.cta-essai .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
-.cta-essai .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
-.cta-essai p { color: rgba(255, 255, 255, .72); }
+/* Bandeau d'essai et bloc de fin des landings sur la couleur de la
+   verticale (Hugo, 2026-11-30), bouton blanc : le seul aplat de couleur
+   de la page. */
+.cta-essai { background: var(--accent); }
+.cta-essai .btn { background: #fff; border-color: #fff; color: var(--accent-fonce); }
+.cta-essai .btn:hover { background: rgba(255, 255, 255, .88); border-color: transparent; color: var(--accent-fonce); }
+.cta-essai p { color: rgba(255, 255, 255, .88); }
+.cta-essai .decompte__case { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); }
 
 /* Hero de l'accueil : voile noir neutre, plus de bleu ardoise. */
 .hero-accueil__photo .img { background: #4a4a4a; }

@@ -53,7 +53,7 @@ Cours collectifs : 2 templates seulement, le hub et le gabarit cours. On maquett
   - **Le bleu ne sert qu'à agir** : boutons principaux, liens dans le texte, état choisi. Flèches des liens tertiaires et initiales des coachs en anthracite.
   - **Bloc = fond gris clair + contour fin**, coins à 8 px, sans ombre ; au survol, le contour fonce. Seuls les objets qu'on clique sont des blocs (club, article, coach, objectif). Les listes (formules de l'accueil, Extras) sont des lignes sur fond blanc séparées par des filets. Les quatre façons de s'entraîner de l'accueil sont des colonnes ouvertes.
   - **Boutons à coins nets** (6 px), plus de pilule. Secondaire blanc à contour gris, texte anthracite.
-  - **Un seul bloc fort par page : le bandeau essai en anthracite #222**, bouton bleu. Le pied de page passe en blanc, filet au-dessus.
+  - **Un seul bloc fort par page : le bandeau essai sur la couleur de la verticale** (Hugo, 2026-11-30, d'abord en anthracite #222), bouton blanc ; même composant pour le bloc de fin des landings d'offre. Le pied de page passe en blanc, filet au-dessus.
   - **Titres en Instrument Sans gras (600) et serrés**, H2 compris. Le grand titre (80 px, 44 sur mobile) est réservé à l'accueil ; les autres H1, page club comprise, passent à 56 px (40 sur mobile), entre-deux choisi par Hugo entre 44 (trop petit) et 64 (trop gros).
   - **Catégories** : le nom du club passe devant le badge. Premium sur fond gris clair, Essential en contour gris foncé, Gym en contour clair, texte anthracite.
   - Le violet des offres reste, en attendant une décision.
