@@ -47,8 +47,10 @@
          demander des coordonnées, et à plus forte raison quand c'est payant.
          Déroulé donné par le client le 2026-09-16. -->
     <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Comment ça se passe</h2>
-      <ol class="etapes" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Comment ça se passe</h2>
+        <p class="entete-section__intro">De votre demande à votre première séance, en quelques étapes.</p></div></div>
+      <ol class="etapes">
         <template x-for="e in deroule" :key="e.titre">
           <li>
             <div>
@@ -70,7 +72,9 @@
          ici la question est « lequel est près de chez moi », pas « lequel me
          concerne », donc la carte, pas un menu déroulant. -->
     <section id="demande" data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Demander à être rappelé</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Demander à être rappelé</h2>
+        <p class="entete-section__intro">Laissez vos coordonnées, le club vous rappelle pour fixer le jour de votre essai.</p></div></div>
 
       <!-- La condition tarifaire ouvre la demande, elle ne la termine pas :
            une condition qu'on découvre après avoir tout rempli est une
@@ -191,14 +195,18 @@
 
     <!-- ====================================================== BLOC 4 -->
     <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Ils ont commencé comme ça</h2>
-      <div style="margin-top:12px" x-html="HF.vues.temoignages(3)"></div>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Ils ont commencé comme ça</h2>
+        <p class="entete-section__intro">Des membres racontent leurs débuts au club.</p></div></div>
+      <div x-html="HF.vues.temoignages(3)"></div>
     </section>
 
     <!-- ====================================================== BLOC 5 -->
     <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Bon à savoir</h2>
+        <p class="entete-section__intro">Ce qu'il faut prévoir avant de venir.</p></div></div>
+      <div class="grille grille--3">
         <template x-for="r in reassurance" :key="r.titre">
           <div class="bloc">
             <h3 x-text="r.titre"></h3>

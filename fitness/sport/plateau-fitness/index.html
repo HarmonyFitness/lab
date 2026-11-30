@@ -24,7 +24,9 @@
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
-      <h2>Les zones du plateau</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Les zones du plateau</h2>
+        <p class="entete-section__intro">Comment le plateau est organisé, zone par zone.</p></div></div>
       <div class="grille grille--2">
         <template x-for="z in zones" :key="z.nom">
           <div class="bloc">
@@ -39,9 +41,9 @@
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
-      <h2>Le plateau dans chaque club</h2>
-      <p>Le détail du matériel se lit sur la page de chaque club, dans le bloc
-         Équipements.</p>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Le plateau dans chaque club</h2>
+        <p class="entete-section__intro">Le détail du matériel se lit sur la page de chaque club, dans le bloc Équipements.</p></div></div>
       <div class="grille grille--3">
         <template x-for="c in HF.data.clubs.slice(0, 3)" :key="c.id">
           <div x-html="HF.vues.carteClub(c, etat, { base: '../../' })"></div>

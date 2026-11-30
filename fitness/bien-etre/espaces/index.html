@@ -39,8 +39,10 @@
     <!-- Un bloc par espace, avec le nombre de clubs qui l'ont : c'est
          l'information qu'on cherche ici, autant la donner sur la carte. -->
     <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>Nos espaces</h2>
-      <div class="grille grille--cartes" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Nos espaces</h2>
+        <p class="entete-section__intro">Ce que chaque espace vous apporte, et comment en profiter.</p></div></div>
+      <div class="grille grille--cartes">
         <template x-for="e in espaces()" :key="e.id">
           <div class="produit">
             <div x-html="HF.vues.blocImage('Photo ' + e.nom.toLowerCase(), 'large')"></div>
@@ -59,7 +61,9 @@
     <!-- Tableau de disponibilité. Une croix par case, le nom du club
          cliquable : c'est la page club qui porte les horaires et l'accès. -->
     <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>Quel club propose quoi</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Quel club propose quoi</h2>
+        <p class="entete-section__intro">Les espaces disponibles, club par club.</p></div></div>
       <p class="mention">Les clubs qui n'ont aucun espace wellness ne figurent
          pas dans ce tableau.</p>
       <div style="overflow-x:auto; margin-top:12px">
@@ -91,8 +95,10 @@
 
     <!-- ====================================================== BLOC 4 -->
     <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>En images</h2>
-      <div class="grille grille--3" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>En images</h2>
+        <p class="entete-section__intro">Nos espaces bien-être en photos.</p></div></div>
+      <div class="grille grille--3">
         <template x-for="g in galerie" :key="g">
           <div x-html="HF.vues.blocImage(g, 'large')"></div>
         </template>
@@ -101,8 +107,10 @@
 
     <!-- ====================================================== BLOC 5 -->
     <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Bon à savoir</h2>
+        <p class="entete-section__intro">Les règles d'usage, pour que chacun en profite.</p></div></div>
+      <div class="grille grille--3">
         <template x-for="r in pratique" :key="r.titre">
           <div class="bloc">
             <h3 x-text="r.titre"></h3>

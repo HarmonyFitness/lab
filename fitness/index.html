@@ -98,7 +98,9 @@
     <!-- Preuve sociale : note et avis en placeholder, ce sont des faits.
          Les témoignages sont le composant partagé. -->
     <section data-spec="B.3 &gt; Accueil &gt; preuve sociale (témoignages)">
-      <h2>Ce qu'en disent nos membres</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Ce qu'en disent nos membres</h2>
+        <p class="entete-section__intro">Des membres de nos clubs racontent ce que le sport a changé pour eux.</p></div></div>
       <div x-html="HF.vues.noteAvis({ phrase: true })"></div>
       <div x-html="HF.vues.temoignages(3, { portrait: true })"></div>
     </section>

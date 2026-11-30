@@ -47,7 +47,9 @@
     <section id="offre-du-moment"
              x-show="HF.regles.offreDuMoment(etat)"
              data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 3">
-      <h2>Offre du moment</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Offre du moment</h2>
+        <p class="entete-section__intro">Les formules en promotion, et jusqu'à quand.</p></div></div>
       <!-- Chaque carte porte ses jours restants en pastille. Le compteur de
            section ne sert donc que quand la section n'a aucune carte, c'est
            à dire quand la campagne est une remise sur des produits qui
@@ -71,7 +73,9 @@
 
     <!-- ====================================================== BLOC 4 -->
     <section id="abonnements" data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 4">
-      <h2>Abonnements</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Abonnements</h2>
+        <p class="entete-section__intro">Ce que comprend chaque formule, et son prix.</p></div></div>
       <div class="reglages-formules">
         <div>
           <h3 class="reglage__titre">Engagement</h3>
@@ -106,7 +110,9 @@
 
     <!-- ====================================================== BLOC 5 -->
     <section id="carnets" data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 5">
-      <h2>Carnets d'entrées</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Carnets d'entrées</h2>
+        <p class="entete-section__intro">Pour venir de temps en temps, sans abonnement.</p></div></div>
       <div class="filtres" x-show="!etat.club">
         <span>Filtrer :</span>
         <template x-for="cat in HF.data.categories" :key="cat.id">
@@ -134,7 +140,9 @@
     <div x-html="HF.vues.moduleCategories({ court: true })"></div>
 
     <section data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 6">
-      <h2>Nos engagements</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Nos engagements</h2>
+        <p class="entete-section__intro">Ce que nous vous garantissons, quelle que soit la formule.</p></div></div>
       <div class="grille grille--3">
         <template x-for="r in reassurance" :key="r.titre">
           <div class="colonne">
@@ -146,7 +154,10 @@
     </section>
 
     <section data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 6">
-      <h2>Questions sur les tarifs</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Questions sur les tarifs</h2>
+        <p class="entete-section__intro">Vous ne trouvez pas votre réponse ? Écrivez-nous, nous vous répondons au plus vite.</p></div>
+        <a class="btn btn--tertiaire btn--petit entete-section__action" href="../nous-contacter/">Nous contacter</a></div>
       <div x-html="HF.vues.faq(faqTarifs, etat)"></div>
     </section>
 

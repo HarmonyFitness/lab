@@ -1172,7 +1172,7 @@ window.HF.vues = (function () {
   function moduleCategories(opts) {
     var o = opts || {};
     return '<section id="categories" data-spec="B.3 > Module « Catégories de clubs »">' +
-      '<h2>Nos catégories de clubs</h2>' +
+      H.vues.enteteSection('Nos catégories de clubs', { intro: 'Chaque catégorie dit ce que vous trouverez dans le club.' }) /* intro à valider */ +
       /* Une catégorie de club n'est pas un produit : elle suit la grille de
          la section (3 colonnes sur toute la largeur), pas la largeur des
          cartes produit. */
@@ -2102,7 +2102,7 @@ Object.assign(window.HF.vues, (function () {
       : '';
 
     return '<section id="planning" data-spec="B.3 > Trame de la page club > 4">' +
-      '<h2>Planning</h2>' + mentionGym +
+      V.enteteSection('Planning', { intro: clubP && clubP.categorie === 'gym' ? 'Pas de cours collectifs dans un club Gym : seuls les Small Group Training apparaissent au planning, marqués « Extra ».' : 'Les cours de la semaine, jour par jour.' }) /* intro à valider */ +
       /* Semaine et filtres sur une ligne au-dessus des jours (2026-11-30). */
       '<div class="planning__barre">' + nav + filtres + '</div>' + jours +
       '<h3 class="seances__titre">' + esc(titreJour) + '</h3>' + liste +
@@ -2323,7 +2323,7 @@ Object.assign(window.HF.vues, (function () {
     var autres = liste.filter(function (a) { return a !== une; });
     return carteArticleUne(une, base) +
       (autres.length
-        ? '<h2 class="h-bloc">Les autres actualités</h2><div class="grille grille--cartes">' +
+        ? V.enteteSection('Les autres actualités', { intro: 'Nouveautés, événements et vie de nos clubs.' }) /* intro à valider */ + '<div class="grille grille--cartes">' +
           autres.map(function (a) { return carteArticle(a, base); }).join('') + '</div>'
         : '');
   }
@@ -2367,7 +2367,7 @@ Object.assign(window.HF.vues, (function () {
   function autresArticles(id, n, base) {
     var liste = R.autresArticles(id, n);
     if (!liste.length) return '';
-    return V.enteteSection('À lire aussi', { action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
+    return V.enteteSection('À lire aussi', { intro: 'D\'autres articles qui pourraient vous intéresser.', action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
       '<div class="grille grille--3">' +
       liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div>';
   }
@@ -2435,7 +2435,7 @@ Object.assign(window.HF.vues, (function () {
     var liste = R.clubsDeLArticle(a);
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Actualités > Article">' +
-      '<h2>' + (liste.length > 1 ? 'Les clubs concernés' : 'Le club concerné') + '</h2>' +
+      V.enteteSection((liste.length > 1 ? 'Les clubs concernés' : 'Le club concerné'), { intro: 'Où retrouver ce que raconte l\'article.' }) /* intro à valider */ +
       '<div class="grille grille--3">' + liste.map(function (c) {
         return V.carteClub(c, etat, { base: base, source: 'article' });
       }).join('') + '</div></section>';
@@ -2447,7 +2447,7 @@ Object.assign(window.HF.vues, (function () {
     var liste = R.articlesQuiCitent(type, id).slice(0, 3);
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Actualités">' +
-      '<h2>' + esc(titre || 'Dans l\'actualité') + '</h2><div class="grille grille--3">' +
+      V.enteteSection(esc(titre || 'Dans l\'actualité'), { intro: 'Les derniers articles qui en parlent.' }) /* intro à valider */ + '<div class="grille grille--3">' +
       liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div></section>';
   }
 
@@ -2558,11 +2558,11 @@ Object.assign(window.HF.vues, (function () {
     var formules = D.produits.filter(function (p) { return p.type === 'formule'; })
       .sort(function (x, y) { return x.ordre - y.ordre; });
     return '<section data-spec="B.3 > Accueil > teaser tarifs">' +
-      '<h2>Une formule pour chaque envie</h2>' +
+      V.enteteSection('Une formule pour chaque envie', { intro: 'Du plateau seul à l\'accès complet, à vous de voir jusqu\'où aller.' }) /* intro à valider */ +
       /* Relecture du 2026-10-28 : « choisissez » suivait « Choisissez » du
          bloc clubs, et le prix de départ se disait déjà dans « dès » et dans
          la mention sous la liste. */
-      '<p class="bloc__intro">Du plateau seul à l\'accès complet, à vous de voir jusqu\'où aller.</p>' +
+      
       '<div class="formules">' + formules.map(function (p) {
         var pr = R.prixMini(p, 'adulte', etat);
         /* La ligne n'est plus un lien (Hugo, 2026-10-23) : cliquable sans
@@ -2596,7 +2596,7 @@ Object.assign(window.HF.vues, (function () {
        vit sur le hub, la règle « pas de slider sur une liste indexable »
        ne s'applique pas à ce teaser. */
     return '<section data-spec="B.3 > Accueil > cours en avant">' +
-      '<h2>Des cours à votre rythme</h2>' +
+      V.enteteSection('Des cours à votre rythme', { intro: 'Quelques cours pour commencer, à votre niveau.' }) /* intro à valider */ +
       '<div class="grille grille--cartes defile-mobile">' + liste.map(function (co) {
         return V.carteCours(co, b, { photo: true, titre: 'h3' });
       }).join('') + '</div>' +
@@ -2787,7 +2787,7 @@ Object.assign(window.HF.vues, (function () {
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Accueil > teaser actualités">' +
       /* Sur mobile, les articles défilent à l'horizontale (Hugo, 2026-10-28). */
-      V.enteteSection('La vie de nos clubs', { action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
+      V.enteteSection('La vie de nos clubs', { intro: 'Événements, nouveautés et coulisses de nos clubs.', action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
       '<div class="grille grille--3 defile-mobile defile-mobile--egal">' +
       liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div></section>';
   }
@@ -3326,7 +3326,7 @@ Object.assign(window.HF.vues, (function () {
        définitions, trois par ligne sur ordinateur, dit la même chose en
        deux lignes : ce sont des couples libellé-valeur, pas un tableau. */
     return '<section id="infos" data-spec="B.3 > Trame de la page club > 3">' +
-      '<h2>Infos pratiques</h2>' +
+      V.enteteSection('Infos pratiques', { intro: 'Adresse, horaires et contact, pour venir au club.' }) /* intro à valider */ +
       '<dl class="infos">' + lignes.map(function (l) {
         return '<div class="infos__item"><dt>' + esc(l[0]) + '</dt><dd>' + l[1] + '</dd></div>';
       }).join('') +
@@ -3356,7 +3356,7 @@ Object.assign(window.HF.vues, (function () {
     if (!groupes.length) return '';
     var seances = R.seancesDuClub(c.id);
     return '<section data-spec="B.3 > Trame de la page club > 5">' +
-      V.enteteSection('Les cours de ' + esc(c.nom), { action: { href: b + 'sport/cours-collectifs/',
+      V.enteteSection('Les cours de ' + esc(c.nom), { intro: 'Les cours collectifs donnés dans ce club, rangés par objectif.', action: { href: b + 'sport/cours-collectifs/',
         libelle: 'Tout le catalogue des cours' } }) +
       V.cartesObjectif(groupes, {
         mode: 'liste',
@@ -3413,7 +3413,7 @@ Object.assign(window.HF.vues, (function () {
       'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.'
     ];
     return '<section class="presentation-club" data-spec="B.3 > SEO des pages clubs (200 à 300 mots)">' +
-      '<h2>Harmony ' + esc(c.nom) + ' en quelques mots</h2>' +
+      V.enteteSection('Harmony ' + esc(c.nom) + ' en quelques mots', { intro: 'Le club, son quartier et ce qu\'on y trouve.' }) /* intro à valider */ +
       paragraphes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
   }
 
@@ -3423,7 +3423,7 @@ Object.assign(window.HF.vues, (function () {
     var extras = R.extrasDuClub(c.id);
     var estGym = c.categorie === 'gym';
     return '<section data-spec="B.3 > Trame de la page club > ' + (estGym ? '5 (variante Gym)' : '6') + '">' +
-      '<h2>Formules et Extras</h2>' +
+      V.enteteSection('Formules et Extras', { intro: 'Les formules valables dans ce club, et les Extras à y ajouter.' }) /* intro à valider */ +
       '<div class="grille grille--cartes">' + formules.map(function (p) {
         /* Même prix que sur /tarifs : le teaser suit la promo en cours,
            sinon le club annoncerait un prix que la page Tarifs dément. */
@@ -3538,7 +3538,7 @@ Object.assign(window.HF.vues, (function () {
     var liste = c.proximite.map(H.club).filter(Boolean);
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Trame de la page club > 14">' +
-      V.enteteSection('Clubs à proximité', { action: { href: '../', libelle: 'Tous nos clubs' } }) +
+      V.enteteSection('Clubs à proximité', { intro: 'D\'autres clubs Harmony, à quelques minutes de celui-ci.', action: { href: '../', libelle: 'Tous nos clubs' } }) +
       '<div class="grille grille--3">' + liste.map(function (v) {
         return V.carteClub(v, etat, { base: '../../', source: 'page-club' });
       }).join('') + '</div></section>';
@@ -3561,7 +3561,7 @@ Object.assign(window.HF.vues, (function () {
     });
     if (!offres.length && !annonce) return '';
     return '<section data-spec="B.3 > Trame de la page club > 12">' +
-      '<h2>Offre du moment</h2>' +
+      V.enteteSection('Offre du moment', { intro: 'Les formules en promotion dans ce club, et jusqu\'à quand.' }) /* intro à valider */ +
       /* Même règle que sur Tarifs : le compteur de section ne sert que
          quand aucune carte ne porte déjà ses jours restants. */
       (offres.length ? '' : V.compteur(R.finOffre(local))) + annonce +
@@ -4004,8 +4004,7 @@ Object.assign(window.HF.vues, (function () {
       .replace(/(^|\s)1(\s)/, '$11er$2').replace(/^./, function (x) { return x.toUpperCase(); });
 
     return '<section id="planning" data-spec="B.3 > Sport > Cours collectifs (hub)">' +
-      '<h2>Le planning de la semaine</h2>' +
-      '<p class="mention">Dans tous nos clubs. Les filtres du haut de page s\'appliquent aussi ici.</p>' +
+      V.enteteSection('Le planning de la semaine', { intro: 'Dans tous nos clubs. Les filtres du haut de page s\'appliquent aussi ici.' }) +
       jours + '<h3 class="seances__titre">' + esc(titreJour) + '</h3>' +
       (mixte ? '<p class="mention">Inclus dans votre abonnement, sauf mention « Extra ».</p>' : '') +
       (corps
@@ -4031,7 +4030,7 @@ Object.assign(window.HF.vues, (function () {
         }).join('') + '</nav>'
       : '';
     return '<section id="catalogue" data-spec="B.3 > Sport > Cours collectifs (hub)">' +
-      '<h2>Nos cours par objectif</h2>' +
+      V.enteteSection('Nos cours par objectif', { intro: 'Choisissez un objectif, puis le cours qui vous convient.' }) /* intro à valider */ +
       (raisonCategorie(etat, base) && groupes.length
         ? '<p class="mention">' + raisonCategorie(etat, base) + '</p>' : '') +
       sommaire +
@@ -4098,7 +4097,7 @@ Object.assign(window.HF.vues, (function () {
     if (!liste.length) return '';
     var obj = D.referentiels.objectifs.filter(function (o) { return o.id === co.objectifPrincipal; })[0];
     return '<section data-spec="B.3 > Sport > Fiches cours">' +
-      V.enteteSection('Dans le même objectif', { action: { href: (base || '') + 'sport/cours-collectifs/#objectif-' + obj.id,
+      V.enteteSection('Dans le même objectif', { intro: 'D\'autres cours pour viser la même chose.', action: { href: (base || '') + 'sport/cours-collectifs/#objectif-' + obj.id,
         libelle: 'Tous les cours pour ' + obj.nom.charAt(0).toLowerCase() + obj.nom.slice(1) } }) +
       '<div class="grille grille--cartes catalogue">' + liste.map(function (x) {
         return carteCours(x, base, { sansObjectif: true, titre: 'h3' });
@@ -4157,7 +4156,7 @@ Object.assign(window.HF.vues, (function () {
   function blocVariantes(idFamille, base) {
     var f = H.famille(idFamille); if (!f) return '';
     var m = R.membresRanges(f.id);
-    var out = '<section data-spec="B.3 > Sport > Pages de famille"><h2>Les cours ' + esc(f.nom) + '</h2>';
+    var out = '<section data-spec="B.3 > Sport > Pages de famille">' + V.enteteSection('Les cours ' + esc(f.nom), { intro: 'Les variantes de la discipline, et ce qui les distingue.' }) /* intro à valider */;
 
     if (m.liens.length) {
       /* Un membre de la famille peut être un Extra : la famille dit la
@@ -4203,7 +4202,7 @@ Object.assign(window.HF.vues, (function () {
     var mixte = groupes.some(function (g) {
       return g.seances.some(function (s) { var c = H.cours(s.cours); return c && c.estExtra; });
     });
-    return '<section data-spec="B.3 > Sport > Fiches cours"><h2>' + esc(titre) + '</h2>' +
+    return '<section data-spec="B.3 > Sport > Fiches cours">' + V.enteteSection(esc(titre), { intro: 'Où et quand ce cours a lieu, club par club.' }) /* intro à valider */ +
       (mixte ? '<p class="mention">Inclus dans votre abonnement, sauf mention « Extra ».</p>' : '') +
       '<table class="tableau"><thead><tr><th>Club</th><th>Catégorie</th><th>Créneaux</th></tr></thead><tbody>' +
       groupes.map(function (g) {

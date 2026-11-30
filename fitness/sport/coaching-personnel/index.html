@@ -39,7 +39,9 @@
 
     <!-- ================================================== BLOC 2 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 2">
-      <h2>Comment ça marche</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Comment ça marche</h2>
+        <p class="entete-section__intro">Comment se passe un coaching, du premier rendez-vous au suivi.</p></div></div>
       <div class="grille grille--3">
         <template x-for="e in etapes" :key="e.titre">
           <div class="colonne"><h3 x-text="e.titre"></h3><p x-text="e.texte"></p></div>
@@ -57,7 +59,9 @@
 
     <!-- ================================================== BLOC 3 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 3">
-      <h2>Les programmes</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Les programmes</h2>
+        <p class="entete-section__intro">Un programme par objectif, construit et suivi avec votre coach.</p></div></div>
       <p class="mention">Rangés selon les 6 objectifs des cours collectifs, pour
          garder le même vocabulaire sur toute la branche Sport. Liste à fournir
          par Harmony.</p>
@@ -78,9 +82,9 @@
 
     <!-- ================================================== BLOC 4 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 4">
-      <h2>L'application de suivi</h2>
-      <p>Votre programme, vos séances et vos progrès dans l'application
-         [nom de l'application].</p>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>L'application de suivi</h2>
+        <p class="entete-section__intro">Votre programme, vos séances et vos progrès dans l'application [nom de l'application].</p></div></div>
       <div class="grille grille--3">
         <div x-html="HF.vues.blocImage('Capture : le programme', 'portrait')"></div>
         <div x-html="HF.vues.blocImage('Capture : les séances', 'portrait')"></div>
@@ -94,7 +98,9 @@
 
     <!-- ================================================== BLOC 5 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 5">
-      <h2>Les coachs</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Les coachs</h2>
+        <p class="entete-section__intro">Choisissez votre coach selon votre club et ce que vous visez.</p></div></div>
       <div class="filtres">
         <label>Club
           <select x-model="filtreClub">
@@ -121,14 +127,19 @@
 
     <!-- ================================================== BLOC 6 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 6">
-      <h2>Leurs résultats</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Leurs résultats</h2>
+        <p class="entete-section__intro">Des membres coachés racontent leur progression.</p></div></div>
       <div x-html="HF.vues.temoignages(3)"></div>
       <p class="mention">Accord écrit du membre avant publication.</p>
     </section>
 
     <!-- ================================================== BLOC 7 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 7">
-      <h2>Questions sur le coaching</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Questions sur le coaching</h2>
+        <p class="entete-section__intro">Vous ne trouvez pas votre réponse ? Écrivez-nous, nous vous répondons au plus vite.</p></div>
+        <a class="btn btn--tertiaire btn--petit entete-section__action" href="../../nous-contacter/">Nous contacter</a></div>
       <div x-html="HF.vues.faq(faqCoaching, etat)"></div>
     </section>
 

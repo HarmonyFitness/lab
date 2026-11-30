@@ -96,8 +96,10 @@
          pas repris : affirmation santé fragile, à côté d'un partenaire
          hospitalier. -->
     <section data-spec="B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Bon à savoir</h2>
+        <p class="entete-section__intro">Ce qu'il faut savoir avant de prendre rendez-vous.</p></div></div>
+      <div class="grille grille--3">
         <template x-for="r in pratique" :key="r.titre">
           <div class="bloc">
             <h3 x-text="r.titre"></h3>

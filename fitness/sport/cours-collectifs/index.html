@@ -24,7 +24,9 @@
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Cours collectifs (hub)">
-      <h2>Trouver un cours</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Trouver un cours</h2>
+        <p class="entete-section__intro">Cherchez par nom de cours : le catalogue et le planning suivent.</p></div></div>
       <!-- La recherche est écrite en clair dans la page, pas rendue par
            x-html : un composant re-rendu à chaque frappe ferait perdre le
            curseur. Elle pilote le catalogue et le planning, comme les
@@ -60,7 +62,9 @@
     <div x-html="HF.vues.planningType(etat, '../../')"></div>
 
     <section>
-      <h2>Ils y vont</h2>
+      <!-- intro à valider -->
+      <div class="entete-section"><div class="entete-section__texte"><h2>Ils y vont</h2>
+        <p class="entete-section__intro">Des membres racontent les cours qu'ils ne manquent pas.</p></div></div>
       <div x-html="HF.vues.temoignages(3)"></div>
     </section>
 

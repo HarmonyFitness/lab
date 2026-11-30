@@ -47,7 +47,9 @@
 
         <section x-show="cours && cours.benefices.length"
                  data-spec="B.3 &gt; Sport &gt; Fiches cours">
-          <h2>Ce que ça vous apporte</h2>
+          <!-- intro à valider -->
+          <div class="entete-section"><div class="entete-section__texte"><h2>Ce que ça vous apporte</h2>
+            <p class="entete-section__intro">Ce que vous gagnez à pratiquer ce cours chaque semaine.</p></div></div>
           <ul><template x-for="b in (cours ? cours.benefices : [])" :key="b"><li x-text="b"></li></template></ul>
         </section>
 
@@ -66,7 +68,9 @@
 
         <section x-show="coachs().length"
                  data-spec="B.3 &gt; Sport &gt; Fiches cours">
-          <h2>Les coachs</h2>
+          <!-- intro à valider -->
+          <div class="entete-section"><div class="entete-section__texte"><h2>Les coachs</h2>
+            <p class="entete-section__intro">Les coachs qui donnent ce cours dans nos clubs.</p></div></div>
           <div x-html="HF.vues.grilleCoachs(coachs(), etat)"></div>
         </section>
 
@@ -75,7 +79,10 @@
         <div x-html="cours ? HF.vues.coursMemeObjectif(cours, '../../') : ''"></div>
 
         <section data-spec="B.3 &gt; Sport &gt; Fiches cours">
-          <h2 x-text="'Questions sur ' + (estFamille ? 'cette discipline' : 'ce cours')"></h2>
+          <!-- intro à valider -->
+          <div class="entete-section"><div class="entete-section__texte"><h2 x-text="'Questions sur ' + (estFamille ? 'cette discipline' : 'ce cours')"></h2>
+            <p class="entete-section__intro">Vous ne trouvez pas votre réponse ? Écrivez-nous, nous vous répondons au plus vite.</p></div>
+            <a class="btn btn--tertiaire btn--petit entete-section__action" href="../../nous-contacter/">Nous contacter</a></div>
           <div x-html="HF.vues.faq(faq(), etat)"></div>
         </section>
 
