@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-30b`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30c`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -41,7 +41,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 
 ## En cours
 
-1. **Notes Google rétablies le 30 novembre.** Clé « lab-releve-google-github »
+1. **Notes Google rétablies le 30 novembre (Q76 point 6 mis à jour).** Clé « lab-releve-google-github »
    créée dans Google Cloud (projet harmony-lab), Places API (New) seulement,
    sans restriction de site (l'appel part de GitHub). Posée par Hugo dans le
    secret `GOOGLE_PLACES_KEY`. Premier relevé lancé à la main : 10 fiches lues,

@@ -2107,9 +2107,25 @@ Google Business Profile dès maintenant.
    retirée du site ; la tâche utilise une clé serveur, secret GitHub
    `GOOGLE_PLACES_KEY`, limitée à Places API (New) avec un plafond quotidien
    (pas de restriction d'adresse IP possible, les machines de GitHub changent).
-   **Reste à faire** : créer cette clé et le secret, lancer le premier relevé,
-   puis supprimer l'ancienne clé du lab dans Google Cloud.
+   **Fait le 2026-11-30** : clé « lab-releve-google-github » créée et posée en
+   secret, premier relevé réussi (10 fiches), ancienne clé du lab supprimée.
+   Relevé passé de quotidien à **mensuel** le même jour (Hugo : c'est une
+   maquette), 10 appels par mois. Plafond quotidien à poser quand le compte
+   Google Cloud sortira de l'essai gratuit (réglage grisé aujourd'hui).
    Attention, conditions de l'API Places : la conservation de son contenu
    (hors identifiants) est limitée. Ce relevé reste une solution de maquette ;
    la production lira l'API Google Business Profile (point 2).
 
+### Q77 · Texte de présentation de chaque club (200 à 300 mots)
+**Statut :** ouverte
+**Source :** revue SEO de la page club, 2026-11-30. B.3 (SEO des pages clubs)
+demande « 200 à 300 mots écrits pour chaque club, pas le même texte avec le
+nom changé ». Aucun emplacement ne les recevait. Ajouté : un bloc « Harmony
+[club] en quelques mots » (champ `presentation` de la fiche club, section 7),
+placé avant la FAQ du club. Pas en tête de page : en ouverture des infos
+pratiques, il repoussait horaires et planning de 300 px, alors que B.3 veut
+que les membres les trouvent sans défiler.
+Manquent : qui écrit les dix textes (Axelle, les managers de club, Hugo ?),
+validation de l'emplacement, et ce que chaque texte doit dire de propre au
+club (quartier, accès, ambiance, ce qui le distingue des autres).
+**Placeholder :** lorem ipsum à la longueur attendue (environ 215 mots).

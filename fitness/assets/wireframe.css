@@ -1126,6 +1126,10 @@ textarea.champ { resize: vertical; }
 .conseil strong { color: var(--gris-95); }
 
 .fil { font-size: 13px; color: var(--gris-60); padding: var(--e-3) 0 0; }
+.fil ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+/* Le séparateur est décoratif : la seconde valeur de content le tait
+   pour les lecteurs d'écran. */
+.fil li + li::before { content: "›" / ""; margin: 0 var(--e-2); color: var(--gris-60); }
 .fil a { color: var(--gris-60); text-decoration: none; }
 .fil a:hover { color: var(--gris-95); text-decoration: underline; }
 
@@ -1830,3 +1834,7 @@ a.carte__repere { text-decoration: none; }
 .story__lecture { position: absolute; left: var(--e-3); bottom: var(--e-3); display: flex; align-items: center;
   gap: 6px; color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .story { flex-basis: 64%; } }
+
+/* Texte de présentation d'un club (B.3 > SEO des pages clubs, 200 à 300
+   mots) : une colonne de lecture, pas une carte. */
+.presentation-club p { max-width: 68ch; }

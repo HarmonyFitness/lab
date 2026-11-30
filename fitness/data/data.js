@@ -229,7 +229,7 @@ window.DATA = {
   /*               où il apparaît (B.3 > Fiche coach dans le CMS)             */
   /* ------------------------------------------------------------------ */
   clubs: [
-    { id: 'blandonnet', nom: 'Blandonnet', ville: 'Blandonnet', quartier: null,
+    { id: 'blandonnet', nom: 'Blandonnet', ville: 'Blandonnet', quartier: 'Blandonnet', commune: 'Vernier', presentation: null,
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJq2rv7J1kjEcRplEJLkZ90Z0',
       gps: { lat: 46.2180, lng: 6.0850 },
@@ -237,7 +237,7 @@ window.DATA = {
       atouts: ['Lorem ipsum dolor sit amet', 'Consectetur adipiscing elit'],
       proximite: ['meyrin', 'geneve-paquis'] },
 
-    { id: 'geneve-eaux-vives', nom: 'Genève · Eaux-Vives', ville: 'Genève', quartier: 'Eaux-Vives',
+    { id: 'geneve-eaux-vives', nom: 'Genève · Eaux-Vives', ville: 'Genève', quartier: 'Eaux-Vives', commune: 'Genève', presentation: null,
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJj5QgYzZljEcR0KlGgBRvmt8',
       gps: { lat: 46.2040, lng: 6.1620 },
@@ -245,7 +245,7 @@ window.DATA = {
       atouts: ['Sed do eiusmod tempor incididunt', 'Ut labore et dolore magna'],
       proximite: ['geneve-paquis', 'veyrier'] },
 
-    { id: 'geneve-la-praille', nom: 'Genève · La Praille', ville: 'Genève', quartier: 'La Praille',
+    { id: 'geneve-la-praille', nom: 'Genève · La Praille', ville: 'Genève', quartier: 'La Praille', commune: 'Carouge', presentation: null,
       canton: 'Genève', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ9c-VdiJ7jEcRzngWR515s6g',
       gps: { lat: 46.1830, lng: 6.1280 },
@@ -253,7 +253,7 @@ window.DATA = {
       atouts: ['Ut enim ad minim veniam', 'Quis nostrud exercitation ullamco'],
       proximite: ['veyrier', 'geneve-eaux-vives'] },
 
-    { id: 'geneve-paquis', nom: 'Genève · Pâquis', ville: 'Genève', quartier: 'Pâquis',
+    { id: 'geneve-paquis', nom: 'Genève · Pâquis', ville: 'Genève', quartier: 'Pâquis', commune: 'Genève', presentation: null,
       canton: 'Genève', categorie: 'gym', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ02aj305ljEcRvmuY4sButrc',
       gps: { lat: 46.2120, lng: 6.1480 },
@@ -261,7 +261,7 @@ window.DATA = {
       atouts: ['Duis aute irure dolor', 'Reprehenderit in voluptate velit'],
       proximite: ['geneve-eaux-vives', 'blandonnet'] },
 
-    { id: 'meyrin', nom: 'Meyrin', ville: 'Meyrin', quartier: null,
+    { id: 'meyrin', nom: 'Meyrin', ville: 'Meyrin', quartier: null, commune: 'Meyrin', presentation: null,
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ1Zw1QU9jjEcRr5svqVIEeGc',
       gps: { lat: 46.2330, lng: 6.0800 },
@@ -270,7 +270,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['blandonnet', 'versoix'] },
 
-    { id: 'versoix', nom: 'Versoix', ville: 'Versoix', quartier: null,
+    { id: 'versoix', nom: 'Versoix', ville: 'Versoix', quartier: null, commune: 'Versoix', presentation: null,
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJycmIAHtmjEcR5_Um4vZnBjU',
       gps: { lat: 46.2830, lng: 6.1620 },
@@ -279,7 +279,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['meyrin', 'gland'] },
 
-    { id: 'veyrier', nom: 'Veyrier', ville: 'Veyrier', quartier: null,
+    { id: 'veyrier', nom: 'Veyrier', ville: 'Veyrier', quartier: null, commune: 'Veyrier', presentation: null,
       canton: 'Genève', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJj3JCZ3dwjEcRT2bplDewJ8A',
       gps: { lat: 46.1650, lng: 6.1840 },
@@ -288,7 +288,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['geneve-la-praille', 'geneve-eaux-vives'] },
 
-    { id: 'denges', nom: 'Denges', ville: 'Denges', quartier: null,
+    { id: 'denges', nom: 'Denges', ville: 'Denges', quartier: null, commune: 'Denges', presentation: null,
       canton: 'Vaud', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJjfDX1SUxjEcRK9e_-tE6LRU',
       gps: { lat: 46.5320, lng: 6.5350 },
@@ -297,7 +297,7 @@ window.DATA = {
       soins: ['massage', 'physiotherapie'],
       proximite: ['gland', 'signy'] },
 
-    { id: 'gland', nom: 'Gland', ville: 'Gland', quartier: null,
+    { id: 'gland', nom: 'Gland', ville: 'Gland', quartier: null, commune: 'Gland', presentation: null,
       canton: 'Vaud', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJL49DL4JDjEcROHsTxqQ3D0o',
       gps: { lat: 46.4200, lng: 6.2680 },
@@ -306,7 +306,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['signy', 'versoix'] },
 
-    { id: 'signy', nom: 'Signy', ville: 'Signy', quartier: null,
+    { id: 'signy', nom: 'Signy', ville: 'Signy', quartier: null, commune: 'Signy-Avenex', presentation: null,
       canton: 'Vaud', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJUTdbmMJcjEcRj6MjKnJQoPM',
       gps: { lat: 46.3900, lng: 6.2260 },

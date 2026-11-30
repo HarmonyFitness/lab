@@ -1063,10 +1063,17 @@ window.HF.vues = (function () {
       'Mentions légales · Confidentialité · ' + esc(D.site.nom) + '</div></div></footer>';
   }
 
+  /* Fil d'Ariane balisé en liste (revue SEO du 2026-11-30) : une liste
+     ordonnée, le séparateur en CSS (pas lu par les lecteurs d'écran), la
+     page courante en aria-current. Les pages club ajoutent le BreadcrumbList
+     en JSON-LD (HF.seoClub). */
   function filAriane(items) {
-    return '<nav class="fil" aria-label="Fil d\'Ariane">' + items.map(function (it, i) {
-      return (i ? ' &rsaquo; ' : '') + (it.href ? '<a href="' + it.href + '">' + esc(it.nom) + '</a>' : esc(it.nom));
-    }).join('') + '</nav>';
+    return '<nav class="fil" aria-label="Fil d\'Ariane"><ol>' + items.map(function (it, i) {
+      var dernier = i === items.length - 1;
+      return '<li>' + (it.href && !dernier
+        ? '<a href="' + it.href + '">' + esc(it.nom) + '</a>'
+        : '<span' + (dernier ? ' aria-current="page"' : '') + '>' + esc(it.nom) + '</span>') + '</li>';
+    }).join('') + '</ol></nav>';
   }
 
   /* Header de landing (Hugo, 2026-09-16, Q50). Une page de campagne a un
@@ -1748,7 +1755,11 @@ Object.assign(window.HF.vues, (function () {
           ? '<span class="mention">Pas avec la formule ' + esc(choisi.nom) + '</span>'
         : enLigne
           ? prix +
-            (etat.club
+            /* Sur une page club, l'Extra se nomme avec son prix, sans
+               bouton : il n'y a pas de barre récap pour le recevoir, et
+               « Ajouter » ne faisait rien (revue du 2026-11-30). Le bouton
+               « Voir les tarifs à [club] » sous la liste mène à l'achat. */
+            (etat.club && !(opts && opts.portee === 'club')
               ? '<button type="button" class="btn btn--secondaire btn--petit" data-act="' +
                 (ajoute ? 'retirer-extra' : 'ajouter-extra') + '" data-id="' + e.id + '">' +
                 (ajoute ? 'Retirer' : 'Ajouter') + '</button>'
@@ -2709,12 +2720,17 @@ Object.assign(window.HF.vues, (function () {
       'actualites/">Toutes les actualités</a></p></section>';
   }
 
-  function ctaEssai(base, spec) {
+  /* idClub (facultatif) : la demande arrive avec son club et sa source,
+     pour ne pas faire rechoisir le club et compter les essais par page
+     (B.3 : CTA paramétrés ; revue SEO du 2026-11-30). */
+  function ctaEssai(base, spec, idClub) {
     return '<section class="cta-essai" data-spec="' +
       esc(spec || 'B.3 > Page Tarifs > Trame > 6') + '">' +
       '<h2>Envie d\'essayer avant de vous décider ?</h2>' +
       '<p>Laissez-nous vos coordonnées, le ' + H.lieu() + ' vous rappelle pour fixer votre séance d\'essai.</p>' +
-      '<a class="btn" href="' + (base || '') + 'seance-essai/">Demander une séance d\'essai</a></section>';
+      '<a class="btn" href="' + (base || '') + 'seance-essai/' +
+      (idClub ? '?club=' + encodeURIComponent(idClub) + '&amp;source=page-club' : '') +
+      '">Demander une séance d\'essai</a></section>';
   }
 
   /* Galerie de la page club en stories, à la façon d'Instagram (Hugo,
@@ -3264,6 +3280,21 @@ Object.assign(window.HF.vues, (function () {
       }) + '</section>';
   }
 
+  /* B.3 > SEO des pages clubs : 200 à 300 mots écrits pour chaque club,
+     « pas le même texte avec le nom changé ». Champ presentation de la
+     fiche club (section 7) ; tant qu'il est vide, un lorem ipsum à la
+     longueur attendue tient la place (Q77 : qui l'écrit, où il va). */
+  function presentationClub(c) {
+    var paragraphes = c.presentation ? [].concat(c.presentation) : [
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
+      'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.'
+    ];
+    return '<section class="presentation-club" data-spec="B.3 > SEO des pages clubs (200 à 300 mots)">' +
+      '<h2>Harmony ' + esc(c.nom) + ' en quelques mots</h2>' +
+      paragraphes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
+  }
+
   /* B.3 > Trame de la page club > 6. Partie extras masquée si le club n'en a pas. */
   function formulesEtExtras(c, etat) {
     var formules = R.formulesDuClub(c.id);
@@ -3407,7 +3438,7 @@ Object.assign(window.HF.vues, (function () {
   }
 
   return {
-    infosPratiques: infosPratiques, coursDuClub: coursDuClub,
+    infosPratiques: infosPratiques, coursDuClub: coursDuClub, presentationClub: presentationClub,
     formulesEtExtras: formulesEtExtras, equipementsBloc: equipementsBloc,
     bienEtreBloc: bienEtreBloc, passerelleNatation: passerelleNatation,
     passerelleCoursCollectifs: passerelleCoursCollectifs,
@@ -4301,6 +4332,75 @@ document.addEventListener('keydown', function (ev) {
 
   H.google = { lire: lire, lieu: lieu, lireTous: lireTous, moyenne: moyenne, releve: function () {
     return window.GOOGLE_DATA ? window.GOOGLE_DATA.releve : null; } };
+
+  /* Balisage SEO d'une page club (B.3 > SEO des pages clubs ; revue du
+     2026-11-30) : meta description, canonical vers l'adresse du futur
+     site, et JSON-LD HealthClub + BreadcrumbList générés depuis data.js et
+     la copie Google. Le lab reste en noindex : c'est la spécification de
+     ce que le développeur doit rendre côté serveur, pas un référencement
+     du lab. Aucune valeur inventée : un champ inconnu est omis. */
+  var JOURS = { lundi: 'Monday', mardi: 'Tuesday', mercredi: 'Wednesday', jeudi: 'Thursday',
+    vendredi: 'Friday', samedi: 'Saturday', dimanche: 'Sunday' };
+  function heuresSchema(horaires) {
+    var specs = [];
+    (horaires || []).forEach(function (ligne) {
+      var m = /^([a-zéû]+)\s*:\s*(.*)$/i.exec(ligne);
+      if (!m || !JOURS[m[1].toLowerCase()]) return;
+      m[2].split(',').forEach(function (plage) {
+        var h = /(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/.exec(plage);
+        if (h) specs.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: JOURS[m[1].toLowerCase()],
+          opens: h[1], closes: h[2] });
+      });
+    });
+    return specs;
+  }
+  function adresseSchema(texte, c) {
+    var a = { '@type': 'PostalAddress', addressCountry: 'CH',
+      addressRegion: c.canton === 'Vaud' ? 'VD' : 'GE', addressLocality: c.commune };
+    if (texte) {
+      var i = texte.lastIndexOf(','), fin = texte.slice(i + 1).trim();
+      var cp = /^(\d{4})\s+(.+)$/.exec(fin);
+      a.streetAddress = i > 0 ? texte.slice(0, i).trim() : texte;
+      if (cp) { a.postalCode = cp[1]; a.addressLocality = cp[2]; }
+    }
+    return a;
+  }
+  function seoClub(c) {
+    var url = 'https://fitness.harmony.ch/clubs/' + c.id;
+    var g = lieu(c);
+    var desc = 'Harmony ' + c.nom + ', salle de sport à ' + c.commune +
+      ' : horaires, planning des cours, équipements, coachs et tarifs du club.';
+    function balise(sel, creer) {
+      var e = document.head.querySelector(sel);
+      if (!e) { e = creer(); document.head.appendChild(e); }
+      return e;
+    }
+    balise('meta[name="description"]', function () {
+      var m = document.createElement('meta'); m.name = 'description'; return m; }).content = desc;
+    balise('link[rel="canonical"]', function () {
+      var l = document.createElement('link'); l.rel = 'canonical'; return l; }).href = url;
+    var club = { '@type': 'HealthClub', '@id': url + '#club', name: 'Harmony ' + c.nom, url: url,
+      description: desc, address: adresseSchema(g && g.adresse, c) };
+    if (c.gps) club.geo = { '@type': 'GeoCoordinates', latitude: c.gps.lat, longitude: c.gps.lng };
+    var heures = heuresSchema(g && g.horaires);
+    if (heures.length) club.openingHoursSpecification = heures;
+    if (g && g.note != null && g.nombre) club.aggregateRating = { '@type': 'AggregateRating',
+      ratingValue: g.note, reviewCount: g.nombre, bestRating: 5 };
+    var eq = (c.equipements || []).map(function (id) {
+      var e = D.referentiels.equipements.find(function (x) { return x.id === id; });
+      return e ? { '@type': 'LocationFeatureSpecification', name: e.nom, value: true } : null;
+    }).filter(Boolean);
+    if (eq.length) club.amenityFeature = eq;
+    if (g && g.lien) club.hasMap = g.lien;
+    var fil = { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://fitness.harmony.ch/' },
+      { '@type': 'ListItem', position: 2, name: 'Clubs', item: 'https://fitness.harmony.ch/clubs' },
+      { '@type': 'ListItem', position: 3, name: c.nom, item: url }] };
+    balise('script[type="application/ld+json"]#seo-club', function () {
+      var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'seo-club'; return sc;
+    }).textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [club, fil] });
+  }
+  H.seoClub = seoClub;
 })();
 
 /* Flèches d'un slider : font défiler la liste voisine d'une carte. */

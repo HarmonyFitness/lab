@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de sport | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30b">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30c">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
   <template x-if="!club">
     <main class="conteneur" style="padding-top:28px">
       <h1>Club inconnu</h1>
-      <p>Choisissez un club dans le sélecteur d'état, ou revenez au
+      <p>Ce club n'existe pas. Retrouvez tous nos clubs sur le
          <a href="../">hub des clubs</a>.</p>
     </main>
   </template>
@@ -52,7 +52,7 @@
                   <a class="btn" :href="'../../tarifs/?club=' + club.id + '&source=page-club'">S'abonner</a>
                   <span class="mention" x-html="HF.vues.desParMoisTexte(club.id, etat)"></span>
                 </div>
-                <a class="btn btn--secondaire" href="../../seance-essai/">Demander une séance d'essai</a>
+                <a class="btn btn--secondaire" :href="'../../seance-essai/?club=' + club.id + '&source=page-club'">Demander une séance d'essai</a>
               </div>
             </div>
           </div>
@@ -117,6 +117,12 @@
         <div x-html="HF.vues.offreDuClub(club, etat)"></div>
 
         <!-- ================================================= BLOC 13 -->
+        <!-- B.3 > SEO des pages clubs : 200 à 300 mots écrits pour chaque club
+             (champ presentation). Placé ici et pas en tête : en ouverture
+             des infos pratiques, il repoussait horaires et planning de
+             300 px, alors que B.3 veut les trouver sans défiler (Q77). -->
+        <div x-html="HF.vues.presentationClub(club)"></div>
+
         <section id="questions" data-spec="B.3 &gt; Trame de la page club &gt; 13">
           <h2>Questions sur ce club</h2>
           <div x-html="HF.vues.faq(faqLocale(), etat)"></div>
@@ -126,7 +132,7 @@
         <div x-html="HF.vues.clubsProximite(club, etat)"></div>
 
         <!-- ================================================= BLOC 15 -->
-        <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Trame de la page club > 15')"></div>
+        <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Trame de la page club > 15', club.id)"></div>
 
       </main>
 
@@ -136,10 +142,10 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-11-30b"></script>
+<script src="../../data/data.js?v=2026-11-30c"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../../data/google.js?v=2026-11-30b&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../../assets/components.js?v=2026-11-30b"></script>
+<script>document.write('<script src="../../data/google.js?v=2026-11-30c&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../../assets/components.js?v=2026-11-30c"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClub', function () {
@@ -172,18 +178,23 @@ document.addEventListener('alpine:init', function () {
           { id: 'questions', nom: 'Questions' }
         ].filter(Boolean);
       },
-      /* B.3 > SEO des pages clubs : requête générique dans le title. */
+      /* B.3 > SEO des pages clubs. Le nom du club d'abord, la requête
+         générique ensuite, avec la vraie commune (Hugo, 2026-11-30) : la
+         commune ne remplace jamais le nom. « Genève » pour La Praille était
+         faux (Carouge), « Blandonnet » n'est pas une commune (Vernier). */
       majTitre: function () {
         var c = this.club;
         document.title = c
-          ? 'Salle de sport à ' + c.ville + ' [complément] | Harmony ' + c.nom
+          ? 'Harmony ' + c.nom + ' | Salle de sport à ' + c.commune
           : 'Salle de sport | Harmony';
+        if (c) HF.seoClub(c);
       },
-      /* B.3 > SEO des pages clubs : "salle de sport" dans le sous-titre. */
+      /* B.3 > SEO des pages clubs : "salle de sport" dans le sous-titre, à
+         la même commune que l'adresse affichée plus bas. */
       sousTitre: function () {
         var c = this.club;
-        return 'Votre salle de sport à ' + c.ville +
-          (c.quartier ? ', quartier ' + c.quartier : '') +
+        return 'Votre salle de sport à ' + c.commune +
+          (c.quartier && c.quartier !== c.commune ? ', quartier ' + c.quartier : '') +
           '. Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.';
       },
       /* B.3 > Trame de la page club > 13 : parking, vestiaires, enfants, piscine. */
@@ -200,7 +211,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-11-30b"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-11-30c"></script>
 
 </body>
 </html>
