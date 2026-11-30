@@ -1940,8 +1940,10 @@ Object.assign(window.HF.vues, (function () {
       '<div class="carte-club__pied">' +
       '<a class="btn btn--secondaire btn--petit" href="' + (o.base || '') + 'tarifs/?club=' + c.id +
       '&amp;source=' + (o.source || 'liste-clubs') + '">S\'abonner</a>' +
-      '<a class="btn btn--tertiaire btn--petit" href="' + (o.base || '') + 'clubs/club/?club=' + c.id + '">Voir le club de ' + esc(c.nom) + '</a>' +
-      '<span class="mention">' + desParMoisTexte(c.id, etat) + '</span></div></article>';
+      /* Le tarif sous le bouton qu'il concerne (2026-11-30), comme dans le
+         hero ; le lien vers la page du club ferme la carte. */
+      '<span class="mention">' + desParMoisTexte(c.id, etat) + '</span>' +
+      '<a class="btn btn--tertiaire btn--petit carte-club__voir" href="' + (o.base || '') + 'clubs/club/?club=' + c.id + '">Voir le club de ' + esc(c.nom) + '</a></div></article>';
   }
 
   /* --- Contenu ---------------------------------------------------- */
@@ -2407,7 +2409,11 @@ Object.assign(window.HF.vues, (function () {
       '<p class="avis-google__resume"><strong class="avis-google__note">' +
       esc(g.note.toLocaleString('fr-CH', { minimumFractionDigits: 1 })) + '</strong> ' + etoiles(g.note) +
       ' <span class="mention">' + esc(String(g.nombre)) + ' avis sur Google</span>' +
-      '<span class="avis-google__navs">' +
+      /* « Voir tous les avis » en action tertiaire sur la ligne de la note
+         (2026-11-30) : aller voir ailleurs, à côté des flèches, plus un lien
+         souligné posé seul sous le slider. */
+      '<span class="avis-google__navs"><a class="btn btn--tertiaire btn--petit" href="' + esc(g.lien || '#') +
+      '" target="_blank" rel="noopener">Voir tous les avis sur Google</a>' +
       '<button type="button" class="avis-google__nav" aria-label="Avis précédents" onclick="HF.defiler(this, -1)">‹</button>' +
       '<button type="button" class="avis-google__nav" aria-label="Avis suivants" onclick="HF.defiler(this, 1)">›</button>' +
       '</span></p>' +
@@ -2418,9 +2424,7 @@ Object.assign(window.HF.vues, (function () {
           '<blockquote><p>« ' + esc(court(a.texte)) + ' »</p></blockquote>' +
           '<figcaption class="temoignage__auteur">' + esc(a.auteur) + ' · ' + esc(a.quand || '') + '</figcaption></figure>';
       }).join('') + '</div>' +
-      '<p class="avis-google__pied"><a class="lien-texte" href="' + esc(g.lien || '#') +
-      '" target="_blank" rel="noopener">Voir tous les avis sur Google</a> ' +
-      '<span class="mention">Avis publiés sur Google.</span></p></div>';
+      '<p class="avis-google__pied mention">Avis publiés sur Google.</p></div>';
   }
 
   /* Bas d'article : les clubs concernés, choisis par l'éditeur, en cartes
@@ -2792,13 +2796,17 @@ Object.assign(window.HF.vues, (function () {
      pour ne pas faire rechoisir le club et compter les essais par page
      (B.3 : CTA paramétrés ; revue SEO du 2026-11-30). */
   function ctaEssai(base, spec, idClub) {
+    /* Bandeau au bleu d'action, photo à droite sur ordinateur (2026-11-30) :
+       le moment de conversion de la page, et la seule photo qui montre
+       l'accueil en club. Masquée sur mobile, le bandeau reste court. */
     return '<section class="cta-essai" data-spec="' +
-      esc(spec || 'B.3 > Page Tarifs > Trame > 6') + '">' +
+      esc(spec || 'B.3 > Page Tarifs > Trame > 6') + '"><div class="cta-essai__texte">' +
       '<h2>Envie d\'essayer avant de vous décider ?</h2>' +
       '<p>Laissez-nous vos coordonnées, le ' + H.lieu() + ' vous rappelle pour fixer votre séance d\'essai.</p>' +
       '<a class="btn" href="' + (base || '') + 'seance-essai/' +
       (idClub ? '?club=' + encodeURIComponent(idClub) + '&amp;source=page-club' : '') +
-      '">Demander une séance d\'essai</a></section>';
+      '">Demander une séance d\'essai</a></div>' +
+      '<div class="cta-essai__photo">' + V.blocImage('Photo : un coach accueille un nouveau membre à l\'accueil du ' + H.lieu(), 'large') + '</div></section>';
   }
 
   /* Galerie de la page club en stories, à la façon d'Instagram (Hugo,

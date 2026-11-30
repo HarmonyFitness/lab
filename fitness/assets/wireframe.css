@@ -730,7 +730,9 @@ h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
 .produit--lien h2 a, .produit--lien h3 a, .produit--lien h4 a { color: var(--ink); text-decoration: none; }
 .produit--lien:hover h2 a, .produit--lien:hover h3 a, .produit--lien:hover h4 a {
   text-decoration: underline; text-underline-offset: 3px; }
-.niveau { font-style: italic; color: var(--niveau); }
+/* Niveau d'une formule (« Platinum ») : même style que le reste du nom
+   (2026-11-30). L'italique doré se lisait comme un effet de gabarit. */
+.niveau { font-style: normal; color: inherit; }
 .produit__acces { font-size: var(--t-2); color: var(--gris-60); margin-bottom: var(--e-3); }
 
 /* Point d'info : survol sur ordinateur, toucher sur mobile. Le déclencheur
@@ -760,16 +762,15 @@ h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
 /* Sur une carte en dernière colonne, le panneau sortirait à droite : on le
    cale à droite du point quand il n'y a pas la place à gauche. */
 .grille > *:last-child .infobulle__contenu { left: auto; right: -8px; }
-.produit__inclus { list-style: none; padding: 0; margin: 0 0 var(--e-4); font-size: var(--t-2); }
-.produit__inclus li { display: flex; gap: 8px; padding: 7px 0; margin: 0;
-  border-bottom: 1px solid var(--line); }
-.produit__inclus li:last-child { border-bottom: 0; }
+/* Liste d'inclusion sans filets (2026-11-30) : l'air et la coche suffisent
+   à séparer les lignes ; les filets faisaient un tableau. */
+.produit__inclus { list-style: none; padding: 0; margin: 0 0 var(--e-5); font-size: var(--t-2); line-height: 20px; }
+.produit__inclus li { display: flex; gap: 10px; padding: 5px 0; margin: 0; }
 /* « Non inclus » reste en retrait mais lisible : gris-60, 6:1 sur la carte teintée (3,3:1 en gris-40). */
 .produit__inclus .non { color: var(--gris-60); }
 /* Premium Platinum : la ligne « Tout Premium, plus : » puis ses Extras, sans
    filet entre eux : ils forment un seul groupe (Hugo, 2026-10-28). */
-.produit__inclus--base .produit__extra { border-bottom: 0; padding: 3px 0 3px var(--e-4); }
-.produit__inclus--base li:first-child { border-bottom: 0; }
+.produit__inclus--base .produit__extra { padding: 3px 0 3px var(--e-4); }
 .produit__marque { flex: none; width: 14px; font-weight: 600; color: var(--accent); }
 .produit__inclus .non .produit__marque { color: inherit; }
 /* Le prix est le chiffre de la carte : grand, serré, chiffres à chasse
@@ -784,7 +785,7 @@ h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
 /* Tout ce qui suit la liste d'inclusion est collé en pied de carte : les
    prix se lisent sur la même ligne d'une carte à l'autre, même quand une
    liste est plus longue que sa voisine. */
-.produit__bas { margin-top: auto; }
+.produit__bas { margin-top: auto; padding-top: var(--e-4); border-top: 1px solid var(--line); }
 /* Les cartes hors carteProduit (Small Group Training) n'ont pas de bloc bas :
    le pied garde son propre margin-top:auto, sans effet quand il est dans un
    bloc bas, où il n'y a pas d'espace libre à absorber. */
@@ -895,6 +896,7 @@ h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
 .carte-club__pied { position: relative; z-index: 1; display: flex; align-items: flex-start;
   gap: var(--e-1); flex-wrap: wrap; margin-top: auto; padding-top: var(--e-4);
   flex-direction: column; }
+.carte-club__pied .carte-club__voir { margin-top: var(--e-3); }
 
 /* ------------------------------------------------------------------ */
 /* Barres collante et récap                                             */
@@ -1109,8 +1111,14 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
    (Hugo) : il partageait le bleu clair du bloc bien-être, et c'est le
    moment de conversion de la page, il prend le contraste le plus fort.
    Texte blanc, bouton blanc texte bleu, comme le hero et le footer. */
-.cta-essai { position: relative; overflow: hidden; background: var(--surface-brand); color: #fff;
-  border-radius: var(--rayon-grand); padding: var(--e-8) var(--e-7); }
+/* 2026-11-30 : bleu d'action de Fitness (#006B93), plus le bleu de marque.
+   Le pied de page juste dessous garde le bleu foncé : deux blocs sombres
+   empilés se lisaient comme un seul pied de page. Photo à droite. */
+.cta-essai { position: relative; overflow: hidden; background: var(--accent); color: #fff;
+  border-radius: var(--rayon-grand); padding: var(--e-6); display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.cta-essai__texte { padding: var(--e-6) 0 var(--e-6) var(--e-5); }
+.cta-essai__photo .img { aspect-ratio: 16 / 10; min-height: 0; border-radius: var(--rayon); }
 .cta-essai h2 { margin-bottom: .3em; max-width: 18ch; color: #fff; }
 .cta-essai p { max-width: 46ch; color: rgba(255, 255, 255, .88); }
 .cta-essai .btn { background: #fff; color: var(--accent); border-color: #fff; }
@@ -1504,7 +1512,9 @@ a.carte__repere { text-decoration: none; }
   .formules__acces { grid-row: 3; }
   .formules__prix { grid-row: 1; grid-column: 2; }
   .pied__inner { padding: var(--e-6) var(--gouttiere) var(--e-5); }
-  .cta-essai { padding: var(--e-6) var(--e-5); }
+  .cta-essai { padding: var(--e-6) var(--e-5); grid-template-columns: 1fr; }
+  .cta-essai__texte { padding: 0; }
+  .cta-essai__photo { display: none; }
   /* Mobile : le menu passe derrière un burger, non maquetté ici (Q41).
      Reste l'action principale. La séance d'essai reste accessible par le
      CTA de chaque page ; l'espace membre, en icône seule, par la barre
@@ -1584,7 +1594,9 @@ a.carte__repere { text-decoration: none; }
   scrollbar-width: none; padding-bottom: var(--e-1); }
 .avis-google__liste::-webkit-scrollbar { display: none; }
 .avis-google__liste > .avis-google__avis { flex: 0 0 calc((100% - 2 * var(--e-4)) / 2.5); scroll-snap-align: start; }
-.avis-google__navs { margin-left: auto; display: flex; gap: var(--e-2); }
+.avis-google__navs { margin-left: auto; display: flex; align-items: center; gap: var(--e-2); }
+.avis-google__navs .btn--tertiaire { margin-right: var(--e-4); }
+@media (max-width: 760px) { .avis-google__navs { margin-left: 0; flex-basis: 100%; } }
 .avis-google__nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong);
   background: var(--surface); font-size: var(--t-5); line-height: 1; color: var(--ink); cursor: pointer;
   display: flex; align-items: center; justify-content: center; }
