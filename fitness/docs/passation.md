@@ -1,0 +1,60 @@
+# Passation du lab Fitness (2026-11-30)
+
+Pour une nouvelle session Claude qui reprend le design et le développement des
+maquettes Harmony Fitness. Lire d'abord `fitness/CLAUDE.md` : règles, décisions
+et méthode. Ce fichier ne dit que l'état en cours et ce qui n'est écrit nulle
+part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
+
+## Qui
+
+- Hugo : consultant, décide de la structure. C'est lui qui parle à Claude.
+- Christophe : designer UI. Richard : développeur. Fernando : contact Harmony
+  pour Google.
+
+## Où
+
+- Dépôt GitHub `HarmonyFitness/lab`, dossier `fitness/`, publié sur
+  lab.harmony.ch/fitness/ à chaque push sur `main` (`.github/workflows/deploy.yml`,
+  FTPS). Ne pas modifier `deploy.yml` sans accord.
+- Cahier des charges : pages Notion, qui font foi. Miroirs dans `docs/cdc/`.
+  Questions : `docs/questions.md` et la page Notion « Questions ouvertes ».
+  Identifiants Notion :
+  - B.3 : 3a47b9d96f908103aad3e7522746e152
+  - Section 7 : 38a7b9d96f9081c9ae8deb508eb8c6a5
+  - Questions ouvertes : 3ec7b9d96f90810486c2c310a8f46ccc
+  - Annexe A : 38a7b9d96f908113a40bfd79894c608c
+  - Annexe C : 38a7b9d96f9081d4aa6fe19be04964cc
+
+## Habitudes de travail (demandées par Hugo)
+
+- Après chaque tâche : un commit en français, poussé sur `main` sans demander.
+- Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
+- Après le déploiement, relire le journal du workflow : seuls des fichiers de
+  `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
+- Jeton de version actuel : `2026-11-20a`. Le changer dans toutes les pages
+  dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
+  l'ancien.
+- Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
+  `docs/cdc/` concerné et Notion, dans le même mouvement.
+- Jamais de tiret cadratin. Registre simple (« pour », pas « afin de »).
+- Pas de fichier hors de `fitness/` sans accord.
+
+## En cours
+
+1. **Notes Google absentes des pages club depuis le 20 novembre.** Les pages
+   lisent `data/google.js`, écrit chaque nuit par
+   `.github/workflows/google-places.yml` (script `docs/outils/google-places.js`).
+   La copie est vide parce que le secret GitHub `GOOGLE_PLACES_KEY` n'existe
+   pas encore. À faire par Hugo : créer une clé limitée à Places API (New),
+   avec un plafond quotidien, et la poser en secret. Puis lancer le workflow
+   « Relevé Google des clubs » à la main et vérifier les pages club. Ensuite
+   supprimer l'ancienne clé du lab dans Google Cloud. Ne jamais mettre une clé
+   dans le dépôt ni dans le chat.
+   Jusqu'au 29 novembre la tâche passait au vert malgré l'échec ; corrigé
+   (`shell: bash`), elle passe désormais en rouge sans clé.
+2. **Q76, point 2** : `docs/questions.md` et la page Notion disent que Fernando
+   a lancé la demande d'accès à l'API Google Business Profile. Ce n'est pas
+   confirmé : Hugo a seulement validé le 10 novembre qu'il fallait le faire.
+   Demander à Hugo la réponse de Fernando, puis corriger les deux.
+3. Conditions de l'API Places : le relevé quotidien reste une solution de
+   maquette. En production, API Google Business Profile côté serveur.
