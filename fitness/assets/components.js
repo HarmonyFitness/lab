@@ -3367,26 +3367,36 @@ Object.assign(window.HF.vues, (function () {
   /* B.3 > Trame de la page club > 8 */
   function equipementsBloc(c, base) {
     var cat = H.categorie(c.categorie);
-    var socle = R.equipementsSocle(c.categorie).map(R.equipement).filter(Boolean);
-    var enPlus = R.equipementsEnPlus(c.id).map(R.equipement).filter(Boolean);
+    /* Les espaces bien-être sortent de ce bloc (revue du 2026-11-30) : ils
+       sont listés dans le bloc Bien-être juste dessous, ils l'étaient deux
+       fois. Restent le sport et le pratique. */
+    function sport(e) { return e && !e.bienEtre; }
+    var socle = R.equipementsSocle(c.categorie).map(R.equipement).filter(sport);
+    var enPlus = R.equipementsEnPlus(c.id).map(R.equipement).filter(sport);
     function liste(items) {
-      return '<ul>' + items.map(function (e) {
+      return '<ul class="atouts equipements__liste">' + items.map(function (e) {
         return '<li>' + esc(e.nom) + aValider(e.aValider) + '</li>';
       }).join('') + '</ul>';
     }
+    /* Bloc couché, photo à gauche : la grammaire du hub Sport et du
+       bien-être de l'accueil (Hugo, 2026-11-30 : « on s'ennuie »). Liste
+       cochée, comme les atouts des cartes club (design system). */
     return '<section data-spec="B.3 > Trame de la page club > 8">' +
-      '<h2>Équipements</h2>' +
-      '<div class="grille grille--2">' +
-      '<div><h3>Le socle des clubs ' + esc(cat.nom) + '</h3>' + liste(socle) + '</div>' +
-      (enPlus.length ? '<div><h3>En plus à ' + esc(c.nom) + '</h3>' + liste(enPlus) + '</div>' : '') +
-      '</div>' +
-      /* Maillage interne (Hugo, 2026-10-28) : le plateau a sa page, chaque
-         club y renvoie depuis ce qu'il en montre. */
-      '<p><a class="lien-texte" href="' + (base || '') +
-      'sport/plateau-fitness/">Découvrir le plateau fitness</a></p></section>';
+      '<div class="bloc bloc--couche bloc--equipements">' +
+      V.blocImage('Photo : le plateau de ' + c.nom, 'carre') +
+      '<div class="bloc--couche__texte"><h2 class="titre-section">Équipements</h2>' +
+      '<h3 class="equipements__groupe">Dans tous les clubs ' + esc(cat.nom) + '</h3>' + liste(socle) +
+      (enPlus.length ? '<h3 class="equipements__groupe">En plus à ' + esc(c.nom) + '</h3>' + liste(enPlus) : '') +
+      /* Maillage interne (Hugo, 2026-10-28) : le plateau a sa page. */
+      '<p class="bloc__action"><a class="btn btn--tertiaire btn--petit" href="' + (base || '') +
+      'sport/plateau-fitness/">Découvrir le plateau fitness</a></p>' +
+      '</div></div></section>';
   }
 
-  /* B.3 > Trame de la page club > 9 */
+  /* B.3 > Trame de la page club > 9. Même bloc que le bien-être de
+     l'accueil, en bleu clair (le bien-être a sa couleur, une seule fois par
+     page), photo à droite pour alterner avec les équipements. Les trois
+     liens soulignés empilés deviennent trois actions sur une ligne. */
   function bienEtreBloc(c, base) {
     var b = base || '';
     var espaces = R.bienEtreDuClub(c.id);
@@ -3394,24 +3404,28 @@ Object.assign(window.HF.vues, (function () {
       return D.soins.filter(function (x) { return x.id === id; })[0];
     }).filter(Boolean);
     if (!espaces.length && !soins.length) return '';
-    /* Les espaces en tags, la même grammaire que la ligne « Espaces
-       wellness » des cartes formule : une liste à puces de cinq mots
-       prenait cinq lignes pour dire ce qu'une ligne dit. */
+    var actions = [];
+    if (espaces.length) actions.push('<a class="btn btn--tertiaire btn--petit" href="' + b +
+      'bien-etre/espaces/">Voir les espaces bien-être</a>');
+    /* Les soins du club renvoient à leur page (maillage interne, Hugo,
+       2026-10-28) : sans ce lien, elle n'était liée que depuis le hub. */
+    if (soins.length) actions.push('<a class="btn btn--tertiaire btn--petit" href="' + b +
+      'bien-etre/soins/">Voir les soins</a>');
+    actions.push('<a class="btn btn--tertiaire btn--petit" href="' + b + 'bien-etre/">Tout le bien-être</a>');
     return '<section data-spec="B.3 > Trame de la page club > 9">' +
-      '<h2>Bien-être</h2>' +
+      '<div class="bloc bloc--couche bloc--clair bloc--couche--inverse">' +
+      V.blocImage('Photo : l\'espace bien-être de ' + c.nom, 'carre') +
+      '<div class="bloc--couche__texte"><h2 class="titre-section">Bien-être</h2>' +
       (espaces.length
-        ? V.tagsListe(espaces.map(function (e) { return e.nom; }), espaces.length) +
-          '<p><a class="lien-texte" href="' + b + 'bien-etre/espaces/">Voir nos espaces bien-être</a></p>'
+        ? '<p>Les espaces de ' + esc(c.nom) + ', inclus selon votre formule :</p>' +
+          V.tagsListe(espaces.map(function (e) { return e.nom; }), espaces.length)
         : '') +
-      /* Les soins du club renvoient à leur page (maillage interne, Hugo,
-         2026-10-28) : sans ce lien, elle n'était liée que depuis le hub. */
       (soins.length
-        ? '<p>Aussi à ' + esc(c.nom) + ' : ' + esc(soins.map(function (x) {
-            return x.nom.toLowerCase(); }).join(' et ')) + '.<br>' +
-          '<a class="lien-texte" href="' + b + 'bien-etre/soins/">Voir les soins</a></p>'
+        ? '<p>Aussi sur place : ' + esc(soins.map(function (x) {
+            return x.nom.toLowerCase(); }).join(' et ')) + '.</p>'
         : '') +
-      '<p><a class="lien-texte" href="' + b + 'bien-etre/">Tout le bien-être chez Harmony</a></p>' +
-      '</section>';
+      '<p class="bloc__action bien-etre__actions">' + actions.join('') + '</p>' +
+      '</div></div></section>';
   }
 
   /* B.3 > Trame de la page club > 10 : une carte, un lien vers le site de

@@ -1862,3 +1862,24 @@ a.carte__repere { text-decoration: none; }
    sur mobile). Ignoré sans dommage par les navigateurs qui ne le gèrent pas. */
 h1, h2, h3, .titre-carte { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
+
+/* Équipements et bien-être de la page club (2026-11-30) : deux blocs
+   couchés qui alternent, photo à gauche puis à droite. */
+.bloc--equipements, .bloc--couche--inverse { align-items: center; }
+.bloc--equipements .img, .bloc--couche--inverse .img { aspect-ratio: 4 / 3; }
+.bloc--couche--inverse { grid-template-columns: 3fr 2fr; }
+.bloc--couche--inverse > .img { order: 2; }
+.equipements__groupe { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink-muted);
+  margin: var(--e-4) 0 var(--e-2); }
+.equipements__liste { columns: 2; column-gap: var(--e-6); font-size: 16px; line-height: 24px; margin-bottom: 0; }
+.equipements__liste li { break-inside: avoid; margin: 0 0 var(--e-2); }
+.equipements__liste li + li { margin-top: 0; }
+.equipements__liste li::before { top: 7px; }
+.bien-etre__actions { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-5); }
+@media (max-width: 760px) {
+  .bloc--couche--inverse { grid-template-columns: 1fr; }
+  .bloc--couche--inverse > .img { order: 0; }
+  .equipements__liste { columns: 1; }
+  .bloc--equipements .img, .bloc--couche--inverse .img { aspect-ratio: 16 / 9; }
+}
+.bloc--couche--inverse .tags { margin-bottom: var(--e-3); }
