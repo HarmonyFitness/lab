@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-30i`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30j`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -81,3 +81,4 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
    Passe visuelle faite le même jour (hero photo à droite, tags, listes, planning, boutons mobiles pleine largeur, sans icônes). À reprendre ensuite : équipe, avis, blocs de bas de page.
    Le hub Clubs ne charge pas `google.js` : ses cartes affichent `[adresse]`.
 5. **Revue design appliquée (30 novembre)** : échelle typographique, carte ou colonne, grammaire des liens, variantes de hero, ombres en jetons, feuille consolidée (vérifiée par captures pixel à pixel). Prochaine étape annoncée par Hugo : **travailler la charte graphique**. Photos réelles à demander à Harmony (10 à 15), sans quoi le rendu reste celui d'une maquette.
+6. **Bleu d'action Fitness passé à #006B93 (30 novembre)**. Corporate garde #204D6E, l'École de natation #0079BD. Reporté dans le design system Fitness. Suite annoncée : travailler les composants principaux.

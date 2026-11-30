@@ -74,13 +74,18 @@
      choisie), badge Premium, pied de page, barre récap. Un lien dans le
      texte prend ocean-text et reste souligné : il se reconnaît à sa forme,
      pas à sa seule couleur. */
-  --accent: #204d6e;
-  --accent-fonce: #183c57;
-  --accent-fond: #e8eff5;
-  /* Boutons : retour au bleu de marque, celui du pied de page (Hugo,
-     2026-10-23). L'océan vif (#0079bd) essayé le 2026-10-22 est gardé pour
-     la verticale Aqua (École de natation) : il n'est plus utilisé dans
-     Fitness, le jeton --aqua le conserve pour qu'on ne le perde pas. */
+  /* Bleu d'action de Fitness (Hugo, 2026-11-30) : #006B93, le bleu le plus
+     saturé du logo. Fitness est la verticale de la santé et du dynamisme ;
+     le bleu de marque foncé (#204D6E, surface-brand) reste à la structure
+     (pied de page, bandeau essai) et au corporate. L'océan vif (--aqua)
+     est laissé à l'École de natation. Contraste sur blanc : 6:1. */
+  --accent: #006b93;
+  --accent-fonce: #005780;    /* survol, texte du bouton secondaire ; aussi dans le logo */
+  --accent-fond: #e3f0f6;     /* fond léger lié à l'action */
+  /* Boutons et actions au bleu d'action de Fitness (#006B93 depuis le
+     2026-11-30 ; bleu de marque du 2026-10-23 au 2026-11-30). L'océan vif
+     (#0079bd) est la couleur de l'École de natation : le jeton --aqua le
+     garde, il n'est pas utilisé dans Fitness. */
   --action: var(--accent);
   --action-fonce: var(--accent-fonce);
   --action-fond: var(--accent-fond);
