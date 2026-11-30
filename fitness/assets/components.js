@@ -1584,7 +1584,7 @@ Object.assign(window.HF.vues, (function () {
     if (!dispo) return '';
     var choisi = etat.produitChoisi === p.id;
     var pr = R.prix(p, etat.tarif, etat.engagement, etat);
-    var haut = '', bas = '', pied = '', specRef;
+    var haut = '', bas = '', pied = '', liste = '', specRef;
     /* Sans club, la carte porte quand même l'étape suivante (Hugo,
        2026-10-28, comme sur la landing) : sans bouton, on ne comprenait pas
        qu'il fallait choisir son club. Ce n'est pas un bouton de
@@ -1596,10 +1596,13 @@ Object.assign(window.HF.vues, (function () {
       specRef = 'B.3 > Page Tarifs > Trame > 4';
       var mois = moisEngagement[etat.engagement] || 1;
       var total = (typeof pr.valeur === 'number') ? pr.valeur * mois : null;
+      /* Prix et bouton avant la liste (2026-11-30, modèle des tarifs de
+         Webflow) : on compare d'abord les prix, sur la même ligne d'une
+         colonne à l'autre, puis on lit le détail. */
+      liste = lignesInclusion(p, etat);
       haut =
         '<p class="produit__acces">' + esc(R.ligneAcces(p.categorie)) +
         infoClubs(p.categorie) + '</p>' +
-        lignesInclusion(p, etat) +
         ligneRemise(pr) + ligneRemiseAilleurs(p, etat) +
         (pr.mentionRepli ? '<p class="mention">' + esc(pr.mentionRepli) + '</p>' : '') +
         /* Frais d'inscription configurés dans la boutique (Gym sans
@@ -1623,8 +1626,8 @@ Object.assign(window.HF.vues, (function () {
       haut =
         '<p class="produit__duree">' + esc(texte(p.duree, '[durée]')) + '</p>' +
         '<p class="produit__acces">' + esc(R.ligneAcces(p.categorie)) +
-        infoClubs(p.categorie) + '</p>' +
-        lignesInclusion(p, etat);
+        infoClubs(p.categorie) + '</p>';
+      liste = lignesInclusion(p, etat);
       haut += ligneRemise(pr) +
         (pr.mentionRepli ? '<p class="mention">' + esc(pr.mentionRepli) + '</p>' : '');
       bas =
@@ -1672,7 +1675,8 @@ Object.assign(window.HF.vues, (function () {
       photoProduit(p, pr, etat, o) +
       '<h3>' + H.nomProduitHtml(p) + '</h3>' + haut +
       '<div class="produit__bas">' + bas +
-      '<div class="produit__pied">' + pied + '</div></div></article>';
+      '<div class="produit__pied">' + pied + '</div></div>' +
+      (liste ? '<div class="produit__liste">' + liste + '</div>' : '') + '</article>';
   }
 
   /* L'Extra est une ligne pleine largeur, empilée sous les Abonnements.
