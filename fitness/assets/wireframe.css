@@ -2274,3 +2274,33 @@ h2 { letter-spacing: -.025em; }
    filet du haut. Le contour des blocs s'appliquait aussi aux témoignages
    en colonne et collait le texte au bord (Hugo, 2026-11-30). */
 .colonne, .temoignage.colonne { background: transparent; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; }
+
+/* Recherche de cours (Hugo, 2026-11-30 : « le bazar ») : un champ sur
+   toute la largeur avec sa loupe, puis les menus en grille de largeurs
+   égales. Plus de libellé à gauche, plus de menus taillés sur leur
+   texte. */
+.recherche-cours { display: grid; gap: var(--e-3); margin-bottom: var(--e-3); }
+.recherche-cours__champ { position: relative; display: flex; align-items: center; gap: var(--e-3); }
+.recherche-cours .champ--recherche { flex: 1 1 auto; max-width: none; min-height: 52px; font-size: var(--t-3);
+  padding-left: 44px; border-color: #d0d0d0; border-radius: var(--rayon-petit);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231c1c1c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center / 18px 18px; }
+.recherche-cours .champ--recherche:focus { border-color: var(--ink); }
+.recherche-cours .filtres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e-3); margin: 0; }
+.recherche-cours .filtres select { width: 100%; min-width: 0; border-color: #d0d0d0; font-size: var(--t-2); }
+.recherche-cours .filtres select:hover { border-color: var(--ink); }
+@media (max-width: 1099px) { .recherche-cours .filtres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .recherche-cours .filtres { grid-template-columns: 1fr 1fr; }
+  .recherche-cours .filtres select:first-child { grid-column: 1 / -1; }
+}
+
+/* Soins : la photo suit la hauteur du texte, en vertical (Hugo,
+   2026-11-30). Un soin se montre de près, une personne allongée ou des
+   mains : le format portrait lui va mieux que le paysage. */
+.bloc--couche.soin { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: stretch; gap: var(--e-7); }
+.soin > div:first-child, .soin > div:first-child > .img { height: 100%; }
+.soin .img { aspect-ratio: auto; min-height: 460px; }
+@media (max-width: 760px) {
+  .bloc--couche.soin { grid-template-columns: 1fr; gap: var(--e-5); }
+  .soin .img { aspect-ratio: 4 / 5; min-height: 0; height: auto; }
+}
