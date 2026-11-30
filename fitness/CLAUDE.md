@@ -57,7 +57,7 @@ Cours collectifs : 2 templates seulement, le hub et le gabarit cours. On maquett
   - **Titres en Instrument Sans gras (600) et serrés**, H2 compris. Le grand titre (80 px, 44 sur mobile) est réservé à l'accueil ; les autres H1, page club comprise, restent à 44 px (Hugo : « trop gros » à 64).
   - **Catégories** : le nom du club passe devant le badge. Premium sur fond gris clair, Essential en contour gris foncé, Gym en contour clair, texte anthracite.
   - Le violet des offres reste, en attendant une décision.
-  - **Tarifs en colonnes jointes** (modèle webflow.com/pricing) : colonnes blanches qui partagent leurs filets (`.grille--tarifs`), photo de 140 px, puis nom, accès, prix et bouton alignés en tête, et le détail inclus ensuite sous un filet (`.produit__liste`). Colonne choisie : filet bleu intérieur. Séparées sur mobile.
+  - **Tarifs en colonnes jointes** (modèle webflow.com/pricing) : colonnes blanches qui partagent leurs filets (`.grille--tarifs`), photo de 140 px, puis nom, accès et services inclus (`.produit__liste`), le prix et le bouton restant en pied de colonne, alignés d'une colonne à l'autre (Hugo : « on garde le prix en bas après avoir annoncé les services »). Colonne choisie : filet bleu intérieur. Séparées sur mobile.
   - **Lignes « Non inclus »** : croix grise, libellé gris, « Non inclus » calé à droite. Coches en anthracite.
   - **Recherche de cours** : champ pleine largeur avec loupe, menus de même largeur dessous (5, 3 sur tablette, 2 sur mobile).
   - **Photos des soins en portrait**, à la hauteur du texte. Une colonne (`.colonne`) n'a jamais le contour d'un bloc, seulement son filet du haut.

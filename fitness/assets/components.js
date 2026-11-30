@@ -1596,9 +1596,9 @@ Object.assign(window.HF.vues, (function () {
       specRef = 'B.3 > Page Tarifs > Trame > 4';
       var mois = moisEngagement[etat.engagement] || 1;
       var total = (typeof pr.valeur === 'number') ? pr.valeur * mois : null;
-      /* Prix et bouton avant la liste (2026-11-30, modèle des tarifs de
-         Webflow) : on compare d'abord les prix, sur la même ligne d'une
-         colonne à l'autre, puis on lit le détail. */
+      /* Les services d'abord, le prix ensuite, collé en pied de colonne
+         (Hugo, 2026-11-30 : « on garde le prix en bas après avoir annoncé
+         les services »). */
       liste = lignesInclusion(p, etat);
       haut =
         '<p class="produit__acces">' + esc(R.ligneAcces(p.categorie)) +
@@ -1674,9 +1674,9 @@ Object.assign(window.HF.vues, (function () {
     return '<article class="produit' + (choisi ? ' produit--choisi' : '') + '" data-spec="' + specRef + '">' +
       photoProduit(p, pr, etat, o) +
       '<h3>' + H.nomProduitHtml(p) + '</h3>' + haut +
+      (liste ? '<div class="produit__liste">' + liste + '</div>' : '') +
       '<div class="produit__bas">' + bas +
-      '<div class="produit__pied">' + pied + '</div></div>' +
-      (liste ? '<div class="produit__liste">' + liste + '</div>' : '') + '</article>';
+      '<div class="produit__pied">' + pied + '</div></div></article>';
   }
 
   /* L'Extra est une ligne pleine largeur, empilée sous les Abonnements.

@@ -2319,8 +2319,8 @@ h2 { letter-spacing: -.025em; }
 /* Tarifs en colonnes jointes (2026-11-30, modèle webflow.com/pricing)  */
 /* Les formules forment un seul tableau : des colonnes blanches qui     */
 /* partagent leurs filets, coins arrondis à l'extérieur seulement.      */
-/* Nom, accès, prix et bouton en tête, sur la même ligne d'une colonne  */
-/* à l'autre ; le détail de ce qui est inclus ensuite, sous un filet.   */
+/* Les services d'abord, le prix et le bouton collés en pied de colonne,*/
+/* alignés d'une colonne à l'autre (Hugo, 2026-11-30).                  */
 /* ------------------------------------------------------------------ */
 .grille--tarifs { gap: 0; }
 .grille--tarifs > div { display: flex; }
@@ -2335,10 +2335,10 @@ h2 { letter-spacing: -.025em; }
 .grille--tarifs > div:last-of-type .produit__photo .img { border-top-right-radius: calc(var(--rayon) - 1px); }
 .grille--tarifs .produit h3 { font-size: var(--t-5); margin-bottom: var(--e-1); }
 .grille--tarifs .produit__acces { min-height: 24px; }
-.grille--tarifs .produit__bas { margin-top: var(--e-3); border-top: 0; padding-top: 0; }
+.grille--tarifs .produit__bas { margin-top: auto; padding-top: var(--e-5); border-top: 1px solid var(--line); }
 .grille--tarifs .produit__prix { font-size: var(--t-7); line-height: 1.05; letter-spacing: -.03em; }
 .grille--tarifs .produit__pied { margin-top: 0; padding-top: var(--e-4); }
-.produit__liste { margin-top: var(--e-5); padding-top: var(--e-4); border-top: 1px solid var(--line); }
+.produit__liste { margin-top: var(--e-2); padding-bottom: var(--e-5); }
 .produit__liste .produit__inclus { margin-bottom: 0; }
 /* Colonne choisie : un filet bleu de 2 px dedans, sans décaler les voisines. */
 .grille--tarifs .produit--choisi { box-shadow: inset 0 0 0 2px var(--accent); border-color: var(--line-bloc); }
