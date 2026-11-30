@@ -2348,3 +2348,24 @@ h2 { letter-spacing: -.025em; }
   .grille--tarifs .produit__photo .img { border-radius: calc(var(--rayon) - 1px) calc(var(--rayon) - 1px) 0 0; }
   .grille--tarifs .produit__prix { font-size: var(--t-6); }
 }
+
+/* ------------------------------------------------------------------ */
+/* Photo d'exemple (Hugo, 2026-11-30) : une vraie photo Harmony dans    */
+/* tous les blocs image, pour se projeter. La légende reste posée en    */
+/* bas à gauche : elle dit quelle photo viendra à cet endroit. À        */
+/* retirer quand les vraies photos arrivent.                            */
+/* ------------------------------------------------------------------ */
+.img { position: relative; overflow: hidden; align-items: flex-end; justify-content: flex-start; text-align: left;
+  background: #3a3a3a url("photos/exemple-cours.jpg") center 40% / cover no-repeat; }
+.img::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, 0) 45%); }
+.img__legende { position: relative; display: inline-block; max-width: 100%; margin: 0;
+  padding: 3px 8px; border-radius: var(--rayon-xs); background: rgba(0, 0, 0, .55);
+  color: #fff; font-size: var(--t-1); line-height: 18px; font-weight: 500; }
+/* Le hero de l'accueil a déjà son voile : la légende reste en haut à droite. */
+.hero-accueil__photo .img { background: #3a3a3a url("photos/exemple-cours.jpg") center 40% / cover no-repeat; }
+.hero-accueil__photo .img::before { content: none; }
+/* Logo partenaire : pas une photo, il garde son aplat. */
+.soin__partenaire .img { background: var(--gris-10); }
+.soin__partenaire .img::before { content: none; }
+.soin__partenaire .img__legende { background: none; color: var(--ink-muted); padding: 0; }

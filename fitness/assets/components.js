@@ -1136,7 +1136,10 @@ window.HF.vues = (function () {
   }
 
   function blocImage(legende, variante) {
-    return '<div class="img ' + (variante ? 'img--' + variante : '') + '">' + esc(legende) + '</div>';
+    /* La légende dit quelle photo viendra ici ; la photo d'exemple aide à
+       se projeter en attendant les vraies (Hugo, 2026-11-30). */
+    return '<div class="img ' + (variante ? 'img--' + variante : '') + '"><span class="img__legende">' +
+      esc(legende) + '</span></div>';
   }
 
   /* --- Catégories ------------------------------------------------ */
@@ -2839,7 +2842,7 @@ Object.assign(window.HF.vues, (function () {
     return '<ul class="stories" aria-label="Photos et vidéos du ' + H.lieu() + '">' + STORIES.map(function (st, i) {
       return '<li class="story"><button type="button" class="story__bouton" data-act="story" data-id="' + i + '"' +
         ' aria-label="Agrandir : ' + esc(st.legende) + '">' +
-        '<span class="story__media img">' + esc(st.legende) + '</span>' +
+        '<span class="story__media img"><span class="img__legende">' + esc(st.legende) + '</span></span>' +
         '<div class="story__haut"><span class="story__barre"></span>' +
         '<span class="story__club"><span class="story__avatar" aria-hidden="true"></span>' +
         esc('Harmony ' + c.nom) + '</span></div>' +
@@ -2851,7 +2854,7 @@ Object.assign(window.HF.vues, (function () {
         ? '<div class="visionneuse" role="dialog" aria-modal="true" aria-label="' + esc(ouvert.legende) + '">' +
           '<button type="button" class="visionneuse__fermer" data-act="story-fermer" aria-label="Fermer">×</button>' +
           '<button type="button" class="visionneuse__nav visionneuse__nav--prec" data-act="story-nav" data-id="-1" aria-label="Précédente">‹</button>' +
-          '<div class="visionneuse__media img">' + esc(ouvert.legende) +
+          '<div class="visionneuse__media img"><span class="img__legende">' + esc(ouvert.legende) + '</span>' +
           (ouvert.type === 'video' ? '<span class="story__lecture">' + ICONE_LECTURE + '<span>' + esc(ouvert.duree) + '</span></span>' : '') +
           '</div>' +
           '<button type="button" class="visionneuse__nav visionneuse__nav--suiv" data-act="story-nav" data-id="1" aria-label="Suivante">›</button>' +
