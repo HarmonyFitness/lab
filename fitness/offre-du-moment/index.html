@@ -6,310 +6,89 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Offre du moment | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-01h">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-01i">
 </head>
 <body>
 
-<!-- x-effect et pas seulement x-init : le contenu de la page change avec la
-     campagne, donc le title aussi. Posé une fois au chargement, il resterait
-     sur la campagne précédente. -->
+<!-- Gabarit des landings d'offre (Hugo, 2026-11-30). Une campagne est un
+     objet de DATA.campagnesLanding, sur le modèle du config.js
+     d'offres.harmony.ch. La page sait afficher une promo « chiffre »
+     (222, 888 : un prix, deux durées) et une remise sur les tarifs
+     existants (-250 : prix barré), offre ouverte ou terminée. Pas de
+     prévente. Le choix du club n'est demandé que si
+     l'offre dépend du club (clubRequis), ce qui n'est le cas d'aucun des
+     trois exemples : le bouton mène droit au paiement. -->
 <div x-data="pageOffre" x-init="init()" x-effect="majTitre()">
 
-  <!-- Outillage du wireframe, hors maquette -->
+  <!-- Outillage du wireframe, hors maquette : choisir l'exemple et la
+       phase. Dans le site, la phase se déduit des dates de la campagne. -->
+  <div class="wf-campagne">
+    <span>Wireframe</span>
+    <label>Campagne
+      <select x-model="idCampagne" @change="majUrl()">
+        <template x-for="c in HF.data.campagnesLanding" :key="c.id">
+          <option :value="c.id" x-text="c.nom" :selected="c.id === idCampagne"></option>
+        </template>
+      </select></label>
+    <label>Phase
+      <select x-model="phase" @change="majUrl()">
+        <option value="">Selon les dates</option>
+        <option value="ouverte">Offre ouverte</option>
+        <option value="terminee">Offre terminée</option>
+      </select></label>
+  </div>
 
-  <!-- Header de landing : logo et une seule action. Ni menu, ni espace
-       membre, ni séance d'essai, et pas de barre groupe : sur une page de
-       campagne, tout ce qui emmène ailleurs coûte des conversions payées au
-       clic. Variante non prévue par B.3, à valider (Q50). -->
+  <!-- Compte à rebours collé en haut de l'écran pendant toute la lecture
+       (display: contents pour que le sticky vaille sur toute la page). -->
+  <div class="lo-bandeau-zone" x-html="HF.vues.bandeauLanding(campagne(), { phase: phase })"></div>
+
+  <!-- Header de landing : logo et une seule action (Q50). -->
   <div x-html="HF.vues.enteteLanding('../', { cta: ctaEntete() })"></div>
 
-  <main class="conteneur">
+  <!-- Hero : celui de l'accueil, hors du conteneur (Hugo, 2026-11-30). -->
+  <div x-html="HF.vues.heroLanding(campagne(), { phase: phase })"></div>
 
-    <!-- ====================================================== BLOC 1 -->
-    <!-- Hero de landing : la photo porte la promesse, le panneau porte le
-         nom, l'échéance et l'action. Le compteur est ici, une seule fois
-         pour la page : les cartes ne le répètent pas. -->
-    <template x-if="campagne">
-      <div x-html="HF.vues.heroLanding({
-        photo: 'Visuel de campagne, pleine largeur',
-        surtitre: 'Offre du moment',
-        titreHtml: titreCampagneHtml(),
-        texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        compteur: HF.vues.compteur(HF.regles.finOffre(etat)),
-        cta: { libelle: offres().length ? 'Profiter de l\'offre' : 'Voir les produits en promotion', href: '#offre' },
-        preuves: preuves()
-      })"></div>
-    </template>
-
-    <!-- Sans campagne : la page reste, l'entrée disparaît du menu. On ne
-         renvoie pas une 404 sur une adresse qui vit dans des pubs déjà
-         diffusées et dans des e-mails déjà envoyés. Pas de hero de campagne
-         non plus : il n'y a pas de promesse à porter. -->
-    <template x-if="!campagne">
-      <section data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment" style="padding-top:28px">
-        <h1>Pas d'offre en ce moment</h1>
-        <p>Nos tarifs restent accessibles, et la séance d'essai aussi.</p>
-        <p style="margin-top:16px">
-          <a class="btn" href="../tarifs/">Voir tous nos tarifs</a>
-          <a class="btn btn--secondaire" href="../seance-essai/">Demander une séance d'essai</a>
-        </p>
-        <p class="mention" style="margin-top:12px">
-          L'entrée « Offre du moment » est retirée du menu tant qu'aucune
-          campagne ne tourne.
-        </p>
-      </section>
-    </template>
-
-    <template x-if="campagne">
-      <div class="pile-sections">
-
-        <!-- ====================================================== BLOC 2 -->
-        <!-- L'offre avant le club : la page reçoit du trafic froid venu
-             d'une annonce. On tient d'abord la promesse de la publicité,
-             on demande ensuite (Hugo, 2026-09-16, Q51). -->
-        <section id="offre" data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment">
-          <h2 x-text="offres().length ? 'L\'offre' : 'Ce qui est en promotion'"></h2>
-
-          <!-- Campagne sans produit dédié : la remise porte sur des produits
-               qui vivent sur Tarifs. On l'annonce et on y renvoie, on ne
-               duplique jamais une carte (Q49).
-               Seulement quand c'est elle la campagne : cette page reprend la
-               promesse d'une publicité, une seule. Annoncer une deuxième
-               campagne à côté renverrait ailleurs le visiteur qui vient
-               d'arriver pour la première. -->
-          <div x-show="!offres().length"
-               x-html="HF.vues.annoncePromo(etat, { lienBase: '../tarifs/' + (etat.club ? '?club=' + etat.club : '') })"></div>
-
-          <div class="grille grille--cartes grille--tarifs" style="margin-top:12px">
-            <template x-for="p in offres()" :key="p.id">
-              <div x-html="HF.vues.carteProduit(p, etat, { pied: bouton, sansJours: true })"></div>
-            </template>
-          </div>
-          <div x-html="HF.vues.ligneIndisponible(tous('offre'), etat)"></div>
-        </section>
-
-        <!-- ====================================================== BLOC 3 -->
-        <!-- Pourquoi Harmony. Une landing d'annonce s'adresse à des gens qui
-             ne connaissent pas la marque : le prix seul ne dit pas pourquoi
-             ici plutôt qu'ailleurs. Bloc absent de B.3, ajouté à la demande
-             de Hugo, à valider (Q52). -->
-        <div x-html="HF.vues.pourquoiHarmony('B.3 &gt; Tarifs et offres &gt; Offre du moment (ajout à valider)')"></div>
-
-        <!-- ====================================================== BLOC 4 -->
-        <!-- Preuve sociale. La note et le nombre d'avis sont des faits : ils
-             restent en placeholder tant qu'Harmony ne les a pas donnés, ils
-             ne s'inventent pas. Les témoignages sont le composant partagé,
-             déjà utilisé sur Tarifs et sur le hub des cours. -->
-        <section data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment (ajout à valider)">
-          <h2>Ils s'entraînent chez Harmony</h2>
-          <div style="margin-top:12px" x-html="HF.vues.noteAvis()"></div>
-          <div style="margin-top:16px" x-html="HF.vues.temoignages(3)"></div>
-        </section>
-
-        <!-- ====================================================== BLOC 5 -->
-        <!-- Le club, en dernière étape. Ce n'est plus un péage à l'entrée ni
-             un bloc qui coupe la page en deux : c'est le geste qui suit les
-             arguments. Une fois le club choisi, l'action est ici, pas
-             seulement en haut : personne ne remonte la page pour finir.
-             Quand l'annonce porte déjà le club (?club=), le bloc s'ouvre
-             directement sur l'action. -->
-        <section id="club" data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment">
-          <template x-if="!etat.club">
-            <div>
-              <div class="ordi-seulement" x-html="HF.vues.choixClub(etat, {})"></div>
-              <div class="mobile-seulement" x-html="HF.vues.pastillesMobile(etat)"></div>
-            </div>
-          </template>
-
-          <template x-if="etat.club">
-            <div>
-              <h2>Dernière étape</h2>
-              <div style="margin-top:12px" x-html="HF.vues.clubReplie(etat, {})"></div>
-              <div class="finalise" style="margin-top:12px">
-                <template x-for="p in offres()" :key="p.id">
-                  <div class="finalise__ligne">
-                    <div>
-                      <strong x-html="HF.nomProduitHtml(p)"></strong>
-                      <div class="mention" x-text="p.duree"></div>
-                    </div>
-                    <div class="finalise__prix" x-text="prixOffre(p)"></div>
-                    <button type="button" class="btn" :data-act="'profiter'" :data-id="p.id">
-                      Profiter de l'offre
-                    </button>
-                  </div>
-                </template>
-                <p class="mention" x-show="!offres().length">
-                  Aucune offre dédiée depuis ce club.
-                  <a class="lien-texte" href="../tarifs/">Voir tous nos tarifs</a>
-                </p>
-              </div>
-              <p class="annonce annonce--message" x-show="etat.message" x-text="etat.message"></p>
-            </div>
-          </template>
-        </section>
-
-        <!-- ====================================================== BLOC 6 -->
-        <section data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment">
-          <h2>Conditions</h2>
-          <template x-for="c in conditions()" :key="c.nom">
-            <p class="mention"><strong x-text="c.nom"></strong> : <span x-text="c.texte"></span></p>
-          </template>
-        </section>
-
-        <!-- ====================================================== BLOC 7 -->
-        <section data-spec="B.3 &gt; Tarifs et offres &gt; Offre du moment">
-          <h2>Questions sur l'offre</h2>
-          <div x-html="HF.vues.faq(faqOffre, etat)"></div>
-        </section>
-
-        <!-- ====================================================== BLOC 8 -->
-        <p style="margin-top:32px">
-          <a class="lien-texte" href="../tarifs/">Voir tous nos tarifs</a>
-        </p>
-
-      </div>
-    </template>
-
-    <!-- Pas de CTA séance d'essai ici, et ce n'est pas un oubli : B.3 ne le
-         met pas dans les blocs de cette page, et sur une landing il entrerait
-         en concurrence avec « Profiter de l'offre ». -->
-
-  </main>
+  <main class="conteneur conteneur--landing" x-html="HF.vues.landingOffre(campagne(), { phase: phase, etat: etat })"></main>
 
   <div x-html="HF.vues.piedLanding('../')"></div>
-
-  <!-- Carte en plein écran sur mobile -->
-  <template x-if="etat.carteOuverte">
-    <div x-html="HF.vues.cartePleinEcran(etat, { fixe: true })"></div>
-  </template>
-
 </div>
 
-<script src="../data/data.js?v=2026-12-01h"></script>
-<!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../data/google.js?v=2026-12-01h&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-12-01h"></script>
+<script src="../data/data.js?v=2026-12-01i"></script>
+<script>document.write('<script src="../data/google.js?v=2026-12-01i&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-12-01i"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageOffre', function () {
+    var p = new URLSearchParams(location.search);
+    var ids = HF.data.campagnesLanding.map(function (c) { return c.id; });
     return {
       etat: HF.etatInitial(),
-      /* Contenu à fournir par Harmony : ce sont des arguments de marque, ils
-         ne s'inventent pas. Quatre, parce qu'au-delà personne ne les lit. */
-      faqOffre: [
-        { q: "Jusqu'à quand puis-je en profiter ?",
-          r: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore." },
-        { q: "L'offre est-elle valable dans tous les clubs ?",
-          r: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo." },
-        { q: "Que se passe-t-il à la fin de la période ?",
-          r: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." }
-      ],
-      init: function () {
-        HF.brancher(this.$el, this.etat);
-        HF.brancherSelecteur(this.$el, this.etat);
-        this.majTitre();
+      idCampagne: ids.indexOf(p.get('campagne')) !== -1 ? p.get('campagne') : ids[0],
+      phase: ['ouverte', 'terminee'].indexOf(p.get('phase')) !== -1 ? p.get('phase') : '',
+      init: function () { HF.brancher(this.$el, this.etat); this.majTitre(); },
+      campagne: function () {
+        var id = this.idCampagne;
+        return HF.data.campagnesLanding.filter(function (c) { return c.id === id; })[0];
       },
-      /* Une campagne tourne dès qu'il y a l'un ou l'autre : un produit promo
-         dédié, ou une remise sur des produits existants. Même règle que la
-         section de /tarifs, lue au même endroit. */
-      get campagne() { return HF.regles.offreDuMoment(this.etat); },
-      offres: function () { return HF.regles.offresVisibles(this.etat); },
-      tous: function (type) {
-        return HF.data.produits.filter(function (p) { return p.type === type; });
+      phaseCourante: function () { return HF.vues.phaseLanding(this.campagne(), this.phase); },
+      majTitre: function () { document.title = this.campagne().nom + ' | Harmony Fitness'; },
+      majUrl: function () {
+        var q = new URLSearchParams(location.search);
+        q.set('campagne', this.idCampagne);
+        if (this.phase) q.set('phase', this.phase); else q.delete('phase');
+        history.replaceState(null, '', '?' + q.toString());
       },
-      /* Le nom de la campagne. Une remise sur des produits existants en a un,
-         saisi sur la promotion. Un ensemble d'offres dédiées n'en a pas :
-         chaque offre porte son nom, la campagne qui les réunit n'existe pas
-         dans le modèle. Voir questions.md > Q49. */
-      nomConnu: function () {
-        var offres = this.offres();
-        if (offres.length === 1) return true;
-        return offres.length === 0 && !!HF.regles.promoVisible(this.etat);
-      },
-      titreCampagne: function () {
-        var offres = this.offres();
-        if (offres.length === 1) return offres[0].nom;
-        if (!offres.length) {
-          var promo = HF.regles.promoVisible(this.etat);
-          return promo ? promo.nom : 'Offre du moment';
-        }
-        return '[Nom de la campagne]';
-      },
-      majTitre: function () {
-        document.title = (this.campagne ? this.titreCampagne() : 'Offre du moment') +
-          ' | Harmony';
-      },
-      /* Les trois preuves du hero. Deux se déduisent des données, la
-         troisième est un fait qu'Harmony doit fournir : une note ne
-         s'invente pas, et une note fausse se retourne contre la marque.
-         « Suisse romande » est le seul mot écrit ici : il tient tant que les
-         clubs restent dans les cantons de Genève et de Vaud. */
-      preuves: function () {
-        return [
-          { valeur: String(HF.regles.nbClubs()), libelle: 'clubs en Suisse romande' },
-          { valeur: HF.vues.noteValeur(), libelle: HF.vues.noteSource() },
-          { valeur: String(HF.regles.nbSeancesSemaine()), libelle: 'séances par semaine, incluses' }
-        ];
-      },
-      /* Le header de landing ne porte qu'une action. Tant qu'une campagne
-         tourne, elle emmène à l'offre ; sinon, aux tarifs, parce qu'il n'y a
-         plus rien à prendre ici. */
+      /* Une seule action dans le header, qui suit la phase. */
       ctaEntete: function () {
-        return this.campagne
-          ? { libelle: "Profiter de l'offre", href: '#offre' }
-          : { libelle: 'Voir nos tarifs', href: '../tarifs/' };
-      },
-      /* Le titre du hero passe en HTML : un nom de formule peut porter son
-         niveau en italique, et l'échapper l'afficherait en clair. */
-      titreCampagneHtml: function () {
-        var offres = this.offres();
-        if (offres.length === 1) return HF.nomProduitHtml(offres[0]);
-        return HF.esc(this.titreCampagne());
-      },
-      /* B.3 : « Profiter de l'offre » part droit au tunnel, avec l'offre et le
-         club en paramètre. Pas de barre récap ici : sur une landing, on ne
-         compose pas un panier, on prend l'offre annoncée par la pub.
-         Sans club, la carte porte quand même une action, l'étape suivante :
-         une carte sans bouton sur une landing est une impasse, et c'était le
-         cas ici (Hugo, 2026-09-16). Ce n'est pas un bouton de souscription,
-         la règle de B.3 tient toujours. */
-      bouton: function (p, etat) {
-        /* etat vient de carteProduit, pas de `this` : la fonction est passée
-           en référence, elle perd son contexte. */
-        if (!etat.club) {
-          return '<a class="btn btn--bloc" href="#club">Choisir mon club</a>';
-        }
-        return '<button type="button" class="btn btn--bloc" data-act="profiter" data-id="' +
-          p.id + '">Profiter de l\'offre</button>';
-      },
-      /* Les conditions de ce que la page montre, et rien d'autre. Quand la
-         campagne est une remise sur des produits existants, ce sont les
-         siennes ; quand ce sont des offres dédiées, ce sont les leurs. Une
-         campagne dont la page ne parle pas n'a pas à poser ses conditions
-         ici. */
-      /* Le prix de l'offre, lu par la même règle que les cartes : une seule
-         source, sinon le bloc de finalisation et la carte finiraient par
-         annoncer deux montants. */
-      prixOffre: function (p) {
-        return HF.prixTexte(HF.regles.prix(p, this.etat.tarif, this.etat.engagement, this.etat).valeur);
-      },
-      conditions: function () {
-        var offres = this.offres();
-        if (offres.length) {
-          return offres.map(function (p) {
-            return { nom: p.nom, texte: p.conditions || '[conditions à fournir]' };
-          });
-        }
-        var promo = HF.regles.promoVisible(this.etat);
-        return promo
-          ? [{ nom: promo.nom, texte: promo.conditions || '[conditions à fournir]' }]
-          : [];
+        var ph = this.phaseCourante();
+        if (ph === 'terminee') return { libelle: 'Voir nos tarifs', href: '../tarifs/' };
+        return { libelle: this.campagne().hero.cta, href: '#formules' };
       }
     };
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-01h"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-01i"></script>
 
 </body>
 </html>

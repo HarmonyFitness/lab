@@ -4593,3 +4593,260 @@ window.HF.defiler = function (bouton, sens) {
   liste.scrollBy({ left: sens * pas, behavior: doux ? 'smooth' : 'auto' });
 };
 
+
+/* ------------------------------------------------------------------ */
+/* Gabarit des landings d'offre (Hugo, 2026-11-30)                      */
+/* Une campagne de DATA.campagnesLanding, deux phases : offre ouverte  */
+/* et offre terminée (pas de prévente, Hugo 2026-11-30). Noir et blanc, plus la seule couleur  */
+/* de la campagne (chiffre, badge, compte à rebours). Les boutons       */
+/* d'achat gardent le bleu de la verticale. Le chiffre est le héros.    */
+/* ------------------------------------------------------------------ */
+(function () {
+  var H = window.HF, D = H.data, V = H.vues, esc = H.esc, prix = H.prixTexte;
+
+  function phaseDe(c, force) {
+    if (force) return force;
+    var t = Date.now(), d = c.dates || {};
+    if (d.fin && t > Date.parse(d.fin)) return 'terminee';
+    return 'ouverte';
+  }
+  function dateLongue(iso) {
+    return new Date(iso).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' });
+  }
+  /* Le temps qui reste, en clair. Passée la date (exemple rejoué hors de
+     sa période), on dit la date de fin plutôt qu'un décompte négatif. */
+  function reste(iso) {
+    var ms = Date.parse(iso) - Date.now();
+    if (!(ms > 0)) return "jusqu'au " + dateLongue(iso);
+    var j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    return (j ? j + ' j ' : '') + h + ' h ' + ('0' + m).slice(-2) + ' min';
+  }
+  /* Compte à rebours en cases (jours, heures, minutes, secondes), qui
+     tourne à la seconde. Passée la date (exemple rejoué hors période),
+     il laisse place à la date de fin. */
+  function decompte(iso, variante) {
+    var ms = Date.parse(iso) - Date.now();
+    if (!(ms > 0)) return '<p class="decompte decompte--fini">Offre valable jusqu\'au ' + dateLongue(iso) + '</p>';
+    var u = [['j', 'jours'], ['h', 'heures'], ['m', 'min'], ['s', 's']];
+    return '<div class="decompte' + (variante ? ' decompte--' + variante : '') + '" data-fin="' + esc(iso) + '" role="timer" aria-label="Temps restant avant la fin de l\'offre">' +
+      '<span class="decompte__titre">Fin de l\'offre dans</span><span class="decompte__cases">' +
+      u.map(function (x) { return '<span class="decompte__case"><strong data-u="' + x[0] + '">' + valeur(ms, x[0]) + '</strong><span>' + x[1] + '</span></span>'; }).join('') +
+      '</span></div>';
+  }
+  function valeur(ms, u) {
+    var v = u === 'j' ? Math.floor(ms / 864e5) : u === 'h' ? Math.floor(ms % 864e5 / 36e5) : u === 'm' ? Math.floor(ms % 36e5 / 6e4) : Math.floor(ms % 6e4 / 1e3);
+    return u === 'j' ? String(v) : ('0' + v).slice(-2);
+  }
+  if (!window.__hfDecompte) {
+    window.__hfDecompte = setInterval(function () {
+      document.querySelectorAll('.decompte[data-fin]').forEach(function (el) {
+        var ms = Math.max(0, Date.parse(el.getAttribute('data-fin')) - Date.now());
+        el.querySelectorAll('[data-u]').forEach(function (n) { n.textContent = valeur(ms, n.getAttribute('data-u')); });
+      });
+    }, 1000);
+  }
+  V.decompte = decompte;
+  /* Le bandeau du compte à rebours n'apparaît qu'une fois le hero dépassé :
+     au premier écran, le compteur du hero suffit. */
+  if (!window.__hfBandeau) {
+    window.__hfBandeau = true;
+    var majBandeau = function () {
+      var b = document.querySelector('.lo-bandeau'), h = document.querySelector('.lo-hero-plein');
+      if (!b || !h) return;
+      b.classList.toggle('lo-bandeau--visible', h.getBoundingClientRect().bottom < 0);
+      var m = document.querySelector('.lo-barre-mobile'), f = document.querySelector('.lo .cta-essai');
+      if (m) m.classList.toggle('lo-barre-mobile--visible', h.getBoundingClientRect().bottom < 0 &&
+        !(f && f.getBoundingClientRect().top < window.innerHeight));
+    };
+    window.addEventListener('scroll', majBandeau, { passive: true });
+  }
+
+  function clubsDe(f) { return D.clubs.filter(function (c) { return f.categories.indexOf(c.categorie) !== -1; }); }
+
+
+
+  /* Bandeau collé en haut de l'écran : le compte à rebours reste visible
+     pendant toute la lecture (comme sur offres.harmony.ch). */
+  function bandeau(c, phase) {
+    if (phase === 'terminee') return '';
+    var enCours = Date.parse(c.dates.fin) > Date.now();
+    return '<div class="lo-bandeau"><span class="lo-badge">' + esc(c.badge) + '</span><span>' +
+      (enCours ? 'Fin de l\'offre dans <strong>' + reste(c.dates.fin) + '</strong>' : 'Offre valable <strong>' + reste(c.dates.fin) + '</strong>') +
+      '</span><a class="lo-bandeau__cta" href="#formules">' + esc(c.hero.cta) + '</a></div>';
+  }
+
+  /* Hero : le même que l'accueil (photo pleine largeur, panneau à gauche,
+     boutons, ligne de preuves), avec l'offre à la place de la signature.
+     La couleur de campagne ne tient que sur le badge (Hugo, 2026-11-30). */
+  function hero(c, phase) {
+    var h = c.hero, style = '--campagne:' + c.couleur + ';--campagne-texte:' + c.texteSurCouleur;
+    var badge = '<span class="lo-badge">' + esc(c.badge) + '</span>';
+    var panneau;
+    if (phase === 'terminee') {
+      panneau = badge + '<h1 class="h-display">L\'offre est terminée</h1>' +
+        '<p>Merci pour votre intérêt. Nos abonnements restent accessibles toute l\'année, la séance d\'essai aussi.</p>' +
+        '<p class="hero-accueil__actions"><a class="btn" href="../tarifs/">Voir nos tarifs</a>' +
+        '<a class="btn btn--secondaire" href="../seance-essai/">Demander une séance d\'essai</a></p>';
+    } else {
+      var enCours = Date.parse(c.dates.fin) > Date.now();
+      var titre = c.type === 'remise'
+        ? esc(h.chiffre) + '<span class="lo-h1__ligne">' + esc(h.titre) + '</span>'
+        : '<span class="lo-h1__ligne">' + esc(h.titre) + '</span>' + esc(h.chiffre);
+      panneau = badge + '<h1 class="h-display lo-h1">' + titre + '</h1>' +
+        '<p>' + esc(h.texte) + '</p>' + decompte(c.dates.fin, 'photo') +
+        '<p class="hero-accueil__actions"><a class="btn" href="#formules">' + esc(h.cta) + '</a>' +
+        '</p>' +
+        '<p class="preuves-ligne"><span>' + D.clubs.length + ' clubs à Genève et Vaud</span>' +
+        '<span><span class="preuves-ligne__etoile" aria-hidden="true">★</span>' + esc(V.noteValeur()) + ' sur ' + esc(V.noteSource()) + '</span></p>';
+    }
+    /* Récap des deux formules sur la photo : une audience froide voit tout
+       de suite ce qu'elle achète (encart d'offres.harmony.ch). */
+    var recap = phase === 'terminee' ? '' :
+      '<a class="lo-recap" href="#formules"><span class="lo-recap__titre">' +
+      (c.type === 'remise' ? 'Deux formules, même remise' : 'Deux formules, un seul prix') + '</span>' +
+      c.formules.map(function (f) {
+        return '<span class="lo-recap__ligne"><strong>' + esc(f.titre) + '</strong><span>' + esc(f.duree) + ', ' + clubsDe(f).length + ' clubs</span>' +
+          '<span class="lo-recap__prix">' + (f.prixAvant ? '<s>' + prix(f.prixAvant) + '</s> ' : '') + prix(f.prix) + '</span></span>';
+      }).join('') + '<span class="lo-recap__lien">Comparer les formules</span></a>';
+    return '<div class="lo-entree" style="' + style + '">' +
+      '<div class="hero-plein lo-hero-plein"><section class="hero-accueil" data-spec="Landing d\'offre > Hero (gabarit de l\'accueil)">' +
+      '<div class="hero-accueil__photo"><div class="img"><span class="img__legende">' + esc(h.photo) + '</span></div></div>' +
+      '<div class="hero-accueil__panneau">' + panneau + '</div>' + recap + '</section></div></div>';
+  }
+  /* Barre collée en bas sur mobile : la barre récap de Tarifs, avec le
+     prix, le temps restant et le bouton. Elle apparaît une fois le hero
+     dépassé et s'efface sur le bloc de fin, qui porte déjà le bouton. */
+  function barreMobile(c, phase) {
+    if (phase === 'terminee') return '';
+    var ms = Date.parse(c.dates.fin) - Date.now();
+    var duree = ms > 0 ? 'Fin dans ' + valeur(ms, 'j') + ' j ' + valeur(ms, 'h') + ' h ' + valeur(ms, 'm') + ' min'
+      : 'Jusqu\'au ' + dateLongue(c.dates.fin);
+    return '<div class="barre-recap lo-barre-mobile" data-spec="Landing d\'offre > Barre mobile (barre récap de Tarifs)"><div class="barre-recap__inner">' +
+      '<div><strong>' + esc(c.nom) + '</strong></div>' +
+      '<div class="barre-recap__total">' + esc(c.type === 'remise' ? c.hero.chiffre : c.hero.chiffre) +
+      ' <span class="lo-barre-mobile__fin">' + duree + '</span></div>' +
+      '<a class="btn" href="#formules">' + esc(c.hero.cta) + '</a></div></div>';
+  }
+  V.bandeauLanding = function (c, opts) {
+    return '<div style="--campagne:' + c.couleur + ';--campagne-texte:' + c.texteSurCouleur + '">' + bandeau(c, phaseDe(c, (opts || {}).phase)) + barreMobile(c, phaseDe(c, (opts || {}).phase)) + '</div>';
+  };
+  V.heroLanding = function (c, opts) { return hero(c, phaseDe(c, (opts || {}).phase)); };
+
+  /* Formules : la carte produit de la page Tarifs (mêmes classes, même
+     ordre : accès, services, puis prix et bouton collés en pied), pour
+     qu'un visiteur qui passe de l'une à l'autre retrouve la même carte.
+     Seul ajout : la durée en grand quand le prix est le même pour les
+     deux (promo chiffre). Hugo, 2026-11-30. */
+  function formules(c, phase) {
+    return '<section id="formules" class="lo-formules-section">' +
+      V.enteteSection(c.type === 'remise' ? 'Choisissez votre abonnement' : 'Choisissez votre formule',
+        { intro: c.type === 'remise' ? 'La remise s\'applique aux deux formules, sur 12 mois.' : 'Un seul prix, deux façons d\'en profiter.' }) +
+      '<div class="grille grille--cartes grille--tarifs lo-formules--' + c.type + '">' + c.formules.map(function (f) {
+        var pied = phase === 'ouverte'
+          ? '<a class="btn btn--bloc" href="#paiement" title="souscription.harmony.ch/paiement/?add-to-cart=' + esc(f.produitId) + '">' + esc(f.cta) + '</a>' +
+            '<p class="mention produit__reassurance">' + esc(c.reassurance) + '</p>' : '';
+        return '<div><article class="produit" data-spec="Landing d\'offre > Formule (carte produit de Tarifs)">' +
+          '<h3>' + esc(f.titre) + (f.badge ? ' <span class="produit__etiquette">' + esc(f.badge) + '</span>' : '') + '</h3>' +
+          '<p class="produit__duree">' + esc(f.duree) + '</p>' +
+          '<p class="produit__acces">' + esc(H.regles.ligneAcces(f.categories[f.categories.length - 1])) + '</p>' +
+          (f.prixAvant ? '<p class="mention produit__promo">' + esc(c.badge) + ' : ' + prix(f.prixAvant - f.prix) + ' de remise</p>' : '') +
+          '<div class="produit__liste"><ul class="produit__inclus">' + f.inclus.map(function (l) {
+            return l[1] !== false
+              ? '<li><span class="produit__marque">✓</span><span>' + esc(l[0]) + (typeof l[1] === 'string' ? ' : ' + esc(l[1]) : '') + '</span></li>'
+              : '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' + esc(l[0]) + '</span><span class="produit__non">Non inclus</span></li>';
+          }).join('') + '</ul></div>' +
+          '<div class="produit__bas"><div class="produit__prix">' + prix(f.prix) +
+            (f.prixAvant ? ' <span class="produit__barre">' + prix(f.prixAvant) + '</span>' : '') + '</div>' +
+          '<div class="produit__total">' + esc(f.sousPrix) + '</div>' +
+          (pied ? '<div class="produit__pied">' + pied + '</div>' : '') + '</div></article></div>';
+      }).join('') + '</div></section>';
+  }
+
+  /* Ce qu'en disent les membres : le bloc témoignages du site. Placé après
+     les clubs, juste avant la FAQ et le bloc de fin : une fois qu'on sait
+     ce qu'on achète et où, la preuve par les pairs lève le dernier doute
+     avant de décider (Hugo, 2026-11-30). */
+  function preuves() {
+    return '<section class="lo-temoignages">' + V.enteteSection('Ce qu\'en disent nos membres',
+      { intro: V.noteValeur() + ' sur ' + V.noteSource() + '.' }) + V.temoignages(3) + '</section>';
+  }
+
+  /* Où s'entraîner : ce que chaque formule ouvre, avec le code des
+     catégories. Pas de lien : la landing ne mène qu'au paiement. */
+  function clubs(c) {
+    var commun = D.clubs.filter(function (cl) { return cl.categorie !== 'premium'; });
+    var premium = D.clubs.filter(function (cl) { return cl.categorie === 'premium'; });
+    var nomPremium = c.formules[c.formules.length - 1].titre;
+    var liste = function (l) {
+      return '<ul class="lo-clubs__liste">' + l.map(function (cl) {
+        return '<li>' + esc(cl.nom) + ' ' + V.labelCat(H.categorie(cl.categorie)) + '</li>';
+      }).join('') + '</ul>';
+    };
+    /* La carte des clubs du site, sans lien : la landing ne mène qu'au
+       paiement. Les listes disent ce que chaque formule ouvre. */
+    return '<section id="clubs" class="lo-clubs">' +
+      V.enteteSection('Où vous entraîner', { intro: D.clubs.length + ' clubs dans les cantons de Genève et de Vaud.' }) +
+      '<div class="lo-clubs__colonnes"><div class="lo-clubs__carte">' + V.carte(H.etatInitial()) + '</div></div>' +
+      '<div><h3>Avec les deux formules</h3>' + liste(commun) +
+      '<h3 class="lo-clubs__premium">Avec ' + esc(nomPremium) + ' seulement</h3>' + liste(premium) +
+      '<p class="mention">Piscines et cours aquatiques dans ces clubs.</p></div></div></section>';
+  }
+
+  function nomPremium(c) { return c.formules[c.formules.length - 1].titre; }
+
+  function dansLesClubs(c) {
+    var p = [['Plateau fitness', 'Cardio, renforcement musculaire et accompagnement par nos coachs.', 'Photo : le plateau fitness, un coach et un membre', false],
+      ['Espaces aquatiques', 'Bassins, aquagym et aquabike.', 'Photo : un cours d\'aquagym', true],
+      ['Espaces wellness', 'Sauna et hammam pour récupérer après l\'effort.', 'Photo : l\'espace wellness, sauna', false]];
+    return '<section class="lo-galerie">' + V.enteteSection('Dans les clubs', { intro: 'Ce que vous trouvez en arrivant, dès la première séance.' }) +
+      '<div class="grille grille--3">' + p.map(function (x) {
+        return '<div class="lo-galerie__item">' + V.blocImage(x[2], 'carre') + '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>' +
+          (x[3] ? '<p class="lo-galerie__premium">' + V.labelCat(H.categorie('premium')) + ' Avec le ' + esc(nomPremium(c)) + ' uniquement</p>' : '') + '</div>';
+      }).join('') + '</div></section>';
+  }
+
+  /* Aperçu des cours, par objectif : on se projette dans une semaine type.
+     Les Small Group Training sont à part, en supplément. */
+  function coursApercu(c) {
+    var L = D.landingCours; if (!L) return '';
+    return '<section class="lo-cours">' + V.enteteSection('Cours collectifs : un aperçu',
+        { intro: 'Quelques-uns des cours inclus dans votre formule, parmi bien d\'autres. Le planning varie d\'un club à l\'autre.' }) +
+      '<div class="lo-cours__grille">' + L.groupes.map(function (g) {
+        return '<div class="lo-cours__groupe"><h3>' + esc(g.objectif) + '</h3><ul>' + g.cours.map(function (k) {
+          return '<li' + (k[1] ? ' class="lo-cours__premium" title="Uniquement avec le ' + esc(nomPremium(c)) + '"' : '') + '>' + esc(k[0]) +
+            (k[1] ? ' <span class="lo-cours__p" aria-label="Premium">P</span>' : '') + '</li>';
+        }).join('') + '<li class="lo-cours__plus">et d\'autres</li></ul></div>';
+      }).join('') + '</div>' +
+      '<p class="mention lo-cours__legende"><span class="lo-cours__p" aria-hidden="true">P</span> Uniquement avec le ' + esc(nomPremium(c)) + '</p>' +
+      '<div class="lo-sgt"><div><h3>Small Group Training</h3><p>En petit groupe avec un coach, sur réservation. Ces séances se paient en plus de votre abonnement.</p></div>' +
+      '<p class="lo-sgt__liste"><span class="lo-sgt__badge">En supplément, non inclus</span>' + L.sgt.map(esc).join(', ') + '</p></div></section>';
+  }
+
+  /* Bloc de fin : le bandeau d'essai du site (bleu d'action, photo à
+     droite), avec l'offre à la place de l'essai (Hugo, 2026-11-30). */
+  function fin(c, phase) {
+    if (phase === 'terminee') return '';
+    var enCours = Date.parse(c.dates.fin) > Date.now();
+    var f = c.final || { titre: c.nom, photo: c.hero.photo };
+    return '<section class="cta-essai" data-spec="Landing d\'offre > Bloc de fin (gabarit du bandeau d\'essai)"><div class="cta-essai__texte">' +
+      '<h2>' + esc(f.titre) + '</h2>' +
+      decompte(c.dates.fin, 'sombre') +
+      '<a class="btn" href="#formules">' + esc(c.hero.cta) + '</a></div>' +
+      '<div class="cta-essai__photo">' + V.blocImage(f.photo, 'large') + '</div></section>';
+  }
+
+
+  V.landingOffre = function (c, opts) {
+    var o = opts || {}, phase = phaseDe(c, o.phase);
+    var style = '--campagne:' + c.couleur + ';--campagne-texte:' + c.texteSurCouleur;
+    var corps = '';
+    if (phase !== 'terminee') {
+      corps += formules(c, phase) + dansLesClubs(c) + coursApercu(c) + clubs(c) + preuves() +
+        '<section class="lo-questions">' + V.enteteSection('Questions fréquentes', { intro: 'Une autre question ? Votre club vous répond.' }) +
+        V.faq(c.faq, o.etat || {}) + '<p class="lo-conditions">' + esc(c.conditions) + ' <a href="https://souscription.harmony.ch/termes-et-conditions/" target="_blank" rel="noopener">Conditions générales de vente</a></p></section>' + fin(c, phase);
+    }
+    return '<div class="lo" style="' + style + '" data-spec="Gabarit des landings d\'offre (2026-11-30)">' +
+      '<div class="lo__corps">' + corps + '</div></div>';
+  };
+  V.phaseLanding = phaseDe;
+})();

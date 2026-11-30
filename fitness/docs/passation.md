@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-12-01h`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-12-01i`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -40,6 +40,14 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Pas de fichier hors de `fitness/` sans accord.
 
 ## En cours
+
+0. **Landing d'offre refaite le 30 novembre et publiée** (`offre-du-moment/`). Gabarit config
+   (`DATA.campagnesLanding`) avec trois exemples (888 Black Friday, -250, 222),
+   règles dans CLAUDE.md « Page Offre du moment ». Restent propres à la landing :
+   l'encart récap du hero, les étiquettes de l'aperçu des cours, la galerie
+   (à aligner sur le site si Hugo le demande). Le composant `carte` ne referme
+   pas son `carte-bloc` (sans effet ailleurs, la landing ajoute le `</div>`).
+   Ancienne page sauvée en local seulement (/tmp/offre-ancienne.html).
 
 1. **Notes Google rétablies le 30 novembre (Q76 point 6 mis à jour).** Clé « lab-releve-google-github »
    créée dans Google Cloud (projet harmony-lab), Places API (New) seulement,

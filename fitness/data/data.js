@@ -1402,3 +1402,131 @@ window.DATA = {
     if (sgt.clubs.indexOf(s.club) === -1) sgt.clubs.push(s.club);
   });
 })();
+
+/* ------------------------------------------------------------------ */
+/* Gabarit des landings d'offre (Hugo, 2026-11-30)                      */
+/* Une campagne = un objet, sur le modèle du config.js d'               */
+/* offres.harmony.ch : textes, dates, couleur de campagne, formules.    */
+/* Deux familles d'offres : les promos chiffre (222, 888 Black Friday, */
+/* un prix pour des durées différentes) et les remises sur les tarifs  */
+/* existants (-250 de la rentrée, prix barré). Pas de prévente (Hugo,  */
+/* 2026-11-30). Le futur CMS reprend ces champs tels quels.            */
+/*   type : 'chiffre' (un prix pour des durées différentes) ou          */
+/*          'remise' (prix normal barré, nouveau prix)                  */
+/*   couleur : la couleur de la campagne, une seule ; elle remplace le  */
+/*            violet des offres sur cette page et colore le chiffre, le */
+/*            badge et le compte à rebours. texteSurCouleur : sa paire. */
+/*   clubRequis : faut-il choisir son club avant d'acheter ? Seulement  */
+/*            si l'offre dépend du club (décision du 2026-11-30).       */
+/* ------------------------------------------------------------------ */
+window.DATA.campagnesLanding = [
+  {
+    id: 'blackfriday-888', nom: 'Offre Black Friday 888', type: 'chiffre', badge: 'Black Friday',
+    couleur: '#FFD500', texteSurCouleur: '#1c1c1c', clubRequis: false,
+    dates: { ouverture: '2026-11-25T00:00:00+01:00', fin: '2026-12-01T23:59:59+01:00' },
+    hero: { h1: 'Black Friday : votre abonnement fitness à CHF 888.–', titre: "L'offre de l'année", chiffre: 'CHF 888.–',
+      texte: '12 mois dans 7 clubs, ou 8 mois dans les 10 clubs Harmony des cantons de Genève et de Vaud. Payable sans frais en plusieurs fois, dès CHF 74.– par mois.',
+      cta: 'Je choisis ma formule', photo: 'Photo : un coach accompagne un membre au développé couché' },
+    formules: [
+      { id: 'essential', titre: '888 Essential', badge: '', categories: ['gym', 'essential'],
+        accroche: "Toute l'année pour vous entraîner, près de chez vous.", duree: '12 mois',
+        prix: 888, sousPrix: 'ou en 12x CHF 74.– sans frais avec HeyLight',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', false], ["Linge d'entraînement", false], ['Coaching', '4 séances (valeur CHF 400.–)']],
+        cta: "Je m'abonne au 888 Essential", produitId: '62269' },
+      { id: 'premium', titre: '888 Premium', badge: 'Accès complet', categories: ['gym', 'essential', 'premium'],
+        accroche: 'Tous les clubs, les piscines et le linge fourni.', duree: '8 mois',
+        prix: 888, sousPrix: 'ou en 6x CHF 148.– sans frais avec HeyLight',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', true], ["Linge d'entraînement", true], ['Coaching', '6 séances (valeur CHF 600.–)']],
+        cta: "Je m'abonne au 888 Premium", produitId: '62270' }
+    ],
+    reassurance: 'Paiement sécurisé, HeyLight proposé au paiement.',
+    conditions: "Offre valable du 25 novembre au 1er décembre 2026, pour les nouveaux abonnements. Non cumulable avec une autre promotion. Abonnement sans reconduction tacite à l'issue de la période.",
+    final: { titre: "L'offre Black Friday se termine bientôt", photo: 'Photo : un cours collectif en club' },
+    faq: [
+      { q: "Jusqu'à quand puis-je profiter de l'offre Black Friday ?", r: "Jusqu'au mardi 1er décembre 2026 à 23h59." },
+      { q: 'Quelle différence entre Essential et Premium ?', r: '888 Essential : 12 mois dans 7 clubs. 888 Premium : 8 mois dans les 10 clubs, avec les espaces aquatiques et le linge.' },
+      { q: "Puis-je prendre le 888 Premium si mon club n'est pas un club Premium ?", r: "Oui. Le 888 Premium vous ouvre les 10 clubs Harmony, votre club actuel compris. L'occasion de découvrir les espaces aquatiques et plus de cours collectifs." },
+      { q: 'Quand démarre mon abonnement ?', r: "Quand vous le souhaitez : vous choisissez votre date de début, entre le jour de votre achat et le 31 décembre 2026." },
+      { q: 'Comment fonctionne HeyLight ?', r: 'Vous payez en 12x (Essential) ou 6x (Premium) sans frais. La demande se fait au moment du paiement.' },
+      { q: 'Je suis déjà membre, je peux en profiter ?', r: "Oui, si votre abonnement actuel est sans engagement : c'est l'occasion de passer à une formule avec engagement, au prix Black Friday." }
+    ]
+  },
+  {
+    id: 'rentree-250', nom: 'Offre de rentrée -250', type: 'remise', badge: 'Rentrée',
+    couleur: '#7E3AA8', texteSurCouleur: '#ffffff', clubRequis: false,
+    dates: { ouverture: '2026-08-17T00:00:00+02:00', fin: '2026-09-30T23:59:59+02:00' },
+    hero: { h1: 'Rentrée : CHF 250.– de moins sur votre abonnement annuel', titre: 'sur votre abonnement annuel', chiffre: '−250 CHF',
+      texte: "Essential à CHF 949.– au lieu de CHF 1'199.–, Premium à CHF 1'349.– au lieu de CHF 1'599.–. Payable en 12 fois sans frais.",
+      cta: 'Je choisis ma formule', photo: 'Photo : un cours collectif à la rentrée, énergie du groupe' },
+    formules: [
+      { id: 'essential', titre: 'Essential', badge: '', categories: ['gym', 'essential'],
+        accroche: 'Plateau fitness et cours collectifs, dans 7 clubs.', duree: '12 mois',
+        prixAvant: 1199, prix: 949, sousPrix: 'ou en 12x CHF 79.10 sans frais avec HeyLight',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', false], ['Coaching', '4 séances par an']],
+        cta: "Je m'abonne à Essential", produitId: '[id]' },
+      { id: 'premium', titre: 'Premium', badge: 'Accès complet', categories: ['gym', 'essential', 'premium'],
+        accroche: 'Tous les clubs, piscines et cours aquatiques compris.', duree: '12 mois',
+        prixAvant: 1599, prix: 1349, sousPrix: 'ou en 12x CHF 112.42 sans frais avec HeyLight',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', true], ['Coaching', '6 séances par an']],
+        cta: "Je m'abonne à Premium", produitId: '[id]' }
+    ],
+    reassurance: 'Paiement sécurisé, HeyLight proposé au paiement.',
+    conditions: "Remise de CHF 250.– sur l'abonnement annuel (12 mois), du 17 août au 30 septembre 2026 en ligne, jusqu'au 15 octobre en club. Non cumulable.",
+    final: { titre: "L'offre de rentrée se termine bientôt", photo: 'Photo : un cours collectif en club' },
+    faq: [
+      { q: "L'offre s'applique-t-elle au renouvellement ?", r: 'Oui pour Essential : votre renouvellement passe automatiquement au tarif de rentrée.' },
+      { q: 'Puis-je payer en plusieurs fois ?', r: 'Oui, en 12 mensualités sans frais avec HeyLight.' }
+    ]
+  },
+  {
+    id: 'ete-222', nom: 'Offre 222', type: 'chiffre', badge: 'Offre été',
+    couleur: '#FF9F1C', texteSurCouleur: '#1c1c1c', clubRequis: false,
+    dates: { ouverture: '2026-07-01T00:00:00+02:00', fin: '2026-07-31T23:59:59+02:00' },
+    hero: { h1: 'Cet été, votre abonnement fitness à CHF 222.–', titre: "Tout l'été", chiffre: 'CHF 222.–',
+      texte: "2 mois et 2 semaines dans les clubs Essential, ou 2 mois dans tous les clubs, piscines comprises. Paiement en une fois, sans engagement à l'issue.",
+      cta: 'Je choisis ma formule', photo: 'Photo : un cours collectif en été, lumière naturelle' },
+    formules: [
+      { id: 'essential', titre: '222 Essential', badge: '', categories: ['gym', 'essential'],
+        accroche: 'Les clubs Essential, deux semaines offertes.', duree: '2 mois + 2 semaines',
+        prix: 222, sousPrix: 'Paiement en une fois, sans engagement à l\'issue',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', false], ['Coaching', '1 séance (valeur CHF 100.–)']],
+        cta: "Je m'abonne au 222 Essential", produitId: '54395' },
+      { id: 'premium', titre: '222 Premium', badge: 'Accès complet', categories: ['gym', 'essential', 'premium'],
+        accroche: 'Tous les clubs, piscines et cours aquatiques compris.', duree: '2 mois',
+        prix: 222, sousPrix: 'Paiement en une fois, sans engagement à l\'issue',
+        inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
+          ['Espaces et cours aquatiques', true], ['Coaching', '1 séance (valeur CHF 100.–)']],
+        cta: "Je m'abonne au 222 Premium", produitId: '54400' }
+    ],
+    reassurance: 'Paiement sécurisé. Sans renouvellement automatique.',
+    conditions: "Offre valable du 1er au 31 juillet 2026, en ligne ou en club. Paiement en une fois. Sans engagement et sans renouvellement automatique à l'issue de la période souscrite.",
+    final: { titre: "L'offre d'été se termine bientôt", photo: 'Photo : un cours collectif en club' },
+    faq: [
+      { q: 'Y a-t-il un engagement à la fin de l\'offre ?', r: "Non. Aucun renouvellement automatique : vous restez libre de continuer ou non." },
+      { q: 'Puis-je changer de formule après l\'inscription ?', r: "Oui, directement à l'accueil de votre club." },
+      { q: "Jusqu'à quand puis-je m'inscrire ?", r: "Jusqu'au 31 juillet 2026. Ensuite, le tarif normal s'applique." }
+    ]
+  }
+];
+
+
+/* Aperçu des cours sur les landings d'offre, repris d'offres.harmony.ch
+   (cours-harmony.xlsx, classé par objectif). premium : cours donné
+   seulement dans les clubs Premium. Les Small Group Training sont en
+   supplément, jamais présentés comme inclus. */
+window.DATA.landingCours = {
+  groupes: [
+    { objectif: 'Se renforcer et sculpter', cours: [['Les Mills Body Pump'], ['Pilates'], ['Les Mills Shapes'], ['Cardio Sculpt']] },
+    { objectif: 'Se dépenser', cours: [['HIIT'], ['Boxe'], ['Indoor Cycling'], ['Aqua Bike', true], ['Aqua Gym', true]] },
+    { objectif: 'Se dépasser', cours: [['Hybrid Training by Harmony'], ['Les Mills Grit', true]] },
+    { objectif: 'Danser', cours: [['Zumba'], ['All Styles Dance'], ['Aqua Zumba', true]] },
+    { objectif: 'Bouger mieux et soulager son dos', cours: [['Mobilité Stretching'], ['Gym Douce Dos'], ['Move & Mind']] },
+    { objectif: 'Se détendre', cours: [['Yoga'], ['Cours Zen'], ['Sophrologie Stretching'], ['Air Yoga', true]] }
+  ],
+  sgt: ['Cross Training', 'HIIT Boxing', 'TRX Pilates', 'Flow']
+};

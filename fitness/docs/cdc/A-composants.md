@@ -121,6 +121,7 @@ L'inventaire ci-dessus traite la page Tarifs comme une seule ligne de complexit�
 - **Bande** — TOUS — S (2026-11-30). Aplat teinté sur toute la largeur de la fenêtre qui regroupe deux sections liées (infos pratiques et planning sur la page club). Une seule par page, sinon elle ne distingue plus rien.
 - **Tableau de disponibilité par club** — FIT — S. Une colonne par espace bien-être, une ligne par club, déduit des équipements. Réutilisable pour toute matrice club × attribut.
 - **En-tête, hero et pied de landing** — FIT, MAA — M à eux trois. Variante de gabarit pour les pages de campagne, voir 6.1 et l'Annexe B.3. À valider par Harmony.
+- **Gabarit de landing d'offre** — TOUS — M (2026-11-30). Une campagne est une fiche (type promo chiffre ou remise, dates, couleur de campagne, hero, formules avec leur produit, conditions, FAQ), sur le modèle des pages d'offres.harmony.ch. Assemble des composants existants : hero immersif, carte produit de Tarifs, témoignages, carte des lieux, FAQ, bandeau d'essai en bloc de fin, barre récap en barre mobile. Deux pièces propres : le compte à rebours en cases (hero et bloc de fin) et l'encart récap des formules sur la photo. Offre ouverte ou terminée, déduite des dates. Le choix du lieu n'est demandé que si l'offre en dépend.
 
 ## A.3 Composants spécifiques par verticale
 
