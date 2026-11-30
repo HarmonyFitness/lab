@@ -2860,3 +2860,7 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
   p.indispo:has(.lien-texte) { grid-template-columns: auto minmax(0, 1fr); }
   p.indispo:has(.lien-texte) .lien-texte { grid-column: 2; margin-left: 0; }
 }
+/* Sans bleu (Hugo, 2026-11-30 : « pas beau avec le bleu ») : le segment
+   choisi en anthracite plein. L'encart sans club garde son bleu léger. */
+.segments button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.segments button[aria-pressed="true"]:hover { background: var(--ink); color: #fff; }
