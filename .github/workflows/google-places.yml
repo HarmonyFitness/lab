@@ -34,6 +34,9 @@ jobs:
 
       - name: Lire les fiches Google
         id: releve
+        # bash explicite : -o pipefail, sinon l'échec du script est masqué par tee
+        # et la tâche passe au vert sans rien relever (du 20 au 29 novembre).
+        shell: bash
         env:
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
         run: |
