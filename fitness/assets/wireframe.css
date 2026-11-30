@@ -2373,3 +2373,16 @@ h2 { letter-spacing: -.025em; }
 .soin__partenaire .img { background: var(--gris-10); }
 .soin__partenaire .img::before { content: none; }
 .soin__partenaire .img__legende { background: none; color: var(--ink-muted); padding: 0; }
+
+/* Hero de l'accueil sur mobile (Hugo, 2026-11-30 : « pas assez haut ») :
+   presque tout l'écran, le texte posé en bas sur un voile qui monte du
+   bas, la photo libre au-dessus. La suite de la page se devine encore
+   sous le bord (l.écran moins 24 px). */
+@media (max-width: 760px) {
+  .hero-accueil, body:has(.wf-barre) .hero-accueil { display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: calc(100svh - var(--haut-entetes) - var(--e-5)); }
+  .hero-accueil::after { background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .9) 30%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .05) 85%, rgba(0, 0, 0, 0) 100%); }
+  .hero-accueil__photo .img { background-position: 66% 0%; background-size: auto 78%; background-color: #000; align-items: flex-start; justify-content: flex-end; }
+  .hero-accueil__panneau { padding: var(--e-6) var(--e-5) var(--e-5); }
+  .hero-accueil .preuves--photo { margin-top: var(--e-6); }
+}

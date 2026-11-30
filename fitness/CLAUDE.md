@@ -61,6 +61,7 @@ Cours collectifs : 2 templates seulement, le hub et le gabarit cours. On maquett
   - **Lignes « Non inclus »** : croix grise, libellé gris, « Non inclus » calé à droite. Coches en anthracite.
   - **Recherche de cours** : champ pleine largeur avec loupe, menus de même largeur dessous (5, 3 sur tablette, 2 sur mobile).
   - **Accueil, quatre façons de s'entraîner** : cartes blanches à contour fin (en colonnes ouvertes, « les éléments volent », Hugo), photo 4/3 d'un bord à l'autre, lien aligné en pied, Small Group Training en une mention.
+  - **Hero de l'accueil sur mobile** : la hauteur de l'écran moins 24 px (Hugo : « pas assez haut » ; remplace la règle du 2026-10-23 « pas de hauteur d'écran sur mobile »). Photo en haut, texte posé en bas sur un voile qui monte du bas.
   - **Photo d'exemple** `assets/photos/exemple-cours.jpg` (cours collectif, Drive d'Axelle, publication validée par Hugo le 2026-11-30) dans tous les blocs image, légende posée en étiquette en bas à gauche (`.img__legende`). À remplacer par les vraies photos, emplacement par emplacement.
   - **Photos des soins en portrait**, à la hauteur du texte. Une colonne (`.colonne`) n'a jamais le contour d'un bloc, seulement son filet du haut.
   - Dans `wireframe.css`, ces règles sont regroupées en fin de feuille (section « Direction monochrome »), au-dessus des jetons de `:root` modifiés.
