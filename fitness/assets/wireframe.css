@@ -114,7 +114,7 @@
   /* Niveau d'une formule : le mot qui suit la catégorie dans son nom
      (« Premium Platinum »). Ni l'action, ni l'outillage, ni l'offre : une
      teinte à part, pour qu'on ne prenne pas un niveau pour une catégorie. */
-  --niveau: #8a6a1f;
+  --niveau: #9a6f12;      /* or chaud, 4,5:1 sur blanc */
 
   --police: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --police-titres: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
@@ -731,9 +731,10 @@ h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
 .produit--lien h2 a, .produit--lien h3 a, .produit--lien h4 a { color: var(--ink); text-decoration: none; }
 .produit--lien:hover h2 a, .produit--lien:hover h3 a, .produit--lien:hover h4 a {
   text-decoration: underline; text-underline-offset: 3px; }
-/* Niveau d'une formule (« Platinum ») : même style que le reste du nom
-   (2026-11-30). L'italique doré se lisait comme un effet de gabarit. */
-.niveau { font-style: normal; color: inherit; }
+/* Niveau d'une formule (« Platinum ») : en or, droit, même graisse que
+   le nom (Hugo, 2026-11-30 : sans couleur, « Platinum » ne se
+   différenciait pas ; l'italique doré essayé avant faisait gabarit). */
+.niveau { font-style: normal; color: var(--niveau); }
 .produit__acces { font-size: var(--t-2); color: var(--gris-60); margin-bottom: var(--e-3); }
 
 /* Point d'info : survol sur ordinateur, toucher sur mobile. Le déclencheur
