@@ -1437,8 +1437,8 @@ Object.assign(window.HF.vues, (function () {
       if (inc.derive === 'wellness') {
         var espaces = R.espacesDeFormule(p.categorie);
         if (!espaces.length) {
-          return '<li class="non"><span class="produit__marque">·</span><span>' +
-            esc(inc.libelle) + ' : Non inclus</span></li>';
+          return '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' +
+            esc(inc.libelle) + '</span><span class="produit__non">Non inclus</span></li>';
         }
         return '<li><span class="produit__marque">✓</span><span>' +
           esc(inc.libelle) + tagsListe(espaces.map(function (e) { return e.nom; })) +
@@ -1456,8 +1456,8 @@ Object.assign(window.HF.vues, (function () {
           esc(inc.libelle) + esc(compte) + detail + '</span></li>';
       }
       if (v === false || v === undefined) {
-        return '<li class="non"><span class="produit__marque">·</span><span>' +
-          esc(inc.libelle) + ' : Non inclus</span></li>';
+        return '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' +
+          esc(inc.libelle) + '</span><span class="produit__non">Non inclus</span></li>';
       }
       return '<li><span class="produit__marque">✓</span><span>' +
         esc(inc.libelle) + ' : ' + esc(v) + '</span></li>';
