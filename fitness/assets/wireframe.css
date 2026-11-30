@@ -2821,3 +2821,6 @@ body:has(.barre-promo) .hero-plein { --haut-entetes: 145px; }
   .modes .produit .carte__action { margin-top: auto; }
 }
 .soin .soin__partenaire .img { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--rayon); }
+/* Nom de l'objectif en bleu de la verticale (Hugo, 2026-11-30), accueil
+   et page club : il porte la couleur, le nombre reste en anthracite. */
+.objectif-carte .titre-carte, .objectif-carte .titre-carte a { color: var(--accent); }
