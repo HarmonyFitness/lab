@@ -856,11 +856,80 @@ window.HF.vues = (function () {
      n'apparaît jamais (B.3). Icône et mot sur ordinateur, icône seule sur
      mobile : l'aria-label garde le nom. Les sites défilent dans leur propre
      bande, pour que le lien reste visible quand la ligne déborde. */
+  /* Barre promo, en haut de toutes les pages du site tant qu'une campagne
+     tourne (Hugo, 2026-11-30) : une ligne dans la couleur de la campagne,
+     l'offre, le temps restant et le lien vers la landing. La campagne est
+     la première de DATA.campagnesLanding ouverte à cette date. La landing
+     ne l'affiche pas : elle a son propre compte à rebours. */
+  /* Plusieurs campagnes en même temps : la barre devient un slider (Hugo,
+     2026-11-30). Une offre à la fois, chacune dans sa couleur, qui change
+     toutes les 6 secondes ; pause au survol et au focus, flèches pour
+     passer à la main, pas de défilement automatique si l'utilisateur
+     réduit les animations. Dans le lab, ?promos=toutes montre toutes les
+     campagnes, ouvertes ou non, pour juger le slider. */
+  function campagnesEnCours() {
+    var t = Date.now(), toutes = /[?&]promos=toutes/.test(location.search);
+    return (D.campagnesLanding || []).filter(function (c) {
+      return toutes || ((!c.dates.ouverture || t >= Date.parse(c.dates.ouverture)) && t <= Date.parse(c.dates.fin));
+    });
+  }
+  function slidePromo(c, i) {
+    var ms = Date.parse(c.dates.fin) - Date.now(), j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+    var reste = ms <= 0 ? 'jusqu\'au ' + new Date(c.dates.fin).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' })
+      : j >= 1 ? 'plus que ' + j + ' j ' + h + ' h' : 'plus que ' + h + ' h';
+    return '<a class="barre-promo__slide' + (i === 0 ? ' barre-promo__slide--actif' : '') + '" href="' + (H.racineSite || '') +
+      'offre-du-moment/?campagne=' + esc(c.id) + '" style="--campagne:' + esc(c.couleur) + ';--campagne-texte:' + esc(c.texteSurCouleur) + '"' +
+      (i === 0 ? '' : ' aria-hidden="true" tabindex="-1"') + '><span class="barre-promo__inner"><strong>' + esc(c.badge) + '</strong>' +
+      (c.type === 'remise'
+        ? '<span>' + esc(c.hero.chiffre) + '</span><span class="barre-promo__titre barre-promo__titre--apres">' + esc(c.hero.titre) + '</span>'
+        : '<span class="barre-promo__titre">' + esc(c.hero.titre.replace(/ :$/, '')) + ' :</span><span>' + esc(c.hero.chiffre) + '</span>') +
+      '<span class="barre-promo__reste">' + reste + '</span>' +
+      '<span class="barre-promo__lien">Voir l\'offre</span></span></a>';
+  }
+  function barrePromo(liste) {
+    var l = liste || campagnesEnCours();
+    if (!l.length) return '';
+    var plusieurs = l.length > 1;
+    return '<div class="barre-promo' + (plusieurs ? ' barre-promo--slider' : '') + '" data-spec="Barre promo (campagnes en cours)"' +
+      (plusieurs ? ' role="region" aria-roledescription="carrousel" aria-label="Offres en cours"' : '') +
+      ' style="--campagne:' + esc(l[0].couleur) + ';--campagne-texte:' + esc(l[0].texteSurCouleur) + '">' +
+      l.map(slidePromo).join('') +
+      (plusieurs ? '<button type="button" class="barre-promo__fleche barre-promo__fleche--prec" data-promo="-1" aria-label="Offre précédente">‹</button>' +
+        '<button type="button" class="barre-promo__fleche barre-promo__fleche--suiv" data-promo="1" aria-label="Offre suivante">›</button>' +
+        '<span class="barre-promo__points" aria-hidden="true">' + l.map(function (c, i) {
+          return '<span' + (i === 0 ? ' class="actif"' : '') + '></span>'; }).join('') + '</span>' : '') +
+      '</div>';
+  }
+  function promoAller(barre, sens) {
+    var sl = barre.querySelectorAll('.barre-promo__slide'), pts = barre.querySelectorAll('.barre-promo__points span');
+    var i = [].indexOf.call(sl, barre.querySelector('.barre-promo__slide--actif'));
+    var n = (i + sens + sl.length) % sl.length;
+    sl[i].classList.remove('barre-promo__slide--actif'); sl[i].setAttribute('aria-hidden', 'true'); sl[i].setAttribute('tabindex', '-1');
+    sl[n].classList.add('barre-promo__slide--actif'); sl[n].removeAttribute('aria-hidden'); sl[n].removeAttribute('tabindex');
+    if (pts.length) { pts[i].classList.remove('actif'); pts[n].classList.add('actif'); }
+    barre.style.setProperty('--campagne', sl[n].style.getPropertyValue('--campagne'));
+    barre.style.setProperty('--campagne-texte', sl[n].style.getPropertyValue('--campagne-texte'));
+  }
+  if (!window.__hfPromo) {
+    window.__hfPromo = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-promo]');
+      if (b) promoAller(b.closest('.barre-promo'), +b.getAttribute('data-promo'));
+    });
+    setInterval(function () {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.barre-promo--slider').forEach(function (b) {
+        if (!b.matches(':hover') && !b.matches(':focus-within')) promoAller(b, 1);
+      });
+    }, 6000);
+  }
+  function t0() { return Date.now(); }
+
   function barreGroupe() {
     /* Les univers et le site courant viennent de la fiche site : la barre
        est la même sur les cinq sites, seul l'univers souligné change. */
     var liens = D.site.groupe;
-    return '<div class="barre-groupe" data-spec="B.3 > Arborescence > Barre groupe">' +
+    return barrePromo() + '<div class="barre-groupe" data-spec="B.3 > Arborescence > Barre groupe">' +
       '<div class="barre-groupe__inner">' +
       '<nav class="barre-groupe__sites" aria-label="Sites Harmony">' +
       liens.map(function (l) {
@@ -904,7 +973,9 @@ window.HF.vues = (function () {
           { nom: 'Espaces wellness', href: base + 'bien-etre/espaces/' },
           { nom: 'Massage & physiothérapie', href: base + 'bien-etre/soins/' }
         ] }] },
-      { nom: 'Tarifs', href: base + 'tarifs/', signal: campagne,
+      /* Plus de point violet sur Tarifs (Hugo, 2026-11-30) : la barre
+         promo en haut de page annonce déjà la campagne. */
+      { nom: 'Tarifs', href: base + 'tarifs/',
         groupes: [{ liens: [
           { nom: 'Tous les tarifs', href: base + 'tarifs/' },
           campagne ? { nom: 'Offre du moment', href: base + 'offre-du-moment/', promo: true } : null
@@ -1384,7 +1455,7 @@ window.HF.vues = (function () {
   }
   return {
     actionCarte: actionCarte, labelCat: labelCat,
-    barreGroupe: barreGroupe, entete: entete, enteteLanding: enteteLanding,
+    barreGroupe: barreGroupe, barrePromo: barrePromo, entete: entete, enteteLanding: enteteLanding,
     heroLanding: heroLanding, pied: pied, piedLanding: piedLanding,
     filAriane: filAriane,
     blocImage: blocImage, badgeCategorie: badgeCategorie, panneauCategorie: panneauCategorie,

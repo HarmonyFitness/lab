@@ -2771,3 +2771,36 @@ body:has(.wf-campagne) .hero-accueil { height: calc(100svh - var(--haut-entetes)
   body:has(.lo-barre-mobile) .pied { padding-bottom: 96px; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .lo-barre-mobile { transition: none; } }
+/* Barre promo de tout le site (Hugo, 2026-11-30) : la couleur de la    */
+/* campagne, une ligne, un lien vers sa landing. Au-dessus de la barre  */
+/* groupe, sur toutes les pages sauf la landing. Plusieurs campagnes :  */
+/* un slider, une offre à la fois, flèches et points.                   */
+.barre-promo { position: relative; background: var(--campagne); color: var(--campagne-texte); font-size: var(--t-2); transition: background-color .3s ease; }
+.barre-promo__slide { display: none; color: inherit; text-decoration: none; }
+.barre-promo__slide--actif { display: block; }
+.barre-promo__slide:hover, .barre-promo__slide:focus-visible { color: inherit; }
+.barre-promo__inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px var(--e-4);
+  max-width: var(--large); margin: 0 auto; padding: 8px calc(var(--gouttiere) + 40px); text-align: center; }
+.barre-promo__titre { margin-right: calc(-1 * var(--e-4) + 4px); }
+.barre-promo__reste { font-variant-numeric: tabular-nums; opacity: .85; }
+.barre-promo__lien { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.barre-promo__slide:hover .barre-promo__lien { text-decoration-thickness: 2px; }
+.barre-promo__fleche { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 28px; padding: 0;
+  border: 0; border-radius: var(--rayon-xs); background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.barre-promo__fleche:hover { background: rgba(0, 0, 0, .1); }
+.barre-promo__fleche--prec { left: var(--gouttiere); }
+.barre-promo__fleche--suiv { right: var(--gouttiere); }
+.barre-promo__points { position: absolute; right: calc(var(--gouttiere) + 44px); top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+.barre-promo__points span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; }
+.barre-promo__points span.actif { opacity: 1; }
+body:has(.barre-promo) .hero-plein { --haut-entetes: 145px; }
+@media (prefers-reduced-motion: reduce) { .barre-promo { transition: none; } }
+@media (max-width: 760px) {
+  .barre-promo__inner { gap: 2px var(--e-3); padding: 6px 40px; font-size: var(--t-1); }
+  .barre-promo__titre, .barre-promo__reste, .barre-promo__points { display: none; }
+  .barre-promo__fleche--prec { left: 4px; } .barre-promo__fleche--suiv { right: 4px; }
+  body:has(.barre-promo) .hero-plein { --haut-entetes: 128px; }
+}
+.barre-promo__titre--apres { margin: 0 0 0 calc(-1 * var(--e-4) + 4px); }
+.apercu-sombre { padding: var(--e-5); background: var(--surface-brand); border-radius: var(--rayon); }
+.apercu-sombre .decompte { margin: 0; }

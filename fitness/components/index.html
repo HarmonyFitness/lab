@@ -283,6 +283,28 @@
       Aucun produit choisi : la barre récap n'existe pas.
     </p>
 
+    <h3 class="h-bloc">3.8 Barre promo</h3>
+    <p class="mention">En haut de toutes les pages (sauf la landing) tant qu'une campagne est
+      ouverte, dans la couleur choisie pour la campagne (conseil : violet ou jaune / orange,
+      choix libre). Un lien vers la landing. Plusieurs campagnes : un slider, une offre à la
+      fois, toutes les 6 secondes, pause au survol, flèches et points. Deux ou trois offres
+      au plus. Dans le lab, <code>?promos=toutes</code> sur une page montre le slider.</p>
+    <p class="apercu__etiquette">Une offre</p>
+    <div x-html="HF.vues.barrePromo([HF.data.campagnesLanding[0]])"></div>
+    <p class="apercu__etiquette">Plusieurs offres</p>
+    <div x-html="HF.vues.barrePromo(HF.data.campagnesLanding)"></div>
+
+    <h3 class="h-bloc">3.9 Landing d'offre</h3>
+    <p class="mention">Gabarit config des offres de l'année (promo chiffre 222, 888 ; remise
+      -250), une campagne = une fiche. Hero de l'accueil avec compte à rebours en cases et
+      encart récap des formules, carte produit de Tarifs, carte des clubs, témoignages, FAQ,
+      bandeau d'essai en bloc de fin, barre récap en barre mobile. Page complète :
+      <a href="../offre-du-moment/">Offre du moment</a> (choix de l'exemple dans la barre du wireframe).</p>
+    <p class="apercu__etiquette">Compte à rebours en cases</p>
+    <div class="apercu-sombre" x-html="HF.vues.decompte(HF.data.campagnesLanding[0].dates.fin, 'sombre')"></div>
+    <p class="apercu__etiquette">Hero de la landing</p>
+    <div x-html="HF.vues.heroLanding(HF.data.campagnesLanding[0], { phase: 'ouverte' })"></div>
+
     <!-- ============================================================ -->
     <h2 id="contenu" class="h-bloc">4. Contenu</h2>
 

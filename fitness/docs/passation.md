@@ -48,6 +48,10 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
    (à aligner sur le site si Hugo le demande). Le composant `carte` ne referme
    pas son `carte-bloc` (sans effet ailleurs, la landing ajoute le `</div>`).
    Ancienne page sauvée en local seulement (/tmp/offre-ancienne.html).
+   Barre promo sur tout le site (slider si plusieurs campagnes, `?promos=toutes`
+   pour la voir à plusieurs), point violet du menu retiré, démos dans
+   `/components/` (3.8 et 3.9). Erreur JS déjà présente sur `/components/` :
+   la démo 4.5 du compteur lit `HF.produit('bf-premium').validite`, absent.
 
 1. **Notes Google rétablies le 30 novembre (Q76 point 6 mis à jour).** Clé « lab-releve-google-github »
    créée dans Google Cloud (projet harmony-lab), Places API (New) seulement,
