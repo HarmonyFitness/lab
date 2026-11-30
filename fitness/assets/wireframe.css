@@ -40,16 +40,16 @@
   /* Surfaces et encres du système. Le blanc domine : la page est blanche,
      une carte se détache par son fond teinté, pas par une bordure. */
   --surface: #ffffff;
-  --surface-tint: #f4f7f9;     /* cartes et blocs posés sur la page */
-  --surface-brand: #204d6e;    /* bandeau pleine largeur : le pied de page */
-  --line: #e3e9ee;             /* filets de liste, jamais autour d'une carte */
-  --line-strong: #7a8b97;      /* bordures de champs et de boutons, 3:1 */
-  --ink: #1b2731;
-  --ink-muted: #4c565c;        /* texte secondaire, lisible sur les trois surfaces */
+  --surface-tint: #f5f5f5;     /* cartes et blocs posés sur la page */
+  --surface-brand: #222222;    /* bandeau pleine largeur : le pied de page */
+  --line: #e3e3e3;             /* filets de liste, jamais autour d'une carte */
+  --line-strong: #8a8a8a;      /* bordures de champs et de boutons, 3:1 */
+  --ink: #1c1c1c;
+  --ink-muted: #595959;        /* texte secondaire, lisible sur les trois surfaces */
   /* Bloc photo en attente de sa vraie photo : un dégradé ardoise, comme le
      hero, plutôt qu'un aplat gris (Hugo, 2026-10-28). Il se lit comme une
      photo, pas comme une boîte vide. */
-  --photo-vide: linear-gradient(135deg, #22303a 0%, #3e505d 45%, #6b7e8b 100%);
+  --photo-vide: linear-gradient(135deg, #4b4b4b 0%, #6a6a6a 45%, #9b9b9b 100%);
   --photo-legende: rgba(255, 255, 255, .82);
   /* Bleu clair : le bleu pâle du logo, un peu grisé. Il donne de la couleur
      aux moments calmes de la page sans virer au cyan pâle des cabinets
@@ -61,36 +61,40 @@
      pointillés. Le lac prend le bleu clair. Pas de tons chauds : la couleur
      vient des photos (Hugo, 2026-10-22). */
   --carte-terre: #ffffff;
-  --carte-ailleurs: #edf1f4;
-  --carte-frontiere: #a9b7c2;
-  --bleu-clair: #dce8f2;
+  --carte-ailleurs: #f0f0f0;
+  --carte-frontiere: #b8b8b8;
+  --bleu-clair: #f0f0f0;
   --erreur: #b42318;           /* erreurs de formulaire, 6,1:1 sur blanc ; absent du design system, à y reporter */
-  --bleu-clair-trait: #c6dae9;
+  --bleu-clair-trait: #d9d9d9;
 
   /* Les gris du lab, rebranchés sur le système. Les noms restent pour que
      les règles existantes suivent sans être réécrites. */
   --gris-00: var(--surface);
   --gris-03: var(--surface);
   --gris-05: var(--surface-tint);
-  --gris-10: #edf1f4;
+  --gris-10: #ededed;
   --gris-20: var(--line);
   --gris-40: var(--line-strong);
   --gris-60: var(--ink-muted);
-  --gris-80: #33414c;
+  --gris-80: #2b2b2b;
   --gris-95: var(--ink);
 
   /* harmony-blue : la couleur de la marque. État choisi (sélecteurs, carte
      choisie), badge Premium, pied de page, barre récap. Un lien dans le
      texte prend ocean-text et reste souligné : il se reconnaît à sa forme,
      pas à sa seule couleur. */
+  /* Direction monochrome (2026-11-30, sur le modèle de webflow.com) : noir,
+     blanc, gris, et une seule couleur par verticale. Fitness prend le bleu
+     du logo, #0079BD (4,7:1 sur blanc). L'École de natation passe sur un
+     vert d'eau à proposer. Historique ci-dessous. */
   /* Bleu d'action de Fitness (Hugo, 2026-11-30) : #006B93, le bleu le plus
      saturé du logo. Fitness est la verticale de la santé et du dynamisme ;
      le bleu de marque foncé (#204D6E, surface-brand) reste à la structure
      (pied de page, bandeau essai) et au corporate. L'océan vif (--aqua)
      est laissé à l'École de natation. Contraste sur blanc : 6:1. */
-  --accent: #006b93;
-  --accent-fonce: #005780;    /* survol, texte du bouton secondaire ; aussi dans le logo */
-  --accent-fond: #e3f0f6;     /* fond léger lié à l'action */
+  --accent: #0079bd;
+  --accent-fonce: #00659e;    /* survol, texte du bouton secondaire ; aussi dans le logo */
+  --accent-fond: #e9f3fa;     /* fond léger lié à l'action */
   /* Boutons et actions au bleu d'action de Fitness (#006B93 depuis le
      2026-11-30 ; bleu de marque du 2026-10-23 au 2026-11-30). L'océan vif
      (#0079bd) est la couleur de l'École de natation : le jeton --aqua le
@@ -98,9 +102,9 @@
   --action: var(--accent);
   --action-fonce: var(--accent-fonce);
   --action-fond: var(--accent-fond);
-  --aqua: #0079bd;
-  --lien: #1b6e90;
-  --focus: #2480a6;
+  --aqua: #00808a;
+  --lien: #00659e;
+  --focus: #0079bd;
 
   /* Offres chiffrées : violet réservé à l'offre du moment et aux remises. */
   --promo: #7e3aa8;
@@ -108,13 +112,13 @@
 
   /* Catégories de clubs : le poids du badge les distingue, discret, teinté,
      plein. La forme et le mot restent, jamais la couleur seule. */
-  --cat-gym: #3a4247;
-  --cat-gym-fond: #e4e8eb;
-  --cat-essential: #155e7e;
-  --cat-essential-fond: #dceaf3;
+  --cat-gym: #4a4a4a;
+  --cat-gym-fond: #ffffff;
+  --cat-essential: #1c1c1c;
+  --cat-essential-fond: #e6e6e6;
   /* Premium en Pantone 3025 C (#004f71, Hugo, 2026-10-28) : avec le bleu
      des boutons, le label se lisait comme un bouton. */
-  --cat-premium: #004f71;
+  --cat-premium: #222222;
 
   /* Outillage du wireframe : vert, pointillés et police à chasse fixe. Plus
      de violet, qui est devenu la couleur des offres : on ne doit jamais
@@ -149,17 +153,17 @@
   --t-9: 56px;
 
   --rayon-xs: 4px;
-  --rayon-petit: 10px;
-  --rayon: 16px;
-  --rayon-grand: 24px;
+  --rayon-petit: 6px;
+  --rayon: 8px;
+  --rayon-grand: 12px;
   --rayon-pilule: 999px;
 
   /* Ombres (2026-11-30) : posé (carte blanche sur un aplat), survol (carte
      cliquable), barre collante, panneau (menus, carte plein écran). */
-  --ombre-1: 0 1px 2px rgba(14, 26, 35, .04);
-  --ombre-survol: 0 12px 32px rgba(14, 26, 35, .08);
-  --ombre-barre: 0 6px 20px rgba(14, 26, 35, .06);
-  --ombre-panneau: 0 12px 32px rgba(14, 26, 35, .14);
+  --ombre-1: none;
+  --ombre-survol: none;
+  --ombre-barre: 0 1px 0 #e3e3e3;
+  --ombre-panneau: 0 12px 32px rgba(0, 0, 0, .12);
 
   /* Échelle d'espacement sur une base de 4. Toute marge du lab en vient. */
   --e-1: 4px;
@@ -2135,3 +2139,134 @@ main > .hote-collant + .bande { margin-top: var(--e-5); }
 .apercu-clubs__liste li > a { text-decoration: none; }
 .apercu-clubs__liste li > a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .colonnes-demo { display: grid; gap: var(--e-3); }
+
+
+/* ================================================================== */
+/* Direction monochrome (2026-11-30, inspirée de webflow.com)          */
+/* Noir, blanc, gris clair. Un bloc = fond gris très clair + contour    */
+/* fin, coins à 8 px, sans ombre. La couleur de la verticale ne sert    */
+/* qu'à l'action : boutons, liens, état choisi. Le bloc qui doit        */
+/* ressortir passe en noir, c'est le seul effet fort de la page.       */
+/* ================================================================== */
+:root { --line-bloc: #e3e3e3; --line-bloc-survol: #bdbdbd; }
+
+/* Titres : gras et serrés. */
+h1, h2 { font-weight: 600; letter-spacing: -.03em; }
+h2 { letter-spacing: -.025em; }
+.h-display { letter-spacing: -.035em; }
+
+/* Boutons : coins nets, plus de pilule. */
+.btn { border-radius: var(--rayon-petit); }
+.btn--secondaire { color: var(--ink); border-color: #d0d0d0; }
+.btn--secondaire:hover { background: var(--surface-tint); border-color: var(--ink); color: var(--ink); }
+.btn.btn--tertiaire, .btn--tertiaire:hover { color: var(--ink); }
+.btn--tertiaire::after { color: var(--accent); }
+
+/* Blocs et cartes : gris clair et contour fin. */
+.bloc, .produit, .carte-club, .coach, .temoignage, .objectif-carte, .panneau-cat, .club-replie,
+.extra, .avis-google__avis, .faq-bloc, .planning__vide, .destinataire, .confirmation {
+  border: 1px solid var(--line-bloc); box-shadow: none; }
+.produit--lien:hover, .carte-club:hover, .coach:hover, .objectif-carte:hover, a.bloc:hover {
+  border-color: var(--line-bloc-survol); box-shadow: none; }
+.formules__ligne { border: 1px solid var(--line-bloc); }
+
+/* Bande pratique : gris, blocs blancs contourés dedans. */
+.bande .infos, .bande .seances { box-shadow: none; border: 1px solid var(--line-bloc); }
+.bande .jours__jour { border: 1px solid var(--line-bloc); }
+.bande .jours__jour--choisi { border-color: var(--accent); }
+.infos { border: 1px solid var(--line-bloc); }
+
+/* Bloc bien-être : plus de bleu clair, un bloc comme les autres. */
+.bloc--clair { background: var(--surface-tint); border: 1px solid var(--line-bloc); }
+
+/* Bandeau essai : le bloc noir de la page, bouton à la couleur de la verticale. */
+/* Le bloc fort : un anthracite, pas un noir pur (Hugo, 2026-11-30). */
+.cta-essai { background: #222222; }
+.cta-essai .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cta-essai .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.cta-essai p { color: rgba(255, 255, 255, .72); }
+
+/* Hero de l'accueil : voile noir neutre, plus de bleu ardoise. */
+.hero-accueil__photo .img { background: #4a4a4a; }
+.hero-accueil::after { background: linear-gradient(to right, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .5) 40%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, 0) 85%); }
+.hero-accueil .btn:not(.btn--secondaire) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hero-accueil .btn:not(.btn--secondaire):hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+/* Pied de page blanc, colonnes de liens, filet au-dessus des mentions. */
+.pied { background: var(--surface); color: var(--ink-muted); border-top: 1px solid var(--line); }
+.pied h2 { color: var(--ink); }
+.pied a { color: var(--ink-muted); }
+.pied a:hover { color: var(--ink); }
+.pied :focus-visible { outline-color: var(--focus); }
+.pied .btn { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pied .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pied .champ { border-color: #d0d0d0; }
+.pied__bas { border-top-color: var(--line); color: var(--ink-muted); }
+.pied a.pied__hors { color: #9a9a9a; }
+
+/* Catégories : du plus léger au plus plein, en noir et gris. */
+.badge-cat--gym, .label-cat--gym, .carte__repere--gym { border-color: #c4c4c4; }
+
+/* Tags : contour gris, sans fond. */
+.tag { background: var(--surface); border-color: var(--line-bloc); }
+
+/* Chiffres-titres en noir : la couleur reste à l'action. */
+.objectif-carte__nombre, .preuves__valeur { color: var(--ink); }
+.objectif-carte__nombre { font-weight: 500; }
+/* Carte des clubs : le lac garde un bleu très pâle, seul repère d'eau. */
+.carte__lac { fill: var(--accent-fond); stroke: #cfe3f1; }
+.carte__nom--lac { fill: #6f8fa6; }
+.carte__nom--ailleurs { fill: #8a8a8a; }
+/* Titres de bloc et manifeste : même poids que les titres de section. */
+.titre-section, .bloc--couche__texte h2 { font-weight: 600; letter-spacing: -.025em; }
+.manifeste { font-weight: 500; letter-spacing: -.03em; }
+.pied h2 { letter-spacing: -.01em; }
+.pied__news h2 { font-weight: 600; letter-spacing: -.02em; }
+.pied__news p { color: var(--ink-muted); }
+
+/* ------------------------------------------------------------------ */
+/* Correctifs de la revue du 2026-11-30 (direction monochrome)          */
+/* ------------------------------------------------------------------ */
+
+/* 1. Moins de boîtes. Une liste se pose sur le blanc, séparée par des
+   filets ; seul un objet qu'on clique (club, article, coach, objectif)
+   garde le bloc gris. */
+.formules { gap: 0; border-top: 1px solid var(--line); }
+.formules__ligne { background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; padding: var(--e-5) 0; }
+.extra { background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; padding: var(--e-5) 0; margin-bottom: 0; }
+.extra:first-of-type { border-top: 1px solid var(--line); }
+.extra__inclus { color: var(--ink); background: var(--surface-tint); }
+/* Les quatre façons de s'entraîner : des colonnes, pas des cartes. Le
+   vide sous un texte court redevient du blanc, pas une boîte vide. */
+.modes .produit { background: transparent; border: 0; padding: 0; }
+.modes .produit__photo { margin: 0 0 var(--e-4); }
+.modes .produit__photo .img { border-radius: var(--rayon); }
+.modes .produit .carte__action { padding-top: var(--e-3); }
+
+/* 2. Des titres qui portent la page. */
+.h-display { font-size: 80px; line-height: 80px; letter-spacing: -.04em; }
+/* Les autres H1 gardent leur taille (Hugo, 2026-11-30) : seul l'accueil
+   prend le grand titre. */
+@media (max-width: 760px) {
+  .h-display { font-size: var(--t-8); line-height: 46px; letter-spacing: -.03em; }
+}
+
+/* 3. Catégories : le nom du club passe devant le badge. Texte gris foncé,
+   Premium sur fond gris, Essential et Gym en contour. */
+.badge-cat, .label-cat { background: var(--surface); color: var(--ink-muted); border: 1px solid var(--line-bloc); }
+.badge-cat--essential, .label-cat--essential { background: var(--surface); color: var(--ink); border-color: #c8c8c8; }
+.badge-cat--premium, .label-cat--premium { background: #ececec; color: var(--ink); border-color: #ececec; }
+.badge-cat--gym, .label-cat--gym { border-color: var(--line-bloc); }
+.apercu-clubs__categories { line-height: 2; }
+
+/* 4. Le bleu ne sert qu'à agir : boutons, liens du texte, état choisi. */
+.btn--tertiaire::after { color: inherit; }
+.coach__photo { color: var(--ink); border: 1px solid var(--line-bloc); }
+.modes .produit .carte__action { margin-top: var(--e-3); }
+.apercu-clubs__categories .lien-texte { display: inline-block; }
+/* Page club : le H1 des pages intérieures (44 px), le grand titre reste
+   réservé à l'accueil. */
+.hero-club h1, .hero-club--photo-cote h1 { font-size: var(--t-8); line-height: 50px; letter-spacing: -.03em; }
+@media (max-width: 760px) { .hero-club h1, .hero-club--photo-cote h1 { font-size: var(--t-7); line-height: 42px; } }

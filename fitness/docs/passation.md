@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-30l`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30m`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -83,4 +83,5 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 5. **Revue design appliquée (30 novembre)** : échelle typographique, carte ou colonne, grammaire des liens, variantes de hero, ombres en jetons, feuille consolidée (vérifiée par captures pixel à pixel). Prochaine étape annoncée par Hugo : **travailler la charte graphique**. Photos réelles à demander à Harmony (10 à 15), sans quoi le rendu reste celui d'une maquette.
 6. **Bleu d'action Fitness passé à #006B93 (30 novembre)**. Corporate garde #204D6E, l'École de natation #0079BD. Reporté dans le design system Fitness. Suite annoncée : travailler les composants principaux.
 7. **Composants principaux (30 novembre)** : carte formule, bandeau essai, carte club, avis. Prochaine étape probable : socle commun aux cinq sites et charte Harmony Corporate.
-8. **Charte (30 novembre)** : titres en Instrument Sans, en ligne. Le système de traits des en-têtes (filets + intro obligatoire) a été essayé puis retiré par Hugo : à laisser au UI designer. Il vit sur la branche `piste-traits` (ne pas la fusionner). Questions laissées ouvertes : H2 en 400 ou 500 (fin en Instrument Sans), espace autour du point médian des noms de clubs.
+8. **Charte (30 novembre)** : titres en Instrument Sans, en ligne. Le système de traits des en-têtes (filets + intro obligatoire) a été essayé puis retiré par Hugo : à laisser au UI designer. Il vit sur la branche `piste-traits` (ne pas la fusionner). Espace autour du point médian des noms de clubs : à régler.
+9. **Direction monochrome (30 novembre, en ligne)** sur le modèle de webflow.com : noir et blanc, une couleur par verticale (Fitness #0079BD), blocs gris clair à contour fin, bandeau essai anthracite, pied de page blanc, titres gras. Voir CLAUDE.md, « Fidélité attendue ». Règles regroupées en fin de `wireframe.css`. Reste : couleur de l'École de natation, sort du violet des offres, vraies photos.

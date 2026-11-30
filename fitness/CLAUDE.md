@@ -47,6 +47,17 @@ Cours collectifs : 2 templates seulement, le hub et le gabarit cours. On maquett
 
 ## Fidélité attendue
 
+- **Direction monochrome (Hugo, 2026-11-30, sur le modèle de webflow.com). Remplace les décisions de couleur plus bas quand elles se contredisent.** Hugo : « des mélanges de bleus bizarres, un style moyen, du design très IA ».
+  - **Noir et blanc, une couleur par verticale.** Fitness prend le bleu du logo, #0079BD (4,7:1 sur blanc), survol #00659E, fond d'état #E9F3FA. Plus de bleu clair, de bleu ardoise ni de bleu foncé. L'École de natation devra prendre une autre couleur (vert d'eau, #00808A en proposition), puisque #0079BD lui était réservé.
+  - **Gris neutres, sans teinte** : texte #1C1C1C (anthracite, pas de noir pur, Hugo), texte secondaire #595959, fond de bloc #F5F5F5, filets #E3E3E3.
+  - **Le bleu ne sert qu'à agir** : boutons principaux, liens dans le texte, état choisi. Flèches des liens tertiaires et initiales des coachs en anthracite.
+  - **Bloc = fond gris clair + contour fin**, coins à 8 px, sans ombre ; au survol, le contour fonce. Seuls les objets qu'on clique sont des blocs (club, article, coach, objectif). Les listes (formules de l'accueil, Extras) sont des lignes sur fond blanc séparées par des filets. Les quatre façons de s'entraîner de l'accueil sont des colonnes ouvertes.
+  - **Boutons à coins nets** (6 px), plus de pilule. Secondaire blanc à contour gris, texte anthracite.
+  - **Un seul bloc fort par page : le bandeau essai en anthracite #222**, bouton bleu. Le pied de page passe en blanc, filet au-dessus.
+  - **Titres en Instrument Sans gras (600) et serrés**, H2 compris. Le grand titre (80 px, 44 sur mobile) est réservé à l'accueil ; les autres H1, page club comprise, restent à 44 px (Hugo : « trop gros » à 64).
+  - **Catégories** : le nom du club passe devant le badge. Premium sur fond gris clair, Essential en contour gris foncé, Gym en contour clair, texte anthracite.
+  - Le violet des offres reste, en attendant une décision.
+  - Dans `wireframe.css`, ces règles sont regroupées en fin de feuille (section « Direction monochrome »), au-dessus des jetons de `:root` modifiés.
 - **Design system recalé sur le lab le 2026-11-30** (Hugo) : l'artefact « Harmony Fitness » reprend les décisions prises depuis le 22 octobre (boutons au bleu de marque, Premium en 3025 C, échelle typo en 9 tailles, ombres, carte ou colonne, pas de surtitre ni de picto décoratif) et une section « Composants partagés du lab ». **Le lab fait foi** : toute décision de design prise ici se reporte dans l'artefact. Harmony Corporate n'a pas encore été recalé ; Sports de combat, École de natation et Famille n'ont pas de système.
 - **Design system Harmony Fitness appliqué** (Hugo, 2026-10-22, Q65). Le système est l'artefact « Harmony Fitness » (claude.ai/artifact/5N3saSTZVSaQagzxbAiHbH). Couleurs, polices, rayons et espacements en viennent, par les jetons de `wireframe.css`. Ce qui fait un wireframe reste : blocs photo en placeholder, crochets, `data-spec`, sélecteur d'état.
 - Les noms de jetons du lab sont gardés (`--accent`, `--gris-*`, `--rayon`, `--e-*`) et branchés sur les valeurs du système. Une valeur du système qui change se change dans `:root`, à un seul endroit.
