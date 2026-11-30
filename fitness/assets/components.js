@@ -944,7 +944,18 @@ window.HF.vues = (function () {
        ouvre le déroulant. Il s'ouvre au survol et au focus, sans
        JavaScript, comme le point d'info de Tarifs : au toucher, la flèche
        prend le focus et ouvre. */
+    /* Un menu qui n'ouvrirait qu'un lien n'est pas un déroulant (revue du
+       header, 2026-11-30) : Tarifs hors campagne devient un lien simple. */
+    var nbLiens = function (m) {
+      return m.groupes.reduce(function (n, g) { return n + g.liens.length; }, 0) + (m.tous ? 1 : 0);
+    };
     var nav = menus.map(function (m) {
+      var signal = m.signal ? '<span class="nav-signal" title="Une offre est en cours"></span>' +
+        '<span class="sr-only"> (offre en cours)</span>' : '';
+      if (nbLiens(m) <= 1) {
+        return '<div class="nav-rub nav-rub--simple"><a class="nav-rub__lien" href="' + m.href + '"' +
+          (m.nom === courante ? ' aria-current="page"' : '') + '>' + esc(m.nom) + signal + '</a></div>';
+      }
       return '<div class="nav-rub' + (m.nom === 'Clubs' ? ' nav-rub--large' : '') + '">' +
         '<a class="nav-rub__lien" href="' + m.href + '"' + (m.nom === courante ? ' aria-current="page"' : '') + '>' +
         esc(m.nom) + (m.signal ? '<span class="nav-signal" title="Une offre est en cours"></span>' +
@@ -969,6 +980,11 @@ window.HF.vues = (function () {
       '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>' +
       '<div class="burger__panneau">' +
       menus.map(function (m) {
+        if (nbLiens(m) <= 1) {
+          return '<a class="burger__rub burger__rub--lien" href="' + m.href + '"' +
+            (m.nom === courante ? ' aria-current="page"' : '') + '>' + esc(m.nom) +
+            (m.signal ? '<span class="nav-signal" title="Une offre est en cours"></span>' : '') + '</a>';
+        }
         return '<details class="burger__rub"' + (m.nom === courante ? ' open' : '') + '>' +
           '<summary' + (m.nom === courante ? ' aria-current="page"' : '') + '>' + esc(m.nom) +
           (m.signal ? '<span class="nav-signal" title="Une offre est en cours"></span>' : '') + CHEVRON + '</summary>' +
