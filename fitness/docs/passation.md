@@ -50,12 +50,14 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
    Reste à faire :
    - Plafond quotidien : « Modifier le quota » est grisé sur ce compte (essai
      gratuit). À poser quand le compte passe en payant.
-   - Supprimer l'ancienne clé « Places API - maquettes fitness.harmony.ch »
-     (référents HTTP, elle était lisible dans les pages). Avant, trouver ce
-     qui appelle encore l'API : 3 requêtes GetPlace le 30 novembre au matin,
-     avant que le relevé ait une clé.
-   - Demander à Hugo à quoi sert la clé « harmony-site-places » (10 novembre,
-     même réglage que la nouvelle). Ne pas y toucher sans réponse.
+   - Ancienne clé « Places API - maquettes fitness.harmony.ch » supprimée le
+     30 novembre (accord de Hugo). Plus aucun appel depuis le 20 novembre
+     environ, aucun appel Maps JavaScript en 30 jours. Récupérable dans
+     Google Cloud jusqu'à fin décembre.
+   - La clé « harmony-site-places » sert au site actuel harmony.ch (Hugo,
+     confirmé par les métriques : 20 à 45 appels par jour, le lab n'appelle
+     Google que par le relevé). Ne pas y toucher. Elle partage le projet,
+     donc la tranche gratuite mensuelle de Google, avec le relevé du lab.
    Ne jamais mettre une clé dans le dépôt ni dans le chat.
    Cache : `google.js` est appelé avec la date du jour. Un navigateur qui a
    chargé la page le même jour avant le relevé garde l'ancienne copie jusqu'au
