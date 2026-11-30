@@ -1422,7 +1422,7 @@ window.DATA = {
 window.DATA.campagnesLanding = [
   {
     id: 'blackfriday-888', nom: 'Offre Black Friday 888', type: 'chiffre', badge: 'Black Friday',
-    couleur: '#FFD500', texteSurCouleur: '#1c1c1c', clubRequis: false,
+    couleur: '#FFD500', texteSurCouleur: 'var(--ink)', clubRequis: false,
     dates: { ouverture: '2026-11-25T00:00:00+01:00', fin: '2026-12-01T23:59:59+01:00' },
     hero: { h1: 'Black Friday : votre abonnement fitness à CHF 888.–', titre: "L'offre de l'année", chiffre: 'CHF 888.–',
       texte: '12 mois dans 7 clubs, ou 8 mois dans les 10 clubs Harmony des cantons de Genève et de Vaud. Payable sans frais en plusieurs fois, dès CHF 74.– par mois.',
@@ -1484,7 +1484,7 @@ window.DATA.campagnesLanding = [
   },
   {
     id: 'ete-222', nom: 'Offre 222', type: 'chiffre', badge: 'Offre été',
-    couleur: '#FF9F1C', texteSurCouleur: '#1c1c1c', clubRequis: false,
+    couleur: '#FF9F1C', texteSurCouleur: 'var(--ink)', clubRequis: false,
     dates: { ouverture: '2026-07-01T00:00:00+02:00', fin: '2026-07-31T23:59:59+02:00' },
     hero: { h1: 'Cet été, votre abonnement fitness à CHF 222.–', titre: "Tout l'été", chiffre: 'CHF 222.–',
       texte: "2 mois et 2 semaines dans les clubs Essential, ou 2 mois dans tous les clubs, piscines comprises. Paiement en une fois, sans engagement à l'issue.",

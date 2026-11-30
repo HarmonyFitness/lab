@@ -11,41 +11,31 @@
    une valeur qui change dans le système change ici à un seul endroit. */
 
 /* Polices locales, pas Google Fonts : aucune page ne dépend du réseau.
-   Figtree pour tout, chiffres compris : la police condensée des prix a
-   été retirée (Hugo, 2026-10-22). Sous-ensemble latin de Fontsource 5.3.0,
-   licence OFL dans assets/fonts/. */
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("fonts/figtree-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: italic; font-weight: 400; font-display: swap;
-  src: url("fonts/figtree-latin-400-italic.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("fonts/figtree-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("fonts/figtree-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: italic; font-weight: 600; font-display: swap;
-  src: url("fonts/figtree-latin-600-italic.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url("fonts/figtree-latin-700-normal.woff2") format("woff2"); }
-/* Titres en Instrument Sans (Hugo, 2026-11-30) : sobre mais originale,
-   lettres serrées, de la tension, « va plus avec le sport ». Le texte
-   courant reste en Figtree. Fontsource 5.3.0, licence OFL. */
+   Une seule police, Instrument Sans, titres, texte et chiffres
+   (Hugo, 2026-11-30 : Figtree retirée). Sous-ensemble latin de
+   Fontsource 5.3.0, licence OFL dans assets/fonts/. */
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/instrument-sans-latin-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap;
   src: url("fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap;
   src: url("fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); }
-
+@font-face { font-family: "Instrument Sans"; font-style: italic; font-weight: 600; font-display: swap;
+  src: url("fonts/instrument-sans-latin-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/instrument-sans-latin-700-normal.woff2") format("woff2"); }
 :root {
   /* Surfaces et encres du système. Le blanc domine : la page est blanche,
      une carte se détache par son fond teinté, pas par une bordure. */
   --surface: #ffffff;
-  --surface-tint: #f5f5f5;     /* cartes et blocs posés sur la page */
-  --surface-brand: #222222;    /* bandeau pleine largeur : le pied de page */
-  --line: #e3e3e3;             /* filets de liste, jamais autour d'une carte */
-  --line-strong: #8a8a8a;      /* bordures de champs et de boutons, 3:1 */
-  --ink: #1c1c1c;
-  --ink-muted: #595959;        /* texte secondaire, lisible sur les trois surfaces */
+  --surface-tint: #f6f5f3;     /* cartes et blocs posés sur la page */
+  --surface-brand: var(--ink);    /* bandeau pleine largeur : le pied de page */
+  --line: #e5e3e0;             /* filets de liste, jamais autour d'une carte */
+  --line-strong: #8a8885;      /* bordures de champs et de boutons, 3:1 */
+  --ink: #1c1c1b;
+  --ink-muted: #5c5b58;        /* texte secondaire, lisible sur les trois surfaces */
   /* Bloc photo en attente de sa vraie photo : un dégradé ardoise, comme le
      hero, plutôt qu'un aplat gris (Hugo, 2026-10-28). Il se lit comme une
      photo, pas comme une boîte vide. */
@@ -61,9 +51,9 @@
      pointillés. Le lac prend le bleu clair. Pas de tons chauds : la couleur
      vient des photos (Hugo, 2026-10-22). */
   --carte-terre: #ffffff;
-  --carte-ailleurs: #f0f0f0;
+  --carte-ailleurs: var(--surface-tint);
   --carte-frontiere: #b8b8b8;
-  --bleu-clair: #f0f0f0;
+  --bleu-clair: var(--surface-tint);
   --erreur: #b42318;           /* erreurs de formulaire, 6,1:1 sur blanc ; absent du design system, à y reporter */
   --bleu-clair-trait: #d9d9d9;
 
@@ -72,11 +62,11 @@
   --gris-00: var(--surface);
   --gris-03: var(--surface);
   --gris-05: var(--surface-tint);
-  --gris-10: #ededed;
+  --gris-10: var(--line);
   --gris-20: var(--line);
   --gris-40: var(--line-strong);
   --gris-60: var(--ink-muted);
-  --gris-80: #2b2b2b;
+  --gris-80: var(--ink);
   --gris-95: var(--ink);
 
   /* harmony-blue : la couleur de la marque. État choisi (sélecteurs, carte
@@ -87,18 +77,18 @@
      et gris. Fitness : #0079BD, le bleu vif du logo (4,7:1 sur blanc). Les
      autres verticales sont notées ici pour mémoire, elles ne servent pas
      dans Fitness : corporate #204D6E (aussi surface-brand), Sports de
-     combat #002855, École de natation #3A5BA9, Famille #007D96. */
+     combat #002855, École de natation #237FA2, Famille #3A5BA9. */
   --accent: #0079bd;
-  --accent-fonce: #00659e;    /* survol, texte du bouton secondaire */
+  --accent-fonce: #006299;    /* survol, texte du bouton secondaire */
   --accent-fond: rgba(0, 121, 189, .08);   /* le bleu de Fitness en transparence, pas une deuxième couleur */
   --action: var(--accent);
   --action-fonce: var(--accent-fonce);
   --action-fond: var(--accent-fond);
   --v-corporate: #204d6e;
   --v-combat: #002855;
-  --aqua: #3a5ba9;
-  --v-famille: #007d96;
-  --lien: #00659e;
+  --aqua: #237fa2;
+  --v-famille: #3a5ba9;
+  --lien: #006299;
   --focus: #0079bd;
 
   /* Offres chiffrées : violet réservé à l'offre du moment et aux remises. */
@@ -109,11 +99,11 @@
      plein. La forme et le mot restent, jamais la couleur seule. */
   --cat-gym: #4a4a4a;
   --cat-gym-fond: #ffffff;
-  --cat-essential: #1c1c1c;
-  --cat-essential-fond: #e6e6e6;
+  --cat-essential: var(--ink);
+  --cat-essential-fond: var(--line);
   /* Premium en Pantone 3025 C (#004f71, Hugo, 2026-10-28) : avec le bleu
      des boutons, le label se lisait comme un bouton. */
-  --cat-premium: #222222;
+  --cat-premium: var(--ink);
 
   /* Outillage du wireframe : vert, pointillés et police à chasse fixe. Plus
      de violet, qui est devenu la couleur des offres : on ne doit jamais
@@ -126,8 +116,8 @@
      teinte à part, pour qu'on ne prenne pas un niveau pour une catégorie. */
   --niveau: #8a6a1f;
 
-  --police: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --police-titres: "Instrument Sans", "Figtree", "Segoe UI", system-ui, sans-serif;
+  --police: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --police-titres: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
 
   /* Rayons du système : doux, comme la courbe du logo. Très petit pour les
      badges et les tags, petit pour les champs, moyen pour les cartes, grand
@@ -157,7 +147,7 @@
      cliquable), barre collante, panneau (menus, carte plein écran). */
   --ombre-1: none;
   --ombre-survol: none;
-  --ombre-barre: 0 1px 0 #e3e3e3;
+  --ombre-barre: 0 1px 0 #e5e3e0;
   --ombre-panneau: 0 12px 32px rgba(0, 0, 0, .12);
 
   /* Échelle d'espacement sur une base de 4. Toute marge du lab en vient. */
@@ -2143,7 +2133,7 @@ main > .hote-collant + .bande { margin-top: var(--e-5); }
 /* qu'à l'action : boutons, liens, état choisi. Le bloc qui doit        */
 /* ressortir passe en noir, c'est le seul effet fort de la page.       */
 /* ================================================================== */
-:root { --line-bloc: #e3e3e3; --line-bloc-survol: #bdbdbd; }
+:root { --line-bloc: #e5e3e0; --line-bloc-survol: #bfbdb9; }
 
 /* Titres : gras et serrés. */
 h1, h2 { font-weight: 600; letter-spacing: -.03em; }
@@ -2176,7 +2166,7 @@ h2 { letter-spacing: -.025em; }
 
 /* Bandeau essai : le bloc noir de la page, bouton à la couleur de la verticale. */
 /* Le bloc fort : un anthracite, pas un noir pur (Hugo, 2026-11-30). */
-.cta-essai { background: #222222; }
+.cta-essai { background: var(--ink); }
 .cta-essai .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cta-essai .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .cta-essai p { color: rgba(255, 255, 255, .72); }
@@ -2541,7 +2531,7 @@ h1.h-display { font-size: 80px; line-height: 80px; }
 .lo-badge { display: inline-block; padding: 3px 10px; border-radius: var(--rayon-xs);
   background: var(--campagne); color: var(--campagne-texte); font-size: var(--t-2); font-weight: 600; }
 .lo-bandeau { display: flex; align-items: center; justify-content: center; gap: var(--e-3); flex-wrap: wrap;
-  padding: 10px var(--gouttiere); background: #222; color: #fff; font-size: var(--t-2); text-align: center; }
+  padding: 10px var(--gouttiere); background: var(--ink); color: #fff; font-size: var(--t-2); text-align: center; }
 .lo-bandeau strong { font-variant-numeric: tabular-nums; }
 .lo__corps > * + * { margin-top: var(--espace-section); }
 .conteneur--landing { padding-top: var(--e-6); }
@@ -2595,7 +2585,7 @@ h1.h-display { font-size: 80px; line-height: 80px; }
 .lo-galerie__item .img { aspect-ratio: 4 / 3; border-radius: var(--rayon); }
 /* Bloc final : l'anthracite, le chiffre, l'action. */
 .lo-final { display: flex; align-items: center; justify-content: space-between; gap: var(--e-6); flex-wrap: wrap;
-  padding: var(--e-7); background: #222; color: #fff; border-radius: var(--rayon-grand); }
+  padding: var(--e-7); background: var(--ink); color: #fff; border-radius: var(--rayon-grand); }
 .lo-final__chiffre { margin: 0; font-family: var(--police-titres); font-size: var(--t-9); line-height: 1; font-weight: 600;
   letter-spacing: -.035em; text-decoration: underline; text-decoration-color: var(--campagne); text-decoration-thickness: 6px;
   text-underline-offset: 8px; }
