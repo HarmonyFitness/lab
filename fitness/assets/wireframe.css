@@ -94,7 +94,7 @@
      est laissé à l'École de natation. Contraste sur blanc : 6:1. */
   --accent: #0079bd;
   --accent-fonce: #00659e;    /* survol, texte du bouton secondaire ; aussi dans le logo */
-  --accent-fond: #e9f3fa;     /* fond léger lié à l'action */
+  --accent-fond: rgba(0, 121, 189, .08);   /* le bleu de Fitness en transparence, pas une deuxième couleur (Hugo, 2026-11-30) */     /* fond léger lié à l'action */
   /* Boutons et actions au bleu d'action de Fitness (#006B93 depuis le
      2026-11-30 ; bleu de marque du 2026-10-23 au 2026-11-30). L'océan vif
      (#0079bd) est la couleur de l'École de natation : le jeton --aqua le
@@ -2214,7 +2214,7 @@ h2 { letter-spacing: -.025em; }
 .objectif-carte__nombre, .preuves__valeur { color: var(--ink); }
 .objectif-carte__nombre { font-weight: 500; }
 /* Carte des clubs : le lac garde un bleu très pâle, seul repère d'eau. */
-.carte__lac { fill: var(--accent-fond); stroke: #cfe3f1; }
+.carte__lac { fill: var(--accent-fond); stroke: rgba(0, 121, 189, .2); }
 .carte__nom--lac { fill: #6f8fa6; }
 .carte__nom--ailleurs { fill: #8a8a8a; }
 /* Titres de bloc et manifeste : même poids que les titres de section. */
