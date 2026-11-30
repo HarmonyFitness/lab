@@ -2397,3 +2397,15 @@ h2 { letter-spacing: -.025em; }
             mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
   .barre-groupe__sites::-webkit-scrollbar { display: none; }
 }
+
+/* Preuves du hero en une ligne (Hugo, 2026-11-30) : 14 px, blanc adouci,
+   séparées par un point, sous les boutons. Sur mobile, une preuve par
+   ligne. */
+.preuves-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) 0;
+  margin: var(--e-6) 0 0; font-size: var(--t-2); line-height: 20px; color: rgba(255, 255, 255, .82); }
+.preuves-ligne > span + span::before { content: "·"; margin: 0 var(--e-3); color: rgba(255, 255, 255, .5); }
+.preuves-ligne__etoile { color: #e3a008; margin-right: 2px; }
+@media (max-width: 760px) {
+  .preuves-ligne { flex-direction: column; align-items: flex-start; gap: 2px; margin-top: var(--e-5); }
+  .preuves-ligne > span + span::before { content: none; }
+}

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Fitness, cours collectifs et bien-être à Genève et Vaud | Harmony</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="assets/wireframe.css?v=2026-11-30x">
+<link rel="stylesheet" href="assets/wireframe.css?v=2026-11-30y">
 </head>
 <body>
 
@@ -45,18 +45,17 @@
           <a class="btn" href="tarifs/">S'abonner</a>
           <a class="btn btn--secondaire" href="clubs/">Trouver mon club</a>
         </p>
-        <!-- Trois preuves sous les boutons, comme sur la landing (Hugo,
-             2026-10-23) : avant de cliquer, on se demande si c'est sérieux
-             et si c'est près de chez soi. Deux chiffres déduits, la note
-             est un fait à fournir. -->
-        <ul class="preuves preuves--photo">
-          <li><span class="preuves__valeur" x-text="HF.regles.nbClubs()"></span>
-              <span class="preuves__libelle">clubs à Genève et Vaud</span></li>
-          <li><span class="preuves__valeur" x-text="HF.regles.nbCoursCollectifs()"></span>
-              <span class="preuves__libelle">cours collectifs différents</span></li>
-          <li><span class="preuves__valeur" x-text="HF.vues.noteValeur()"></span>
-              <span class="preuves__libelle" x-text="HF.vues.noteSource()"></span></li>
-        </ul>
+        <!-- Les trois preuves en une ligne discrète sous les boutons (Hugo,
+             2026-11-30) : en gros chiffres à filets, elles concurrençaient
+             « S'abonner » et se lisaient mal sur la photo. Deux chiffres
+             déduits, la note est un fait à fournir. -->
+        <p class="preuves-ligne">
+          <span><span x-text="HF.regles.nbClubs()"></span> clubs à Genève et Vaud</span>
+          <span><span x-text="HF.regles.nbCoursCollectifs()"></span> cours collectifs</span>
+          <span><span class="preuves-ligne__etoile" aria-hidden="true">★</span>
+            <span x-text="HF.vues.noteValeur()"></span> sur
+            <span x-text="HF.vues.noteSource()"></span></span>
+        </p>
       </div>
     </section>
   </div>
@@ -119,10 +118,10 @@
 
 </div>
 
-<script src="data/data.js?v=2026-11-30x"></script>
+<script src="data/data.js?v=2026-11-30y"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="data/google.js?v=2026-11-30x&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="assets/components.js?v=2026-11-30x"></script>
+<script>document.write('<script src="data/google.js?v=2026-11-30y&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="assets/components.js?v=2026-11-30y"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageAccueil', function () {
@@ -137,7 +136,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="assets/alpine.min.js?v=2026-11-30x"></script>
+<script defer src="assets/alpine.min.js?v=2026-11-30y"></script>
 
 </body>
 </html>
