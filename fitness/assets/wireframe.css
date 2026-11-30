@@ -2054,3 +2054,18 @@ h2 { letter-spacing: -.022em; }
   .hero-club__actions .btn, .hero-club__actions:has(.hero-club__abonner) .btn { justify-self: stretch; width: 100%; }
   .hero-club__abonner .mention { text-align: center; }
 }
+
+/* ===== Logique des boutons sur mobile, tout le site (Hugo, 2026-11-30) =====
+   Sous 480 px, un bouton d'action (principal, secondaire, promo) prend toute
+   la largeur de son conteneur : la colonne de la page, ou la carte qui le
+   porte. Cible plus grande, bords alignés, une seule règle partout, plutôt
+   que des largeurs au gré du libellé (98, 211, 260 px…).
+   Restent à leur largeur : le bouton tertiaire (un lien avec flèche), les
+   pastilles de choix et filtres (.btn--discret), les barres (en-tête,
+   onglets, barre collante, barre récap, navigation de semaine, retour de la
+   carte) et les badges des magasins d'applications. */
+@media (max-width: 480px) {
+  .btn:not(.btn--tertiaire, .btn--discret, .btn--store):not(:is(.entete, .pied, .onglets, .barre-collante, .barre-recap, .semaine-nav, .carte-plein__barre) *) {
+    width: 100%; justify-self: stretch; }
+  .hero-accueil__actions, .hero-landing__actions { flex-direction: column; align-items: stretch; }
+}
