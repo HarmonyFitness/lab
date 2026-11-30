@@ -83,28 +83,23 @@
      choisie), badge Premium, pied de page, barre récap. Un lien dans le
      texte prend ocean-text et reste souligné : il se reconnaît à sa forme,
      pas à sa seule couleur. */
-  /* Direction monochrome (2026-11-30, sur le modèle de webflow.com) : noir,
-     blanc, gris, et une seule couleur par verticale. Fitness prend le bleu
-     du logo, #0079BD (4,7:1 sur blanc). L'École de natation passe sur un
-     vert d'eau à proposer. Historique ci-dessous. */
-  /* Bleu d'action de Fitness (Hugo, 2026-11-30) : #006B93, le bleu le plus
-     saturé du logo. Fitness est la verticale de la santé et du dynamisme ;
-     le bleu de marque foncé (#204D6E, surface-brand) reste à la structure
-     (pied de page, bandeau essai) et au corporate. L'océan vif (--aqua)
-     est laissé à l'École de natation. Contraste sur blanc : 6:1. */
-  --accent: #0079bd;
-  --accent-fonce: #00659e;    /* survol, texte du bouton secondaire ; aussi dans le logo */
-  --accent-fond: rgba(0, 121, 189, .08);   /* le bleu de Fitness en transparence, pas une deuxième couleur (Hugo, 2026-11-30) */     /* fond léger lié à l'action */
-  /* Boutons et actions au bleu d'action de Fitness (#006B93 depuis le
-     2026-11-30 ; bleu de marque du 2026-10-23 au 2026-11-30). L'océan vif
-     (#0079bd) est la couleur de l'École de natation : le jeton --aqua le
-     garde, il n'est pas utilisé dans Fitness. */
+  /* Une couleur par verticale (Hugo, 2026-11-30), le reste en noir, blanc
+     et gris. Fitness : outremer #3A5BA9 (6,5:1 sur blanc). Les autres
+     verticales sont notées ici pour mémoire, elles ne servent pas dans
+     Fitness : corporate #204D6E (aussi surface-brand), Sports de combat
+     #002855, École de natation #0079BD, Famille #007D96. */
+  --accent: #3a5ba9;
+  --accent-fonce: #2f4a8c;    /* survol, texte du bouton secondaire */
+  --accent-fond: rgba(58, 91, 169, .08);   /* le bleu de Fitness en transparence, pas une deuxième couleur */
   --action: var(--accent);
   --action-fonce: var(--accent-fonce);
   --action-fond: var(--accent-fond);
-  --aqua: #00808a;
-  --lien: #00659e;
-  --focus: #0079bd;
+  --v-corporate: #204d6e;
+  --v-combat: #002855;
+  --aqua: #0079bd;
+  --v-famille: #007d96;
+  --lien: #2f4a8c;
+  --focus: #3a5ba9;
 
   /* Offres chiffrées : violet réservé à l'offre du moment et aux remises. */
   --promo: #7e3aa8;
@@ -2214,7 +2209,7 @@ h2 { letter-spacing: -.025em; }
 .objectif-carte__nombre, .preuves__valeur { color: var(--ink); }
 .objectif-carte__nombre { font-weight: 500; }
 /* Carte des clubs : le lac garde un bleu très pâle, seul repère d'eau. */
-.carte__lac { fill: var(--accent-fond); stroke: rgba(0, 121, 189, .2); }
+.carte__lac { fill: var(--accent-fond); stroke: rgba(58, 91, 169, .2); }
 .carte__nom--lac { fill: #6f8fa6; }
 .carte__nom--ailleurs { fill: #8a8a8a; }
 /* Titres de bloc et manifeste : même poids que les titres de section. */
