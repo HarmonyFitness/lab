@@ -118,13 +118,33 @@
   /* Rayons du système : doux, comme la courbe du logo. Très petit pour les
      badges et les tags, petit pour les champs, moyen pour les cartes, grand
      pour les photos et les panneaux, pilule pour les boutons et les puces. */
+  /* Échelle typographique (Hugo, 2026-11-30) : neuf tailles, pas une de
+     plus. 12 pour les tags et badges, 14 pour les mentions (jamais plus
+     petit pour du texte à lire), 16 le texte courant, 18 les titres de
+     carte et les chapeaux, 22 les h3, 28 et 36 les h2 (mobile, ordinateur),
+     44 le h1, 56 le h1 d'une page de lieu et l'accueil. */
+  --t-1: 12px;
+  --t-2: 14px;
+  --t-3: 16px;
+  --t-4: 18px;
+  --t-5: 22px;
+  --t-6: 28px;
+  --t-7: 36px;
+  --t-8: 44px;
+  --t-9: 56px;
+
   --rayon-xs: 4px;
   --rayon-petit: 10px;
   --rayon: 16px;
   --rayon-grand: 24px;
   --rayon-pilule: 999px;
 
+  /* Ombres (2026-11-30) : posé (carte blanche sur un aplat), survol (carte
+     cliquable), barre collante, panneau (menus, carte plein écran). */
+  --ombre-1: 0 1px 2px rgba(14, 26, 35, .04);
   --ombre-survol: 0 12px 32px rgba(14, 26, 35, .08);
+  --ombre-barre: 0 6px 20px rgba(14, 26, 35, .06);
+  --ombre-panneau: 0 12px 32px rgba(14, 26, 35, .14);
 
   /* Échelle d'espacement sur une base de 4. Toute marge du lab en vient. */
   --e-1: 4px;
@@ -141,15 +161,17 @@
   --carte-pad: 24px;          /* intérieur d'une carte ou d'un bloc */
   --gouttiere: 24px;
   --large: 1280px;
-  --cartes-par-ligne: 4;   /* cartes produit alignées sur la largeur d'une section */
-}
+  --cartes-par-ligne: 4;   /* cartes produit alignées sur la largeur d'une section */;
+  --haut-outillage: 40px;
+  --marge-hero: 12px;
+  --retrait-entete: var(--e-5); }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: var(--police);
-  font-size: 16px;
+  font-size: var(--t-3);
   line-height: 1.5;
   color: var(--ink);
   background: var(--surface);
@@ -161,16 +183,17 @@ body {
    400, lettres resserrées. En dessous, les titres de
    carte reprennent du poids, sinon ils se perdent dans le texte. */
 h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.2; font-weight: 600; }
-h1 { font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -.02em; margin-bottom: .35em; }
-h2 { font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: -.02em; margin-bottom: .5em; }
-h3 { font-size: 20px; line-height: 28px; }
-h4 { font-size: 17px; line-height: 24px; }
+h1 { font-size: var(--t-8); line-height: 50px; font-weight: 600; letter-spacing: -.025em; margin-bottom: .35em; }
+h2 { font-size: var(--t-7); line-height: 44px; font-weight: 400; letter-spacing: -.022em; margin-bottom: .5em; }
+h3 { font-size: var(--t-5); line-height: 30px; }
+h4 { font-size: var(--t-4); line-height: 26px; }
 /* Un titre qui garde son rang dans le plan de la page mais la taille d'un
    rang plus bas : jamais de niveau sauté pour une question de taille. */
-.titre-h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: 0; margin-bottom: .5em; }
-h3.titre-carte { font-size: 17px; line-height: 24px; }
+.titre-h3 { font-size: var(--t-5); line-height: 30px; font-weight: 600; letter-spacing: 0; margin-bottom: .5em; }
+h3.titre-carte, h2.titre-carte { font-size: var(--t-4); line-height: 26px; }
+h2.titre-carte { font-weight: 600; letter-spacing: 0; margin-bottom: .5em; }
 /* Le titre du hero de l'accueil, un seul par site. */
-.h-display { font-size: 60px; line-height: 64px; letter-spacing: -.025em; }
+.h-display { font-size: var(--t-9); line-height: 60px; letter-spacing: -.025em; }
 p  { margin: 0 0 1em; }
 ul { margin: 0 0 1em; padding-left: 1.2em; }
 li + li { margin-top: var(--e-1); }
@@ -182,7 +205,7 @@ a:hover { color: var(--accent-fonce); }
    au-delà de 70 caractères par ligne, l'œil perd la ligne suivante. Les
    cartes sont plus étroites de toute façon. */
 main > section > p, .hero-club > div > p, section > h1 + p, section > h2 + p { max-width: 68ch; }
-section > h1 + p, .hero-club > div > h1 + p { font-size: 18px; line-height: 28px; }
+section > h1 + p, .hero-club > div > h1 + p { font-size: var(--t-4); line-height: 28px; }
 
 .conteneur { max-width: var(--large); margin: 0 auto; padding: 0 var(--gouttiere); }
 
@@ -244,7 +267,7 @@ h2 + .grille, h2 + .mention + .grille, h3 + .grille { margin-top: var(--e-4); }
 .btn--tertiaire:hover { background: transparent; border-color: transparent; color: var(--action-fonce);
   text-decoration: underline; text-underline-offset: 3px; }
 .btn--tertiaire:hover::after { transform: translateX(3px); }
-.btn--petit { min-height: 36px; padding: 5px 16px; font-size: 14px; line-height: 24px; }
+.btn--petit { min-height: 36px; padding: 5px 16px; font-size: var(--t-2); line-height: 24px; }
 .btn--bloc { width: 100%; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .lien-texte { color: var(--lien); text-decoration: underline; cursor: pointer; }
@@ -265,10 +288,10 @@ h2 + .grille, h2 + .mention + .grille, h3 + .grille { margin-top: var(--e-4); }
    à l'horizontale plutôt que de passer sur deux lignes. Les éléments fixés
    en bas de la maquette (barre récap, carte plein écran)
    remontent de sa hauteur, et la page garde un espace pour le pied. */
-:root { --haut-outillage: 40px; }
+
 /* Marge du hero plein écran de l'accueil, que la barre groupe et le header
    reprennent sur cette page pour s'aligner sur ses bords. */
-:root { --marge-hero: 12px; }
+
 body:has(.wf-barre) { padding-bottom: var(--haut-outillage); }
 body:has(.wf-barre) .barre-recap { bottom: var(--haut-outillage); }
 body:has(.wf-barre) .carte-plein--fixe { bottom: var(--haut-outillage); }
@@ -287,12 +310,10 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .wf-barre__titre { font-weight: 700; color: var(--ui); text-transform: uppercase;
   letter-spacing: .06em; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .wf-champ { display: flex; align-items: center; gap: 4px; flex: none; font-size: 12px; }
-.wf-champ select { max-width: 160px; text-overflow: ellipsis; }
+.wf-champ select { max-width: 160px; text-overflow: ellipsis; padding: 3px 5px; border: 1px solid var(--gris-40); border-radius: var(--rayon-xs); background: #fff; }
 .wf-champ code { font-size: 12px; }
 .wf-champ > label { color: var(--gris-60); }
 .wf-champ select, .wf-champ input[type="checkbox"] { font: inherit; font-size: 12px; }
-.wf-champ select { padding: 3px 5px; border: 1px solid var(--gris-40);
-  border-radius: var(--rayon-xs); background: #fff; }
 
 .wf-spec {
   font-size: 10px; letter-spacing: .04em; color: var(--ui);
@@ -318,7 +339,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .img {
   display: flex; align-items: center; justify-content: center; text-align: center;
   background: var(--photo-vide); color: var(--photo-legende);
-  font-size: 14px; padding: 12px; border-radius: var(--rayon-grand); min-height: 90px;
+  font-size: var(--t-2); padding: 12px; border-radius: var(--rayon-grand); min-height: 90px;
 }
 .img--large { aspect-ratio: 16 / 7; }
 .img--carre { aspect-ratio: 1 / 1; }
@@ -336,7 +357,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 /* Basse (30 px) et séparée du header par un filet : c'est une barre de
    service commune aux cinq sites, elle ne doit ni peser ni se fondre dans
    le header de Fitness (Hugo, 2026-10-22). */
-.barre-groupe { background: var(--surface-tint); font-size: 13px; line-height: 20px;
+.barre-groupe { background: var(--surface-tint); font-size: var(--t-2); line-height: 20px;
   border-bottom: 1px solid var(--line); }
 .barre-groupe__inner { display: flex; align-items: center; gap: var(--e-3);
   max-width: var(--large); margin: 0 auto; padding: 3px calc(var(--gouttiere) - 10px); }
@@ -355,7 +376,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 
 /* Pas de filet sous le header (Hugo, 2026-10-22) : il ne se sépare de la
    page que par l'espace. */
-.entete { background: var(--surface); }
+.entete { background: var(--surface); position: relative; }
 /* Header collant (Q68) : la classe est posée par components.js, sauf sur
    une page qui a déjà sa barre collante (Tarifs) et sur une landing. Il
    glisse hors de l'écran en descendant, revient en remontant. Collé, il
@@ -364,7 +385,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .entete.entete--collant { position: sticky; top: 0; z-index: 45;
   transition: transform .22s ease, box-shadow .22s ease; }
 .entete--collant.entete--cache { transform: translateY(-100%); }
-.entete--collant.entete--decolle { box-shadow: 0 6px 20px rgba(14, 26, 35, .06); }
+.entete--collant.entete--decolle { box-shadow: var(--ombre-barre); }
 @media (prefers-reduced-motion: reduce) { .entete--collant { transition: none; } }
 /* Trois colonnes, les deux du bord de même largeur : le menu reste au
    centre quelle que soit la largeur du logo, qui change d'une verticale à
@@ -376,7 +397,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .entete__logo { display: inline-flex; flex: none; justify-self: start; text-decoration: none; }
 .entete__img { display: block; height: 30px; width: auto; }
 .entete__nav { display: flex; align-items: center; gap: var(--e-1); }
-.nav-rub__lien { text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px;
+.nav-rub__lien { text-decoration: none; color: var(--ink); font-weight: 500; font-size: var(--t-3);
   padding: 8px 4px 8px 14px; border-radius: var(--rayon-pilule); }
 .nav-rub__lien:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong);
   text-decoration-thickness: 2px; text-underline-offset: 8px; }
@@ -388,7 +409,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
    le panneau descend sous l'entrée, centré, avec un pont invisible
    (padding-top) pour que la souris passe de l'un à l'autre sans le
    refermer. Le header est positionné pour servir de repère au burger. */
-.entete { position: relative; }
+
 .nav-rub { position: relative; display: flex; align-items: center; }
 .nav-rub__fleche { display: inline-grid; place-items: center; width: 28px; height: 32px; margin-right: 6px;
   padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer; border-radius: var(--rayon-pilule); }
@@ -399,12 +420,12 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .nav-rub:hover .nav-rub__panneau, .nav-rub:focus-within .nav-rub__panneau { display: block; }
 .nav-rub__boite { display: grid; gap: var(--e-1) var(--e-6); min-width: 240px;
   padding: var(--e-4) var(--e-5); background: var(--surface); border-radius: var(--rayon);
-  box-shadow: 0 12px 32px rgba(14, 26, 35, .14); }
+  box-shadow: var(--ombre-panneau); }
 .nav-rub--large .nav-rub__boite { grid-template-columns: repeat(2, max-content); }
-.nav-rub__groupe a, .nav-rub__tous { display: block; padding: 6px 0; font-size: 15px; white-space: nowrap;
+.nav-rub__groupe a, .nav-rub__tous { display: block; padding: 6px 0; font-size: var(--t-3); white-space: nowrap;
   color: var(--ink); text-decoration: none; }
 .nav-rub__groupe a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav-rub__titre { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin: 0 0 4px; }
+.nav-rub__titre { font-size: var(--t-2); font-weight: 600; color: var(--ink-muted); margin: 0 0 4px; }
 .nav-rub__tous { grid-column: 1 / -1; margin-top: var(--e-2); padding-top: var(--e-3);
   border-top: 1px solid var(--line); color: var(--lien); font-weight: 600; }
 .nav-rub__tous:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -430,7 +451,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
   border-top: 1px solid var(--line); padding: var(--e-2) var(--gouttiere) var(--e-9); }
 .burger__rub { border-bottom: 1px solid var(--line); }
 .burger__rub > summary { list-style: none; display: flex; align-items: center; justify-content: space-between;
-  padding: var(--e-4) 0; font-size: 18px; font-weight: 500; cursor: pointer; }
+  padding: var(--e-4) 0; font-size: var(--t-4); font-weight: 500; cursor: pointer; }
 .burger__rub > summary::-webkit-details-marker { display: none; }
 .burger__rub > summary[aria-current] { color: var(--accent); font-weight: 600; }
 .burger__rub > summary svg { width: 14px; height: 14px; margin-left: auto; transition: transform .15s ease; }
@@ -450,7 +471,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
    gauche, S'abonner et l'espace membre à droite. Le menu reste centré sur
    l'écran. Les liens de la barre groupe ont 10 px de marge intérieure :
    c'est leur texte qui s'aligne, pas leur pastille. */
-:root { --retrait-entete: var(--e-5); }
+
 .entete .entete__inner { max-width: none;
   padding-left: calc(var(--marge-hero) + var(--retrait-entete));
   padding-right: calc(var(--marge-hero) + var(--retrait-entete)); }
@@ -463,13 +484,13 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
    un bouton plein y concurrençait l'action de la page (« Choisir
    Essential », « Demander à être rappelé »). Il se remplit au survol. */
 .btn.btn--entete { background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
-  font-size: 15px; min-height: 40px; padding: 7px 20px; }
+  font-size: var(--t-3); min-height: 40px; padding: 7px 20px; }
 .btn.btn--entete:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 /* Séance d'essai en lien texte, pas en bouton : l'abonnement est
    l'objectif principal, il garde seul la forme de bouton (Hugo,
    2026-10-23). Couleur d'action et graisse de bouton pour qu'on le lise
    comme une action, zone de clic de la hauteur d'un bouton. */
-.entete__essai { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; font-size: 15px;
+.entete__essai { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; font-size: var(--t-3);
   color: var(--action-fonce); font-weight: 600; text-decoration: none; white-space: nowrap;
   border-radius: var(--rayon-pilule); }
 .entete__essai:hover { color: var(--action-fonce); background: var(--action-fond); }
@@ -486,7 +507,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .pied__inner { max-width: var(--large); margin: 0 auto; padding: var(--e-8) var(--gouttiere) var(--e-6); }
 .pied__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-6); }
 /* Titres du pied en h2 (le plan de la page ne saute pas de niveau), à la taille d'un h4. */
-.pied h2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: 0; margin-bottom: .8em; color: #fff; }
+.pied h2 { font-size: var(--t-4); line-height: 24px; font-weight: 600; letter-spacing: 0; margin-bottom: .8em; color: #fff; }
 .pied li + li { margin-top: var(--e-2); }
 .pied a { color: rgba(255, 255, 255, .86); text-decoration: none; }
 .pied a:hover { color: #fff; text-decoration: underline; }
@@ -495,7 +516,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .pied .btn:hover { background: var(--action-fond); border-color: var(--action-fond); color: var(--action-fonce); }
 .pied .champ { border-color: #fff; }
 .pied__bas { border-top: 1px solid rgba(255, 255, 255, .2); margin-top: var(--e-6); padding-top: var(--e-4);
-  font-size: 13px; color: rgba(255, 255, 255, .72); }
+  font-size: var(--t-2); color: rgba(255, 255, 255, .72); }
 /* Une page hors du périmètre du lab : le lien reste, parce qu'il existera
    sur le site, mais il est visiblement éteint. Un lien mort qui a l'air
    vivant se prend pour un bug de maquette. */
@@ -508,7 +529,7 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 /* Badge catégorie et ligne d'accès                                     */
 /* ------------------------------------------------------------------ */
 .badge-cat {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-2); font-weight: 600;
   letter-spacing: .02em; min-height: 26px; border: 1px solid transparent;
   border-radius: var(--rayon-xs); padding: 2px 9px; cursor: pointer; font-family: inherit;
   line-height: 1.3; background: var(--cat-gym-fond); color: var(--cat-gym);
@@ -521,20 +542,20 @@ body:has(.wf-barre) .hero-accueil { height: calc(100svh - var(--haut-entetes) - 
 .badge-cat:hover { border-color: currentColor; }
 /* Label de catégorie hors badge cliquable (listes, légendes, titres) :
    même pastille, mêmes couleurs, plus petit. */
-.label-cat { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+.label-cat { display: inline-flex; align-items: center; font-size: var(--t-1); font-weight: 600;
   line-height: 1.3; padding: 2px 8px; border-radius: var(--rayon-xs); vertical-align: 1px;
   background: var(--cat-gym-fond); color: var(--cat-gym); white-space: nowrap; }
 .label-cat--essential { background: var(--cat-essential-fond); color: var(--cat-essential); }
 .label-cat--premium { background: var(--cat-premium); color: #fff; }
-h3 .label-cat { font-size: 15px; padding: 4px 10px; }
-.ligne-acces { font-size: 14px; color: var(--gris-60); }
+h3 .label-cat { font-size: var(--t-3); padding: 4px 10px; }
+.ligne-acces { font-size: var(--t-2); color: var(--gris-60); }
 .panneau-cat {
   background: var(--surface-tint); border-radius: var(--rayon);
   padding: var(--e-4) var(--e-5); margin-top: var(--e-2); max-width: 460px;
 }
 /* Un panneau ouvert au clic n'est pas une section : son titre est un
    paragraphe à l'allure d'un h4, pour ne pas casser le plan de titres. */
-.panneau-cat__titre { font-weight: 600; font-size: 16px; margin: 0 0 var(--e-1); }
+.panneau-cat__titre { font-weight: 600; font-size: var(--t-3); margin: 0 0 var(--e-1); }
 
 /* ------------------------------------------------------------------ */
 /* Choix du club et carte                                               */
@@ -546,10 +567,10 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 /* La carte ne s'étire pas sur toute la hauteur de la liste : elle reste
    visible pendant qu'on parcourt les clubs. */
 .choix-club .carte-bloc { position: sticky; top: 64px; }
-.choix-club .carte { height: 420px; }
+.choix-club .carte { height: 360px; }
 /* Pas de capitales espacées : un libellé de groupe se lit en casse de
    phrase, plus petit et en gris, comme partout dans le système. */
-.choix-club__canton { font-size: 14px; font-weight: 600; color: var(--gris-60);
+.choix-club__canton { font-size: var(--t-2); font-weight: 600; color: var(--gris-60);
   margin: var(--e-4) 0 var(--e-2); }
 .choix-club__canton:first-child { margin-top: 0; }
 .club-ligne {
@@ -561,7 +582,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .club-ligne:hover, .club-ligne--survol { border-color: var(--accent); background: var(--accent-fond); }
 .club-ligne[aria-pressed="true"] { border-color: var(--accent); border-width: 2px; padding: 11px 13px; }
 .club-ligne__nom { font-weight: 600; }
-.club-ligne__meta { font-size: 13px; color: var(--gris-60); }
+.club-ligne__meta { font-size: var(--t-2); color: var(--gris-60); }
 
 /* Carte des clubs : un vrai fond (Léman, cantons, frontière), dessiné en
    SVG et embarqué (docs/outils/fond-carte.py). Le plan garde ses
@@ -581,20 +602,21 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .carte__nom { font-family: var(--police); font-size: 30px; fill: var(--ink-muted); letter-spacing: .01em; }
 .carte__nom--lac { font-size: 36px; font-style: italic; fill: #5c7d95; }
 .carte__nom--ailleurs { fill: #7f8d98; }
-.carte__source { position: absolute; right: 10px; bottom: 6px; font-size: 11px; color: var(--ink-muted); }
+.carte__source { position: absolute; right: 10px; bottom: 6px; font-size: var(--t-1); color: var(--ink-muted); }
 .carte__repere { position: absolute; transform: translate(-50%, -50%);
   width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700; color: #fff; background: var(--ink);
-  border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(14, 26, 35, .25); }
+  font-size: var(--t-1); font-weight: 600; color: #fff; background: var(--ink);
+  border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(14, 26, 35, .25);
+  border-radius: 50%; }
 /* Repères ronds aux couleurs des labels de catégorie (Hugo, 2026-10-23) :
    Gym gris, Essential bleu clair, Premium bleu de marque, chacun avec sa
    lettre. Plus de forme. L'actif grandit et prend un halo bleu clair. */
-.carte__repere { border-radius: 50%; }
+
 .carte__repere--gym { background: var(--cat-gym-fond); color: var(--cat-gym); border-color: #fff; }
 .carte__repere--essential { background: var(--cat-essential-fond); color: var(--cat-essential); }
 .carte__repere--premium { background: var(--cat-premium); color: #fff; }
 .carte__pastille { display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; }
+  width: 18px; height: 18px; border-radius: 50%; font-size: var(--t-1); font-weight: 600; }
 .carte__pastille.carte__repere--gym, .carte__pastille.carte__repere--essential { box-shadow: inset 0 0 0 1px currentColor; }
 .carte__repere--actif { background: var(--action); color: #fff; transform: translate(-50%, -50%) scale(1.25); z-index: 2;
   box-shadow: 0 0 0 4px var(--bleu-clair-trait); }
@@ -602,7 +624,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 /* flex: 1 0 auto et pas flex: 1 : une hauteur posée sur la carte (420 px
    sur le hub) doit tenir, sinon la base 0 la ramène à sa hauteur minimale. */
 .carte-bloc .carte { flex: 1 0 auto; }
-.carte__legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px;
+.carte__legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--t-2);
   padding: var(--e-2) 2px 0; color: var(--gris-60); }
 .carte__legende span { display: flex; align-items: center; gap: 6px; }
 
@@ -623,19 +645,19 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .segments { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px;
   border: 0; border-radius: var(--rayon); background: var(--gris-10); }
 .segments button {
-  font: inherit; font-size: 14px; font-weight: 500; min-height: 36px; padding: 6px 14px;
+  font: inherit; font-size: var(--t-2); font-weight: 500; min-height: 36px; padding: 6px 14px;
   border: 0; border-radius: var(--rayon-petit); cursor: pointer;
   background: transparent; color: var(--ink-muted);
 }
 .segments button:hover { color: var(--ink); background: rgba(255, 255, 255, .55); }
 .segments button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600;
   box-shadow: 0 1px 2px rgba(14, 26, 35, .12), 0 1px 1px rgba(14, 26, 35, .06); }
-.mention { font-size: 13px; color: var(--gris-60); line-height: 1.5; }
+.mention { font-size: var(--t-2); color: var(--gris-60); line-height: 1.5; }
 /* Réglages des formules (Hugo, 2026-10-28) : engagement et tarif par âge
    côte à côte en tête de la section Abonnements, l'un sous l'autre sur
    mobile. Le tarif par âge ne concerne que les formules. */
 .reglages-formules { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-bottom: 14px; }
-.reglage__titre { font-size: 14px; line-height: 20px; font-weight: 600; margin: 0 0 6px; }
+.reglage__titre { font-size: var(--t-2); line-height: 20px; font-weight: 600; margin: 0 0 6px; }
 
 /* ------------------------------------------------------------------ */
 /* Cartes produit, extra, club                                          */
@@ -704,7 +726,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .produit--lien:hover h2 a, .produit--lien:hover h3 a, .produit--lien:hover h4 a {
   text-decoration: underline; text-underline-offset: 3px; }
 .niveau { font-style: italic; color: var(--niveau); }
-.produit__acces { font-size: 14px; color: var(--gris-60); margin-bottom: var(--e-3); }
+.produit__acces { font-size: var(--t-2); color: var(--gris-60); margin-bottom: var(--e-3); }
 
 /* Point d'info : survol sur ordinateur, toucher sur mobile. Le déclencheur
    est un vrai bouton, donc :focus-within suffit au toucher et au clavier,
@@ -712,7 +734,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
    jamais sortir d'une carte de 343 px. */
 .infobulle { position: relative; display: inline-block; vertical-align: baseline; }
 .infobulle__point {
-  font: inherit; font-size: 11px; font-weight: 700; line-height: 16px;
+  font: inherit; font-size: var(--t-1); font-weight: 600; line-height: 16px;
   width: 18px; height: 18px; padding: 0; margin-left: 5px;
   border: 1px solid var(--line-strong); border-radius: var(--rayon-pilule);
   background: var(--surface); color: var(--accent); cursor: pointer; vertical-align: 1px;
@@ -723,7 +745,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .infobulle__contenu {
   display: none; position: absolute; z-index: 60; top: calc(100% + 6px); left: -8px;
   min-width: 180px; max-width: min(260px, 70vw);
-  background: #fff; color: var(--gris-95); font-size: 13px; line-height: 1.5;
+  background: #fff; color: var(--gris-95); font-size: var(--t-2); line-height: 1.5;
   border: 1px solid var(--line); border-radius: var(--rayon-petit);
   padding: 12px 14px; box-shadow: var(--ombre-survol); text-align: left;
 }
@@ -733,7 +755,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 /* Sur une carte en dernière colonne, le panneau sortirait à droite : on le
    cale à droite du point quand il n'y a pas la place à gauche. */
 .grille > *:last-child .infobulle__contenu { left: auto; right: -8px; }
-.produit__inclus { list-style: none; padding: 0; margin: 0 0 var(--e-4); font-size: 14px; }
+.produit__inclus { list-style: none; padding: 0; margin: 0 0 var(--e-4); font-size: var(--t-2); }
 .produit__inclus li { display: flex; gap: 8px; padding: 7px 0; margin: 0;
   border-bottom: 1px solid var(--line); }
 .produit__inclus li:last-child { border-bottom: 0; }
@@ -743,17 +765,17 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
    filet entre eux : ils forment un seul groupe (Hugo, 2026-10-28). */
 .produit__inclus--base .produit__extra { border-bottom: 0; padding: 3px 0 3px var(--e-4); }
 .produit__inclus--base li:first-child { border-bottom: 0; }
-.produit__marque { flex: none; width: 14px; font-weight: 700; color: var(--accent); }
+.produit__marque { flex: none; width: 14px; font-weight: 600; color: var(--accent); }
 .produit__inclus .non .produit__marque { color: inherit; }
 /* Le prix est le chiffre de la carte : grand, serré, chiffres à chasse
    fixe pour qu'ils s'alignent d'une carte à l'autre. L'unité reste petite,
    pour que le chiffre se lise d'abord. */
-.produit__prix { font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em;
+.produit__prix { font-size: var(--t-6); font-weight: 600; line-height: 1.1; letter-spacing: -.02em;
   font-variant-numeric: tabular-nums; }
-.produit__prix-unite { font-size: 14px; font-weight: 400;
+.produit__prix-unite { font-size: var(--t-2); font-weight: 400; white-space: nowrap;
   color: var(--gris-60); letter-spacing: 0; }
-.produit__total { font-size: 14px; color: var(--gris-60); margin-bottom: var(--e-1); }
-.produit__duree { font-size: 16px; font-weight: 700; }
+.produit__total { font-size: var(--t-2); color: var(--gris-60); margin-bottom: var(--e-1); }
+.produit__duree { font-size: var(--t-3); font-weight: 600; }
 /* Tout ce qui suit la liste d'inclusion est collé en pied de carte : les
    prix se lisent sur la même ligne d'une carte à l'autre, même quand une
    liste est plus longue que sa voisine. */
@@ -763,8 +785,8 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
    bloc bas, où il n'y a pas d'espace libre à absorber. */
 .produit__pied { margin-top: auto; padding-top: var(--e-4); }
 .produit__barre { text-decoration: line-through; color: var(--ink-muted);
-  font-size: 16px; font-weight: 400; }
-.pastille-remise { display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+  font-size: var(--t-3); font-weight: 400; }
+.pastille-remise { display: inline-block; font-size: var(--t-1); font-weight: 600; color: #fff;
   background: var(--promo); border-radius: var(--rayon-pilule); padding: 2px 10px; }
 
 /* Photo d'illustration en tête de carte produit : elle humanise l'offre.
@@ -775,14 +797,14 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .produit__photo .img { border-radius: calc(var(--rayon) - 1px) calc(var(--rayon) - 1px) 0 0; min-height: 0; }
 /* Deux pastilles sur la photo, jamais plus : le pourcentage de remise à
    gauche, les jours restants à droite. */
-.pastille-remise--sur-photo { position: absolute; top: 10px; left: 10px; font-size: 13px;
+.pastille-remise--sur-photo { position: absolute; top: 10px; left: 10px; font-size: var(--t-2);
   padding: 4px 10px; }
 /* Campagne qui tourne mais ne porte pas sur l'engagement affiché : en
    contour, avec sa condition. Le prix n'est pas barré, il n'est pas remisé. */
 .pastille-remise--conditionnee { background: var(--surface); color: var(--promo);
-  border: 1px solid var(--promo); font-size: 12px; }
+  border: 1px solid var(--promo); font-size: var(--t-1); }
 .pastille-jours { position: absolute; top: 10px; right: 10px;
-  display: inline-block; font-size: 12px; font-weight: 700;
+  display: inline-block; font-size: var(--t-1); font-weight: 600;
   background: var(--surface); color: var(--ink);
   border-radius: var(--rayon-pilule); padding: 4px 10px; }
 .produit--choisi .produit__photo {
@@ -805,33 +827,32 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
    carte formule (Hugo, 2026-10-28). */
 .extra__prix { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3;
   font-variant-numeric: tabular-nums; white-space: nowrap; }
-.extra__prix .mention { font-size: 12px; }
+.extra__prix .mention { font-size: var(--t-1); }
 /* Pas de text-transform : B.3 impose un seul mot, "Extra", identique en
    club, dans l'appli, sur le site et dans Echino. Le CSS ne doit pas le
    réécrire en EXTRA. */
-.extra__inclus { font-size: 13px; font-weight: 600; color: var(--accent);
+.extra__inclus { font-size: var(--t-2); font-weight: 600; color: var(--accent);
   background: var(--accent-fond); border-radius: var(--rayon-xs); padding: 4px 10px;
   white-space: nowrap; }
 /* Les trainings d'un Extra, une ligne par portée. Le libellé est en gras
    et en noir, la liste en gris : c'est la portée qu'on cherche des yeux
    quand deux lignes se suivent, pas le premier nom de la liste. */
-.extra__ou { font-size: 14px; color: var(--gris-60); margin: var(--e-1) 0 0; }
+.extra__ou { font-size: var(--t-2); color: var(--gris-60); margin: var(--e-1) 0 0; }
 .extra__portee { font-weight: 600; color: var(--gris-95); }
 .extra__portee::after { content: ' :'; }
 
-.extra__marque { font-size: 12px; font-weight: 600; line-height: 1.5;
+.extra__marque { font-size: var(--t-1); font-weight: 600; line-height: 1.5;
   border: 1px solid var(--line-strong); border-radius: var(--rayon-xs); background: var(--surface);
   padding: 0 6px; white-space: nowrap; vertical-align: 2px; }
-
 
 /* Une carte de cours en Extra dans le catalogue. Un cours toujours en Extra se distingue par un fond gris plutôt que par
    un liseré de 3 px (critique du 2026-10-28) ; le marqueur « Extra » et la
    phrase portent le sens. */
-.produit--extra { background: var(--cat-gym-fond); }
+.produit--extra { background: var(--surface-tint); }
 
 .indispo {
   background: var(--surface-tint);
-  border-radius: var(--rayon); padding: 14px 16px; font-size: 14px; margin-top: var(--e-4);
+  border-radius: var(--rayon); padding: 14px 16px; font-size: var(--t-2); margin-top: var(--e-4);
 }
 
 /* Annonce d'une remise sur des produits existants, dans la section Offre
@@ -839,7 +860,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 /* Zone d'offre chiffrée : fond promo doux, texte en encre. */
 .annonce {
   background: var(--promo-fond);
-  border-radius: var(--rayon); padding: 14px var(--e-5); font-size: 15px; margin-top: var(--e-3);
+  border-radius: var(--rayon); padding: 14px var(--e-5); font-size: var(--t-3); margin-top: var(--e-3);
   line-height: 1.5;
 }
 .annonce a { margin-left: 10px; }
@@ -857,17 +878,18 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
 .carte-club .panneau-cat { background: var(--surface); }
 .carte-club__titre { margin: 0 0 var(--e-2); }
 .carte-club__titre a { text-decoration: none; color: var(--gris-95); }
-.carte-club__cours { font-size: 14px; color: var(--gris-60); }
+.carte-club__cours { font-size: var(--t-2); color: var(--gris-60); }
 /* La ligne d'accès passe sous le badge : à côté, elle se coupait en deux
    au milieu de la carte. */
 .carte-club .ligne-acces { display: block; margin-top: 6px; }
-.atouts { list-style: none; padding: 0; margin: 0 0 .8em; font-size: 14px; line-height: 20px; }
+.atouts { list-style: none; padding: 0; margin: 0 0 .8em; font-size: var(--t-2); line-height: 20px; }
 .atouts li { position: relative; padding-left: 22px; }
 .atouts li + li { margin-top: 4px; }
 .atouts li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 9px; height: 5px;
   border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
-.carte-club__pied { position: relative; z-index: 1; display: flex; align-items: center;
-  gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: var(--e-4); }
+.carte-club__pied { position: relative; z-index: 1; display: flex; align-items: flex-start;
+  gap: var(--e-1); flex-wrap: wrap; margin-top: auto; padding-top: var(--e-4);
+  flex-direction: column; }
 
 /* ------------------------------------------------------------------ */
 /* Barres collante et récap                                             */
@@ -903,7 +925,7 @@ h3 .label-cat { font-size: 15px; padding: 4px 10px; }
   flex: 1 1 auto; min-width: 0; }
 .onglets__liens::-webkit-scrollbar { display: none; }
 .onglets__liens a { flex: none; display: flex; align-items: center; min-height: 52px;
-  font-size: 15px; font-weight: 500; color: var(--ink-muted); text-decoration: none;
+  font-size: var(--t-3); font-weight: 500; color: var(--ink-muted); text-decoration: none;
   border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .onglets__liens a:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
 .onglets__liens a[aria-current] { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
@@ -913,13 +935,13 @@ main .onglets { margin-top: var(--e-6); }
 main > .hote-collant:has(> .onglets) + * { margin-top: var(--e-6); }
 main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .barre-collante--attente { position: fixed; left: 0; right: 0; top: 0; z-index: 46;
-  transform: translateY(-100%); visibility: hidden; box-shadow: 0 6px 20px rgba(14, 26, 35, .06);
+  transform: translateY(-100%); visibility: hidden; box-shadow: var(--ombre-barre);
   transition: transform .22s ease, visibility 0s linear .22s; }
 .barre-collante--attente.barre-collante--visible { transform: none; visibility: visible;
   transition: transform .22s ease, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .barre-collante--attente { transition: none; } }
 .barre-collante__inner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  max-width: var(--large); margin: 0 auto; padding: 12px var(--gouttiere); font-size: 15px; }
+  max-width: var(--large); margin: 0 auto; padding: 12px var(--gouttiere); font-size: var(--t-3); }
 
 /* B.3 : barre récap en bas d'écran. Fixe, donc visible dès qu'un produit
    est choisi, sans avoir à scroller jusqu'au pied de page. L'espaceur rend
@@ -931,22 +953,22 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .barre-recap__espace { height: 80px; }
 .barre-recap__inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   max-width: var(--large); margin: 0 auto; padding: 14px var(--gouttiere); }
-.barre-recap__detail { font-size: 14px; color: rgba(255, 255, 255, .82); }
+.barre-recap__detail { font-size: var(--t-2); color: rgba(255, 255, 255, .82); }
 .barre-recap__extras { display: none; font-weight: 600; }
-.barre-recap__total { font-size: 22px; line-height: 1.2; letter-spacing: -.01em;
+.barre-recap__total { font-size: var(--t-5); line-height: 1.2; letter-spacing: -.01em;
   font-weight: 600; font-variant-numeric: tabular-nums; margin-left: auto; }
 .barre-recap .btn { background: #fff; color: var(--action-fonce); border-color: #fff; }
 .barre-recap .btn:hover { background: var(--action-fond); border-color: var(--action-fond); color: var(--action-fonce); }
 .barre-recap :focus-visible { outline-color: #fff; }
-.barre-recap__message { font-size: 13px; background: var(--accent-fonce); color: #fff;
+.barre-recap__message { font-size: var(--t-2); background: var(--accent-fonce); color: #fff;
   padding: 7px var(--gouttiere); }
 
 /* ------------------------------------------------------------------ */
 /* Planning, coachs, FAQ, témoignages                                   */
 /* ------------------------------------------------------------------ */
 .filtres { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
-  margin-bottom: var(--e-4); font-size: 14px; }
-.filtres select { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 12px;
+  margin-bottom: var(--e-4); font-size: var(--t-2); }
+.filtres select { font: inherit; font-size: var(--t-3); min-height: 44px; padding: 8px 12px;
   border: 1px solid var(--line-strong); border-radius: var(--rayon-petit); background-color: var(--surface);
   color: var(--ink); min-width: 200px; }
 .filtres select:hover { border-color: var(--accent); }
@@ -970,16 +992,16 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
    Sans contour et en graisse normale (critique du 2026-10-28 : fond blanc,
    filet et gras, ils ressemblaient à des boutons). Un voile d'encre lisible
    sur la page comme sur une carte teintée. */
-.tag { display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; line-height: 1.4;
-  border: 1px solid transparent; border-radius: var(--rayon-xs); padding: 2px 8px;
-  background: rgba(27, 39, 49, .07); color: var(--gris-80); }
-.tag--secondaire { border-style: dashed; border-color: var(--line-strong); background: transparent; font-weight: 500;
+.tag { display: inline-flex; align-items: center; font-size: var(--t-2); font-weight: 500; line-height: 1.4;
+  border: 1px solid var(--line); border-radius: var(--rayon-xs); padding: 2px 8px;
+  background: var(--surface); color: var(--ink-muted); }
+.tag--secondaire { border-style: dashed; font-weight: 500;
   color: var(--ink-muted); }
 /* Tags posés à l'intérieur d'une ligne d'inclusion : mêmes pastilles que
    sur les cartes de cours, une seule grammaire visuelle dans tout le lab. */
 .tags--inclus { margin: 6px 0 2px; }
-.produit__inclus .tags--inclus .tag { font-size: 12px; padding: 1px 7px; }
-.champ { font: inherit; font-size: 16px; min-height: 44px; padding: 9px 12px; line-height: 24px;
+.produit__inclus .tags--inclus .tag { font-size: var(--t-1); padding: 1px 7px; }
+.champ { font: inherit; font-size: var(--t-3); min-height: 44px; padding: 9px 12px; line-height: 24px;
   border: 1px solid var(--line-strong); border-radius: var(--rayon-petit); background: var(--surface);
   color: var(--ink); }
 .champ:hover { border-color: var(--accent); }
@@ -987,11 +1009,11 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .champ--recherche { flex: 1 1 260px; min-width: 0; max-width: 420px; }
 
 .tableau, .planning { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
-  font-size: 15px; border: 1px solid var(--line); border-radius: var(--rayon); overflow: hidden; }
+  font-size: var(--t-3); border: 1px solid var(--line); border-radius: var(--rayon); overflow: hidden; }
 .tableau th, .tableau td, .planning th, .planning td { text-align: left; padding: 12px 14px;
   border-bottom: 1px solid var(--line); vertical-align: top; }
 .tableau tr:last-child td, .planning tr:last-child td { border-bottom: 0; }
-.tableau th, .planning th { font-size: 14px; font-weight: 600;
+.tableau th, .planning th { font-size: var(--t-2); font-weight: 600;
   color: var(--gris-60); background: var(--surface-tint); }
 .planning__jour td { background: var(--surface-tint); font-weight: 600; }
 /* Une séance est un lien vers sa fiche : la zone tactile prend la hauteur
@@ -999,7 +1021,7 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
    côté ; avec la ligne entière on passe au-dessus de 44 px. */
 .planning td a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .planning__vide { padding: var(--e-4); background: var(--surface-tint); border-radius: var(--rayon);
-  color: var(--gris-60); font-size: 15px; }
+  color: var(--gris-60); font-size: var(--t-3); }
 
 /* Planning : les jours à l'horizontale, aujourd'hui choisi par défaut,
    les cours du jour en dessous (Hugo, 2026-10-23). Même composant sur
@@ -1007,36 +1029,37 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .semaine-nav { display: flex; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-4); }
 .semaine-nav .btn--secondaire { min-width: 40px; padding-left: 0; padding-right: 0; justify-content: center; }
 .semaine-nav .btn:disabled { opacity: .4; cursor: default; }
-.semaine-nav__titre { font-size: 18px; font-weight: 600; margin: 0 var(--e-2); }
-.jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--e-2); margin: 0 0 var(--e-6); }
+.semaine-nav__titre { font-size: var(--t-4); font-weight: 600; margin: 0 var(--e-2); }
+/* Jours du planning : un rail, pas sept boîtes (2026-11-30). Le jour
+   choisi est la seule forme pleine ; aujourd'hui garde son mot. */
+.jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin: 0 0 var(--e-6);
+  padding: 4px; border-radius: var(--rayon); background: var(--surface); box-shadow: var(--ombre-1); }
 .jours__jour { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px;
   justify-content: center; font: inherit; color: var(--ink); cursor: pointer;
   background: var(--surface-tint); border: 2px solid transparent; border-radius: var(--rayon); padding: 8px 4px; }
-.jours__jour:hover { border-color: var(--line-strong); }
-.jours__nom { font-size: 14px; color: var(--ink-muted); }
-.jours__date { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.jours__jour:hover { border-color: transparent; background: var(--surface-tint); }
+.jours__nom { font-size: var(--t-2); color: var(--ink-muted); }
+.jours__date { font-size: var(--t-5); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .jours__jour--auj .jours__nom { color: var(--accent); font-weight: 600; }
 .jours__jour--vide .jours__date { color: var(--ink-muted); font-weight: 400; }
 .jours__jour--choisi, .jours__jour--choisi:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .jours__jour--choisi .jours__nom, .jours__jour--choisi .jours__date { color: #fff; }
-.seances__titre { font-size: 20px; font-weight: 600; margin: 0 0 var(--e-3); }
+.seances__titre { font-size: var(--t-4); font-weight: 500; margin: 0 0 var(--e-3); color: var(--ink-muted); }
 .seances { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.seance-ligne { display: flex; gap: var(--e-5); align-items: flex-start; padding: var(--e-4) 0;
+.seance-ligne { display: flex; gap: var(--e-5); align-items: baseline; padding: var(--e-4) 0;
   border-bottom: 1px solid var(--line); }
 .seance-ligne__heure { flex: none; width: 64px; display: flex; flex-direction: column;
   font-variant-numeric: tabular-nums; }
-.seance-ligne__heure strong { font-size: 18px; font-weight: 600; }
-.seance-ligne__heure span { font-size: 14px; color: var(--ink-muted); }
+.seance-ligne__heure strong { font-size: var(--t-4); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.seance-ligne__heure span { font-size: var(--t-2); color: var(--ink-muted); }
 .seance-ligne__corps { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.seance-ligne__nom { font-size: 17px; font-weight: 600; color: var(--lien); }
+.seance-ligne__nom { font-size: var(--t-4); font-weight: 600; color: var(--ink); text-decoration: none; }
 .seance-ligne__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.seance-ligne__duree { font-size: 14px; color: var(--ink-muted); }
+.seance-ligne__duree { font-size: var(--t-2); color: var(--ink-muted); }
 @media (max-width: 760px) {
-  .jours { gap: 4px; }
   .jours__jour { min-height: 56px; padding: 6px 0; }
-  .jours__nom { font-size: 12px; }
-  .jours__date { font-size: 18px; }
-  .semaine-nav__titre { font-size: 16px; }
+  .jours__nom { font-size: var(--t-1); }
+  .semaine-nav__titre { font-size: var(--t-3); }
   .seance-ligne { gap: var(--e-4); }
   .seance-ligne__heure { width: 52px; }
 }
@@ -1050,14 +1073,14 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .coach:hover { box-shadow: var(--ombre-survol); }
 .coach__photo { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--surface);
   color: var(--accent); display: flex; align-items: center; justify-content: center;
-  font-size: 22px; font-weight: 600; }
+  font-size: var(--t-5); font-weight: 600; }
 .coach__corps { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.coach__prenom { font-size: 18px; font-weight: 600; line-height: 24px; }
+.coach__prenom { font-size: var(--t-4); font-weight: 600; line-height: 24px; }
 .coach__badges { display: flex; flex-wrap: wrap; gap: 4px; }
-.coach__badge { font-size: 12px; font-weight: 600; background: var(--surface);
+.coach__badge { font-size: var(--t-1); font-weight: 600; background: var(--surface);
   border-radius: var(--rayon-xs); padding: 1px 8px; color: var(--gris-80); }
 /* Mini bio facultative : la photo reste en haut quand le texte s'allonge. */
-.coach__bio { font-size: 14px; line-height: 20px; color: var(--gris-80); margin-top: 2px; }
+.coach__bio { font-size: var(--t-2); line-height: 20px; color: var(--gris-80); margin-top: 2px; }
 
 .faq { border-top: 1px solid var(--line); }
 .faq__q { width: 100%; text-align: left; font: inherit; font-weight: 600; cursor: pointer;
@@ -1065,15 +1088,15 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
   display: flex; justify-content: space-between; gap: 12px; color: var(--gris-95); }
 .faq__q:hover { color: var(--accent); }
 .faq__r { padding: 4px 0 18px; border-bottom: 1px solid var(--line);
-  font-size: 15px; color: var(--gris-80); }
+  font-size: var(--t-3); color: var(--gris-80); }
 
 .temoignage { background: var(--surface-tint); border-radius: var(--rayon);
-  padding: var(--carte-pad); font-size: 15px; }
-.temoignage__auteur { font-size: 13px; color: var(--gris-60); margin-top: var(--e-3); }
+  padding: var(--carte-pad); font-size: var(--t-3); }
+.temoignage__auteur { font-size: var(--t-2); color: var(--gris-60); margin-top: var(--e-3); }
 
-.compteur { display: inline-flex; gap: 8px; font-size: 14px; }
+.compteur { display: inline-flex; gap: 8px; font-size: var(--t-2); }
 .compteur span { background: var(--promo); color: #fff; border-radius: var(--rayon-petit);
-  padding: 2px 10px; font-size: 17px; line-height: 26px;
+  padding: 2px 10px; font-size: var(--t-4); line-height: 26px;
   font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Bandeau essai de bas de page, texte à gauche. Les arcs à droite ont été
@@ -1103,11 +1126,11 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
    curseur. Seule la logique est partagée. */
 .formulaire { max-width: 560px; }
 .champ-bloc { margin: 0 0 var(--e-5); }
-.champ-label { display: block; font-weight: 600; font-size: 14px; line-height: 20px; margin-bottom: 6px; }
+.champ-label { display: block; font-weight: 600; font-size: var(--t-2); line-height: 20px; margin-bottom: 6px; }
 .champ-bloc .mention { display: block; margin-top: 6px; }
 /* Erreur de champ : sous le champ, nomme le problème et la sortie. Elle se
    lit à son texte et au contour épaissi du champ, pas à la couleur seule. */
-.champ-erreur { display: block; margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--erreur); }
+.champ-erreur { display: block; margin: 6px 0 0; font-size: var(--t-2); line-height: 20px; font-weight: 600; color: var(--erreur); }
 .champ[aria-invalid="true"] { border-color: var(--erreur); box-shadow: inset 0 0 0 1px var(--erreur); }
 .confirmation { max-width: 560px; margin-top: var(--e-4); padding: var(--e-6); border-radius: var(--rayon);
   background: var(--bleu-clair); }
@@ -1117,15 +1140,15 @@ main > .hero-club__photo + * { margin-top: var(--espace-section); }
 .confirmation__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin-top: var(--e-5); }
 .formulaire .champ { width: 100%; }
 textarea.champ { resize: vertical; }
-.destinataire { font-size: 15px; background: var(--surface-tint);
+.destinataire { font-size: var(--t-3); background: var(--surface-tint);
   border-radius: var(--rayon); padding: 14px 16px; margin: var(--e-1) 0 0; }
 .destinataire--vide { color: var(--gris-60); }
 
-.conseil { font-size: 14px; color: var(--gris-60); line-height: 1.6;
+.conseil { font-size: var(--t-2); color: var(--gris-60); line-height: 1.6;
   border-top: 1px solid var(--line); padding-top: var(--e-4); margin: var(--e-7) 0 0; }
 .conseil strong { color: var(--gris-95); }
 
-.fil { font-size: 13px; color: var(--gris-60); padding: var(--e-3) 0 0; }
+.fil { font-size: var(--t-2); color: var(--gris-60); padding: var(--e-3) 0 0; }
 .fil ol { display: flex; flex-wrap: wrap; align-items: baseline; list-style: none; margin: 0; padding: 0; }
 /* Le séparateur est décoratif : la seconde valeur de content le tait
    pour les lecteurs d'écran. */
@@ -1159,7 +1182,7 @@ body:has(.entete--collant.entete--decolle:not(.entete--cache)) .hub-clubs__carte
   justify-content: start; gap: 6px 12px; }
 .hero-club__abonner { display: contents; }
 .hero-club__actions:has(.hero-club__abonner) .btn { justify-self: start; }
-.hero-club__abonner .mention { grid-row: 2; grid-column: 1 / -1; }
+.hero-club__abonner .mention { grid-row: 2; grid-column: 1 / -1; color: var(--ink-muted); font-size: var(--t-2); }
 @media (max-width: 480px) {
   .hero-club__actions:has(.hero-club__abonner) { grid-template-columns: auto; }
   .hero-club__actions:has(.hero-club__abonner) > .btn { grid-row: 3; margin-top: var(--e-3); }
@@ -1186,7 +1209,7 @@ body:has(.entete--collant.entete--decolle:not(.entete--cache)) .hub-clubs__carte
    en grand et centrée, sans aplat, puis trois grandes photos 4/3 avec leur
    titre et leur texte, alignés à gauche. Sur mobile, les trois défilent. */
 .manifeste { margin: 0 auto var(--e-8); max-width: 900px; text-align: center;
-  font-size: 48px; line-height: 56px; font-weight: 400; letter-spacing: -.025em; }
+  font-size: var(--t-8); line-height: 56px; font-weight: 400; letter-spacing: -.025em; }
 .manifeste__points { list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-5); }
 .manifeste__points li { margin: 0; }
@@ -1198,12 +1221,12 @@ body:has(.entete--collant.entete--decolle:not(.entete--cache)) .hub-clubs__carte
    les autres voix en dessous, plus petites. */
 .temoignage-portrait { display: grid; grid-template-columns: 4fr 7fr; gap: var(--e-7); align-items: center; }
 .temoignage-portrait .img { aspect-ratio: 4 / 5; min-height: 0; }
-.temoignage-portrait__citation { margin: 0 0 var(--e-3); font-size: 28px; line-height: 38px;
+.temoignage-portrait__citation { margin: 0 0 var(--e-3); font-size: var(--t-6); line-height: 38px;
   font-weight: 400; letter-spacing: -.01em; }
 .voix--une { grid-template-columns: 1fr; gap: var(--e-4); margin-top: var(--e-6);
   padding-top: var(--e-5); border-top: 1px solid var(--line); }
 .voix--une li { grid-template-columns: 48px 1fr; gap: var(--e-4); }
-.voix--une p { font-size: 15px; }
+.voix--une p { font-size: var(--t-3); }
 
 /* Hero de l'accueil : la photo prend toute la largeur du hero, le titre, le
    sous-titre et les deux actions sont posés directement dessus, en blanc,
@@ -1239,7 +1262,7 @@ body:has(.entete--collant.entete--decolle:not(.entete--cache)) .hub-clubs__carte
 }
 .hero-accueil__panneau h1 { margin-bottom: var(--e-3); color: #fff; }
 .hero-accueil__panneau p { margin-bottom: 0; }
-.hero-accueil__panneau h1 + p { font-size: 18px; line-height: 28px; max-width: 52ch; }
+.hero-accueil__panneau h1 + p { font-size: var(--t-4); line-height: 28px; max-width: 52ch; }
 .hero-accueil__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--e-5) !important; }
 /* Sur la photo, le bouton secondaire passe en contour blanc : le contour
    gris du système disparaîtrait sur une image. */
@@ -1287,16 +1310,16 @@ a.carte__repere { text-decoration: none; }
   align-items: baseline; background: var(--surface-tint);
   border-radius: var(--rayon); padding: var(--e-4) var(--carte-pad); color: var(--ink);
   text-decoration: none; }
-.formules__nom { font-weight: 600; font-size: 20px; }
-.formules__accroche { font-size: 15px; color: var(--ink); }
-.formules__acces { font-size: 14px; color: var(--gris-60); }
-.formules__prix { font-size: 20px; font-weight: 600; letter-spacing: -.01em; text-align: right;
+.formules__nom { font-weight: 600; font-size: var(--t-5); }
+.formules__accroche { font-size: var(--t-3); color: var(--ink); }
+.formules__acces { font-size: var(--t-2); color: var(--gris-60); }
+.formules__prix { font-size: var(--t-5); font-weight: 600; letter-spacing: -.01em; text-align: right;
   font-variant-numeric: tabular-nums; }
 
 /* Newsletter, dans le footer de toutes les pages (Annexe A). */
 .pied__news { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); align-items: center;
   padding-bottom: var(--e-6); margin-bottom: var(--e-6); border-bottom: 1px solid rgba(255, 255, 255, .2); }
-.pied__news h2 { margin-bottom: .3em; font-size: 24px; line-height: 32px; font-weight: 400; }
+.pied__news h2 { margin-bottom: .3em; font-size: var(--t-6); line-height: 32px; font-weight: 400; }
 .pied__news p { margin: 0; color: rgba(255, 255, 255, .72); }
 .pied__news-champs { display: flex; gap: var(--e-2); }
 .pied__news-champs .champ { flex: 1; min-width: 0; width: auto; }
@@ -1310,7 +1333,7 @@ a.carte__repere { text-decoration: none; }
 .finalise__ligne { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   background: var(--surface-tint); border-radius: var(--rayon);
   padding: var(--e-4) var(--e-5); margin-top: var(--e-3); }
-.finalise__prix { font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin-left: auto;
+.finalise__prix { font-size: var(--t-5); font-weight: 600; letter-spacing: -.01em; margin-left: auto;
   font-variant-numeric: tabular-nums; }
 
 /* Déroulé d'une séance d'essai : une étape par ligne, numérotée. Une grille
@@ -1324,15 +1347,15 @@ a.carte__repere { text-decoration: none; }
 .etapes li::before { content: counter(etape); display: block; text-align: center;
   font-weight: 600; background: var(--accent-fond);
   color: var(--accent); border-radius: 50%; width: 32px; height: 32px; line-height: 32px;
-  font-size: 15px; }
-.etapes h3 { margin: 4px 0 2px; font-size: 17px; line-height: 24px; }
+  font-size: var(--t-3); }
+.etapes h3 { margin: 4px 0 2px; font-size: var(--t-4); line-height: 24px; }
 .etapes p { margin: 0; }
 
 /* Condition tarifaire d'un formulaire : encadrée et posée avant les champs,
    jamais sous le bouton. Une condition qu'on découvre après avoir rempli est
    une condition cachée. */
 .condition { border-radius: var(--rayon);
-  background: var(--accent-fond); padding: var(--e-4) var(--e-5); margin: 0 0 var(--e-5); font-size: 15px; }
+  background: var(--accent-fond); padding: var(--e-4) var(--e-5); margin: 0 0 var(--e-5); font-size: var(--t-3); }
 
 /* Note et nombre d'avis : une preuve sociale se lit d'un coup d'oeil, donc
    le chiffre est gros et le reste petit. Les valeurs sont des placeholders :
@@ -1340,8 +1363,8 @@ a.carte__repere { text-decoration: none; }
 .note { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   background: var(--surface-tint); border-radius: var(--rayon);
   padding: var(--e-4) var(--e-5); }
-.note__valeur { font-size: 36px; font-weight: 400; letter-spacing: -.02em; line-height: 1; }
-.note__detail { font-size: 14px; color: var(--gris-60); }
+.note__valeur { font-size: var(--t-7); font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+.note__detail { font-size: var(--t-2); color: var(--gris-60); }
 .note__forte { color: var(--ink); font-weight: 600; }
 
 /* Header de landing : logo et une seule action. Rien qui emmène ailleurs.
@@ -1363,9 +1386,9 @@ a.carte__repere { text-decoration: none; }
   position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
   width: min(560px, calc(100% - 64px));
   background: var(--surface); border-radius: var(--rayon-grand);
-  padding: var(--e-6); box-shadow: 0 8px 32px rgba(14, 26, 35, .14);
+  padding: var(--e-6); box-shadow: var(--ombre-panneau);
 }
-.hero-landing__sur { font-size: 15px; font-weight: 600; color: var(--promo); margin: 0 0 var(--e-2); }
+.hero-landing__sur { font-size: var(--t-3); font-weight: 600; color: var(--promo); margin: 0 0 var(--e-2); }
 .hero-landing__panneau h1 { margin: 0 0 var(--e-2); }
 .hero-landing__actions { margin: var(--e-4) 0 0; }
 
@@ -1377,9 +1400,9 @@ a.carte__repere { text-decoration: none; }
 .preuves li { flex: 1 1 0; min-width: 96px; padding: 0 16px; margin: 0;
   border-left: 1px solid var(--line); }
 .preuves li:first-child { padding-left: 0; border-left: 0; }
-.preuves__valeur { display: block; font-size: 26px; letter-spacing: -.02em;
+.preuves__valeur { display: block; font-size: var(--t-6); letter-spacing: -.02em;
   font-weight: 400; line-height: 1.15; }
-.preuves__libelle { display: block; font-size: 13px; color: var(--gris-60);
+.preuves__libelle { display: block; font-size: var(--t-2); color: var(--gris-60);
   margin-top: 2px; }
 .hero-landing .compteur { margin-top: var(--e-3); }
 
@@ -1405,11 +1428,11 @@ a.carte__repere { text-decoration: none; }
   main > #bloc-club { margin-top: var(--e-5); }
   main > #bloc-club + #offre-du-moment,
   main > #bloc-club + #offre-du-moment[style*="display: none"] + #abonnements { margin-top: var(--e-7); }
-  body { font-size: 16px; }
-  h1 { font-size: 32px; line-height: 40px; }
-  .h-display { font-size: 40px; line-height: 46px; }
-  h2 { font-size: 26px; line-height: 32px; }
-  h3 { font-size: 18px; line-height: 26px; }
+  body { font-size: var(--t-3); }
+  h1 { font-size: var(--t-7); line-height: 42px; }
+  .h-display { font-size: var(--t-7); line-height: 42px; }
+  h2 { font-size: var(--t-6); line-height: 34px; }
+  h3 { font-size: var(--t-4); line-height: 26px; }
   .choix-club { grid-template-columns: 1fr; }
   .choix-club .carte-bloc { display: none; }
   .ordi-seulement { display: none; }
@@ -1421,16 +1444,16 @@ a.carte__repere { text-decoration: none; }
   .voix { grid-template-columns: 1fr; gap: var(--e-5); }
   .voix li { grid-template-columns: 56px 1fr; gap: var(--e-4); }
   .voix .visage:not(.visage--petit) { width: 56px; height: 56px; }
-  .manifeste { font-size: 32px; line-height: 40px; text-align: left; margin-bottom: var(--e-6); }
+  .manifeste { font-size: var(--t-6); line-height: 40px; text-align: left; margin-bottom: var(--e-6); }
   .manifeste__points { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--e-3);
     margin-right: calc(-1 * var(--gouttiere)); padding-right: var(--gouttiere); }
   .manifeste__points li { flex: 0 0 78%; scroll-snap-align: start; }
-  .manifeste__points h3 { font-size: 17px; line-height: 24px; }
-  .manifeste__points p { font-size: 15px; }
+  .manifeste__points h3 { font-size: var(--t-4); line-height: 24px; }
+  .manifeste__points p { font-size: var(--t-3); }
   .temoignage-portrait { grid-template-columns: 1fr; gap: var(--e-5); }
   /* Photo d'ambiance, plus un portrait : en largeur sur mobile (Hugo, 2026-10-28). */
   .temoignage-portrait .img { aspect-ratio: 4 / 3; }
-  .temoignage-portrait__citation { font-size: 22px; line-height: 30px; }
+  .temoignage-portrait__citation { font-size: var(--t-5); line-height: 30px; }
   /* Mobile : le texte reste sur la photo, plus haute, centré ; le voile
      assombrit la bande du milieu, où il se pose. */
   :root { --marge-hero: 8px; --retrait-entete: var(--e-2); }
@@ -1441,7 +1464,7 @@ a.carte__repere { text-decoration: none; }
   .hero-accueil, body:has(.wf-barre) .hero-accueil { height: auto; min-height: 0; max-height: none; }
   /* La légende de l'emplacement photo passe en bas : en haut, elle
      chevauchait le titre. */
-  .hero-accueil__photo .img { padding: var(--e-2) var(--e-4); align-items: flex-end; font-size: 11px; }
+  .hero-accueil__photo .img { padding: var(--e-2) var(--e-4); align-items: flex-end; font-size: var(--t-1); }
   .hero-accueil .preuves--photo { margin-top: var(--e-7); }
   .hero-accueil::after { background: linear-gradient(to bottom, rgba(14, 26, 35, .35) 0%, rgba(14, 26, 35, .75) 35%, rgba(14, 26, 35, .75) 65%, rgba(14, 26, 35, .35) 100%); }
   .hero-accueil__panneau { position: relative; top: auto; left: auto; transform: none; width: auto;
@@ -1453,10 +1476,10 @@ a.carte__repere { text-decoration: none; }
   .barre-recap__extras { display: inline; }
   .barre-recap__inner { display: grid; grid-template-columns: 1fr auto; align-items: center;
     gap: 0 12px; padding: 10px var(--gouttiere); }
-  .barre-recap__inner > div:first-child { grid-column: 1; grid-row: 1; font-size: 14px; line-height: 1.3; }
-  .barre-recap__total { grid-column: 1; grid-row: 2; margin-left: 0; font-size: 22px; line-height: 1.2;
+  .barre-recap__inner > div:first-child { grid-column: 1; grid-row: 1; font-size: var(--t-2); line-height: 1.3; }
+  .barre-recap__total { grid-column: 1; grid-row: 2; margin-left: 0; font-size: var(--t-5); line-height: 1.2;
     white-space: nowrap; }
-  .barre-recap .btn { grid-column: 2; grid-row: 1 / span 2; padding: 10px 12px; font-size: 13px;
+  .barre-recap .btn { grid-column: 2; grid-row: 1 / span 2; padding: 10px 12px; font-size: var(--t-2);
     white-space: nowrap; }
   .barre-recap__espace { height: 72px; }
   .grille--3, .grille--2 { grid-template-columns: 1fr; }
@@ -1522,34 +1545,33 @@ a.carte__repere { text-decoration: none; }
 .choix-club > div:first-child > h2,
 .choix-club > div:first-child > .choix-club__canton,
 .choix-club > div:first-child > .btn--bloc { grid-column: 1 / -1; }
-.choix-club .carte { height: 360px; }
 
 /* Infos pratiques : des couples libellé-valeur, trois par ligne. */
 .infos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
   margin: 0; border-radius: var(--rayon); background: var(--surface-tint);
   overflow: hidden; }
-.infos__item { padding: var(--e-4) var(--e-5); border-right: 1px solid var(--surface);
+.infos__item { padding: var(--e-5); border-right: 1px solid var(--surface);
   border-bottom: 1px solid var(--surface); }
 .infos__item:nth-child(3n) { border-right: 0; }
 .infos__item:nth-last-child(-n+3) { border-bottom: 0; }
-.infos dt { font-size: 14px; color: var(--gris-60); margin-bottom: 2px; }
-.infos dd { margin: 0; }
+.infos dt { font-size: var(--t-2); color: var(--ink-muted); margin-bottom: 4px; }
+.infos dd { margin: 0; font-size: var(--t-3); line-height: 1.5; }
 /* Google (maquette, Hugo, 2026-11-10) : horaires de la semaine repliés,
    note du club dans le hero, avis Google à la place des témoignages. */
-.horaires { margin-top: var(--e-1); font-size: 14px; }
+.horaires { margin-top: var(--e-1); font-size: var(--t-2); }
 .horaires summary { cursor: pointer; color: var(--lien); text-decoration: underline; text-underline-offset: 3px; }
 .horaires ul { list-style: none; padding: 0; margin: var(--e-2) 0 0; }
 .horaires li { margin: 0; padding: 1px 0; color: var(--ink-muted); }
 .horaires .horaires__jour { color: var(--ink); font-weight: 600; }
 .infos__source { margin-top: var(--e-2); }
-.hero-club__labels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
-.note-club { font-size: 14px; color: var(--ink); text-decoration: none; }
+.hero-club__labels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) 0; font-size: var(--t-3); }
+.note-club { font-size: var(--t-2); color: var(--ink); text-decoration: none; }
 .note-club:hover { text-decoration: underline; }
 .note-club__etoile, .etoiles { color: #e3a008; }
-.etoiles { letter-spacing: 1px; font-size: 15px; }
+.etoiles { letter-spacing: 1px; font-size: var(--t-2); position: relative; display: inline-block; line-height: 1; white-space: nowrap; }
 .etoiles__vide { color: var(--line-strong); }
 .avis-google__resume { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-2); margin: 0 0 var(--e-5); }
-.avis-google__note { font-size: 36px; line-height: 1; font-weight: 400; letter-spacing: -.02em; }
+.avis-google__note { font-size: var(--t-7); line-height: 1; font-weight: 400; letter-spacing: -.02em; }
 .avis-google__avis { margin: 0; }
 /* Slider des avis : 2,5 cartes visibles sur ordinateur (la demi-carte dit
    qu'il y en a d'autres), 86 % sur mobile ; flèches sur ordinateur. */
@@ -1559,7 +1581,7 @@ a.carte__repere { text-decoration: none; }
 .avis-google__liste > .avis-google__avis { flex: 0 0 calc((100% - 2 * var(--e-4)) / 2.5); scroll-snap-align: start; }
 .avis-google__navs { margin-left: auto; display: flex; gap: var(--e-2); }
 .avis-google__nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong);
-  background: var(--surface); font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer;
+  background: var(--surface); font-size: var(--t-5); line-height: 1; color: var(--ink); cursor: pointer;
   display: flex; align-items: center; justify-content: center; }
 .avis-google__nav:hover { background: var(--surface-tint); }
 @media (max-width: 760px) {
@@ -1582,49 +1604,49 @@ a.carte__repere { text-decoration: none; }
   gap: var(--e-5); align-items: start; }
 .bloc--couche .img { min-height: 0; width: 100%; aspect-ratio: 1 / 1; }
 .bloc--couche__texte { display: flex; flex-direction: column; height: 100%; }
-.bloc--couche h2 { font-size: 22px; margin-top: 0; }
+.bloc--couche h2 { font-size: var(--t-5); margin-top: 0; }
 /* Un bloc couché qui est une section de page (bien-être de l'accueil) garde
    la taille de titre des autres sections. */
-.bloc--couche h2.titre-section { font-size: 36px; line-height: 44px; }
-@media (max-width: 760px) { .bloc--couche h2.titre-section { font-size: 26px; line-height: 32px; } }
+.bloc--couche h2.titre-section { font-size: var(--t-7); line-height: 44px; }
+@media (max-width: 760px) { .bloc--couche h2.titre-section { font-size: var(--t-6); line-height: 32px; } }
 /* Une action posée juste sous le contenu, pas poussée en pied de bloc :
    dans une carte couchée à grande photo, produit__pied laissait un trou. */
 .bloc__action { margin: var(--e-4) 0 0; }
 /* Phrase d'introduction sous le titre d'un bloc de l'accueil. */
 /* Objectifs de l'accueil en cartes texte (Hugo, 2026-10-28) : le nombre
    de cours en grand tient lieu de visuel. */
-.objectif-carte__nombre { margin: 0 0 var(--e-2); font-size: 40px; line-height: 44px; font-weight: 300;
-  color: var(--ink); letter-spacing: -.02em; }
-.objectif-carte__nombre span { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
-.objectif-carte .titre-carte { font-size: 20px; line-height: 26px; }
+.objectif-carte__nombre { margin: 0 0 var(--e-2); font-size: var(--t-7); line-height: 44px; font-weight: 400;
+  color: var(--accent); letter-spacing: -.02em; }
+.objectif-carte__nombre span { font-size: var(--t-2); font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
+.objectif-carte .titre-carte { font-size: var(--t-5); line-height: 30px; }
 /* Témoignages sans visage : un filet à gauche à la place de la pastille. */
 .voix.voix--sans-visage li { display: block; padding-left: var(--e-4); border-left: 2px solid var(--line); }
 .bloc__intro { margin: calc(-1 * var(--e-2)) 0 var(--e-5); max-width: 62ch; color: var(--ink-muted); }
 /* Seul, accompagné, en groupe : la façon de s'entraîner se lit d'abord, le
    produit ensuite. */
-.modes h3.titre-carte, .modes h4 { font-size: 24px; line-height: 30px; font-weight: 600; margin-bottom: var(--e-1); }
+.modes h3.titre-carte, .modes h4 { font-size: var(--t-5); line-height: 30px; font-weight: 600; margin-bottom: var(--e-1); }
 /* Bien-être de l'accueil : photo moins haute, centrée sur le texte. */
 [data-spec="B.3 > Accueil > bloc bien-être"] .bloc--couche { align-items: center; }
 [data-spec="B.3 > Accueil > bloc bien-être"] .bloc--couche .img { aspect-ratio: 4 / 3; }
 /* Ligne Catégories sous l'aperçu des clubs (Q70). */
-.apercu-clubs__categories { margin: var(--e-4) 0 0; font-size: 15px; color: var(--ink-muted); }
+.apercu-clubs__categories { margin: var(--e-4) 0 0; font-size: var(--t-3); color: var(--ink-muted); }
 .apercu-clubs__categories .label-cat { margin-right: var(--e-2); }
 .apercu-clubs__categories .label-cat:last-of-type { margin-right: 0; }
 
 /* Table des matières d'un catalogue : une ligne de liens, pas une barre.
    Elle défile avec la page. */
 .ancres { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); margin: 0 0 var(--e-2);
-  font-size: 15px; }
+  font-size: var(--t-3); }
 .ancres a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none;
   padding: 5px 16px; border: 1px solid var(--line-strong); border-radius: var(--rayon-pilule);
-  background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; }
+  background: var(--surface); color: var(--ink); font-size: var(--t-2); font-weight: 500; }
 .ancres a:hover { border-color: var(--action); color: var(--action-fonce); }
 
 /* Actualités. Un article se lit comme un texte : en-tête et corps bornés à
    la même largeur, la photo de couverture va jusqu'à cette largeur et pas
    au-delà. La ligne thème + date sert partout, carte, en-tête, teaser. */
 .article__meta { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--e-2);
-  font-size: 13px; color: var(--gris-60); }
+  font-size: var(--t-2); color: var(--gris-60); }
 .article__meta .tag { margin: 0; }
 .article-carte h3 { margin-bottom: .3em; }
 /* À la une : couchée, la photo à gauche sur trois cinquièmes, le texte à
@@ -1632,19 +1654,19 @@ a.carte__repere { text-decoration: none; }
 .article-une { display: grid; grid-template-columns: 3fr 2fr; gap: var(--e-6); align-items: center;
   padding: var(--carte-pad); }
 .article-une .img { aspect-ratio: 16 / 10; min-height: 0; width: 100%; }
-.article-une h2 { font-size: 30px; line-height: 1.15; margin: 0 0 .4em; }
+.article-une h2 { font-size: var(--t-6); line-height: 1.15; margin: 0 0 .4em; }
 .article-une h2 a { color: inherit; text-decoration: none; }
 .article-une:hover h2 a { text-decoration: underline; }
-.article-une__chapeau { font-size: 17px; line-height: 1.55; color: var(--gris-80); }
+.article-une__chapeau { font-size: var(--t-4); line-height: 1.55; color: var(--gris-80); }
 .article__entete, .article__corps { max-width: 760px; }
 /* Le corps suit la photo de couverture : c'est le même article, pas une
    nouvelle section (Hugo, 2026-10-29). */
 .pile-sections > .article__suite { margin-top: var(--e-6); }
 .article__entete h1 { margin-bottom: .3em; }
-.article__chapeau { font-size: 19px; line-height: 1.5; color: var(--gris-80); margin-bottom: var(--e-5); }
+.article__chapeau { font-size: var(--t-5); line-height: 1.5; color: var(--gris-80); margin-bottom: var(--e-5); }
 .article__entete .img { aspect-ratio: 16 / 9; }
-.article__corps p { font-size: 17px; line-height: 1.7; }
-.article__corps h2 { font-size: 22px; margin-top: var(--e-6); }
+.article__corps p { font-size: var(--t-4); line-height: 1.7; }
+.article__corps h2 { font-size: var(--t-5); margin-top: var(--e-6); }
 .article__corps figure { margin: var(--e-5) 0; }
 .article__corps figcaption { margin-top: var(--e-2); }
 
@@ -1672,22 +1694,22 @@ a.carte__repere { text-decoration: none; }
   /* height: 100% des cartes de grille empêche l'étirement en flex. */
   .grille.defile-mobile--egal > .produit { height: auto; }
   .grille.defile-mobile > * { flex: 0 0 78%; scroll-snap-align: start; }
-  .preuves--photo .preuves__valeur { font-size: 20px; }
+  .preuves--photo .preuves__valeur { font-size: var(--t-5); }
   .preuves--photo li { padding: 0 10px; }
-  .preuves--photo .preuves__libelle { font-size: 12px; }
+  .preuves--photo .preuves__libelle { font-size: var(--t-1); }
   .article-une { grid-template-columns: 1fr; gap: var(--e-4); }
-  .article-une h2 { font-size: 24px; }
+  .article-une h2 { font-size: var(--t-5); }
   .bloc--couche .img { aspect-ratio: 16 / 7; }
   /* Cinq menus déroulants empilés prenaient un écran avant la première
      carte : deux par ligne. */
-  .filtres select { flex: 1 1 calc(50% - 8px); min-width: 0; font-size: 14px;
+  .filtres select { flex: 1 1 calc(50% - 8px); min-width: 0; font-size: var(--t-2);
     padding-left: 12px; padding-right: 32px; background-position: right 12px center; }
   /* Un filtre avec son libellé (hub Clubs, coachs) : une ligne par filtre,
      le libellé à gauche sur une largeur fixe pour que les menus s'alignent,
      le menu prend le reste. À deux par ligne, « Toutes les formules » était
      coupé (Hugo, 2026-10-28). */
   .filtres label { flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: 7.5rem 1fr;
-    align-items: center; gap: var(--e-3); font-size: 14px; color: var(--ink-muted); }
+    align-items: center; gap: var(--e-3); font-size: var(--t-2); color: var(--ink-muted); }
   .filtres label select { width: 100%; min-width: 0; }
   .filtres > span { flex-basis: 100%; }
   .champ-rangee { grid-template-columns: 1fr; }
@@ -1698,11 +1720,11 @@ a.carte__repere { text-decoration: none; }
   align-items: start; }
 .apercu__mobile { border: 1px solid var(--gris-40); border-radius: var(--rayon);
   overflow: hidden; background: #fff; }
-.apercu__etiquette { font-size: 12px; color: var(--ui);
+.apercu__etiquette { font-size: var(--t-1); color: var(--ui);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 6px; }
 @media (max-width: 1100px) { .apercu { grid-template-columns: 1fr; } }
 /* Les deux lignes du manifeste tiennent jusqu'aux plus petits écrans. */
-@media (max-width: 360px) { .manifeste { font-size: 28px; line-height: 36px; } }
+@media (max-width: 360px) { .manifeste { font-size: var(--t-6); line-height: 36px; } }
 
 /* Tarif par âge : sous 420 px, quatre segments sur deux lignes dans une
    seule pilule avaient l'air cassés. Une grille de deux sur deux, aux
@@ -1726,7 +1748,7 @@ a.carte__repere { text-decoration: none; }
   .catalogue > .produit :is(h3, h4) a { color: var(--lien); text-decoration: underline; text-underline-offset: 3px; }
   .catalogue > .produit > p:not(.tags):not(.mention) { display: none; }
   .catalogue > .produit > * { margin-top: 0; margin-bottom: 0; }
-  .catalogue > .produit > p.mention { font-size: 13px; }
+  .catalogue > .produit > p.mention { font-size: var(--t-2); }
   .catalogue .tag--secondaire { display: none; }
   .catalogue .carte__action { display: none; }
   .catalogue > .produit--extra { background: transparent; }
@@ -1764,7 +1786,7 @@ a.carte__repere { text-decoration: none; }
 .soin__infos dt { font-weight: 600; }
 .soin__infos dd { margin: 0; }
 /* Un logo n'est pas une photo : il garde un aplat clair. */
-.soin__partenaire .img { background: var(--gris-10); color: var(--ink-muted); width: 160px; min-height: 0; aspect-ratio: 3 / 1; font-size: 12px; margin-top: var(--e-2); }
+.soin__partenaire .img { background: var(--gris-10); color: var(--ink-muted); width: 160px; min-height: 0; aspect-ratio: 3 / 1; font-size: var(--t-1); margin-top: var(--e-2); }
 @media (max-width: 760px) {
   .bloc--couche.soin { grid-template-columns: 1fr; }
   .soin__infos > div { grid-template-columns: 1fr; gap: 2px; }
@@ -1778,17 +1800,17 @@ a.carte__repere { text-decoration: none; }
 /* Une ligne par cours : le nom à gauche, les tags calés à droite, pour
    rester une liste compacte (B.3). Un nom long fait passer les tags dessous. */
 .objectif-carte__cours li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-2);
-  padding: var(--e-2) 0; border-top: 1px solid var(--line); }
+  padding: 10px 0; border-top: 1px solid var(--line); }
 .objectif-carte__cours .tags { margin: 0 0 0 auto; gap: var(--e-1); }
-.objectif-carte__cours .tag { font-size: 12px; padding: 1px 7px; }
-.objectif-carte__freq { color: var(--ink-muted); font-size: 14px; white-space: nowrap; }
+.objectif-carte__cours .tag { font-size: var(--t-1); padding: 1px 7px; }
+.objectif-carte__freq { color: var(--ink-muted); font-size: var(--t-2); white-space: nowrap; }
 .objectif-carte--liste .carte__action { padding-top: var(--e-3); }
 .objectif-carte--liste .carte__action .btn { gap: var(--e-1); }
 @media (max-width: 1099px) { .grille--3.objectifs-liste { grid-template-columns: repeat(2, 1fr); } }
 /* Empilées sur mobile, jamais en défilement : B.3 veut la liste indexable. */
 @media (max-width: 760px) {
   .grille--3.objectifs-liste { grid-template-columns: 1fr; gap: var(--e-3); }
-  .objectif-carte--liste .objectif-carte__nombre { font-size: 32px; line-height: 36px; margin: 0; }
+  .objectif-carte--liste .objectif-carte__nombre { font-size: var(--t-6); line-height: 36px; margin: 0; }
 }
 
 /* Galerie de la page club en stories (Hugo, 2026-10-28) : cartes 9 / 16
@@ -1811,11 +1833,11 @@ a.carte__repere { text-decoration: none; }
   max-width: calc(100vw - 2 * var(--e-5)); border-radius: var(--rayon-grand); }
 .visionneuse__fermer, .visionneuse__nav { border: 0; cursor: pointer; color: #fff;
   background: rgba(255, 255, 255, .14); border-radius: 50%; width: 48px; height: 48px;
-  font-size: 28px; line-height: 1; display: flex; align-items: center; justify-content: center; flex: none; }
+  font-size: var(--t-6); line-height: 1; display: flex; align-items: center; justify-content: center; flex: none; }
 .visionneuse__fermer:hover, .visionneuse__nav:hover { background: rgba(255, 255, 255, .26); }
 .visionneuse__fermer { position: absolute; top: var(--e-4); right: var(--e-4); }
 .visionneuse__compte { position: absolute; bottom: var(--e-4); left: 0; right: 0; margin: 0;
-  text-align: center; color: rgba(255, 255, 255, .8); font-size: 14px; }
+  text-align: center; color: rgba(255, 255, 255, .8); font-size: var(--t-2); }
 @media (max-width: 760px) {
   .visionneuse { padding: var(--e-8) var(--e-2) var(--e-7); gap: var(--e-2); }
   .visionneuse__nav { position: absolute; bottom: var(--e-3); width: 44px; height: 44px; }
@@ -1824,20 +1846,20 @@ a.carte__repere { text-decoration: none; }
   .visionneuse__media.img { height: auto; width: 100%; max-height: 78vh; }
 }
 .story__media.img { aspect-ratio: 9 / 16; min-height: 0; border-radius: var(--rayon-grand);
-  font-size: 13px; padding: var(--e-5) var(--e-4); }
+  font-size: var(--t-2); padding: var(--e-5) var(--e-4); }
 .story__haut { position: absolute; inset: 0 0 auto; padding: var(--e-3) var(--e-3) 0; }
 .story__barre { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
 .story__club { display: flex; align-items: center; gap: var(--e-2); margin-top: var(--e-2);
-  color: #fff; font-size: 12px; font-weight: 600; }
+  color: #fff; font-size: var(--t-1); font-weight: 600; }
 .story__avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--bleu-clair);
   box-shadow: 0 0 0 2px #fff; }
 .story__lecture { position: absolute; left: var(--e-3); bottom: var(--e-3); display: flex; align-items: center;
-  gap: 6px; color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; }
+  gap: 6px; color: #fff; font-size: var(--t-1); font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .story { flex-basis: 64%; } }
 
 /* Texte de présentation d'un club (B.3 > SEO des pages clubs, 200 à 300
    mots) : une colonne de lecture, pas une carte. */
-.presentation-club p { max-width: 68ch; }
+.presentation-club p { max-width: 62ch; font-size: var(--t-4); line-height: 1.7; }
 
 /* Cibles tactiles sur mobile (revue du 2026-11-30 : 77 cibles sur 139 sous
    44 px à La Praille). Les actions passent à 44 px ; les liens courts
@@ -1869,9 +1891,9 @@ p, li, dd { text-wrap: pretty; }
 .bloc--equipements .img, .bloc--couche--inverse .img { aspect-ratio: 4 / 3; }
 .bloc--couche--inverse { grid-template-columns: 3fr 2fr; }
 .bloc--couche--inverse > .img { order: 2; }
-.equipements__groupe { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink-muted);
+.equipements__groupe { font-size: var(--t-2); line-height: 22px; font-weight: 600; color: var(--ink-muted);
   margin: var(--e-4) 0 var(--e-2); }
-.equipements__liste { columns: 2; column-gap: var(--e-6); font-size: 16px; line-height: 24px; margin-bottom: 0; }
+.equipements__liste { columns: 2; column-gap: var(--e-6); font-size: var(--t-3); line-height: 24px; margin-bottom: 0; }
 .equipements__liste li { break-inside: avoid; margin: 0 0 var(--e-2); }
 .equipements__liste li + li { margin-top: 0; }
 .equipements__liste li::before { top: 7px; }
@@ -1902,7 +1924,7 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* État d'ouverture : un point et une ligne, pas un badge. */
-.statut { display: inline-flex; align-items: center; gap: var(--e-2); font-size: 14px; color: var(--ink-muted); }
+.statut { display: inline-flex; align-items: center; gap: var(--e-2); font-size: var(--t-2); color: var(--ink-muted); }
 .statut__point { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
 .statut--ouvert { color: var(--ink); font-weight: 500; }
 .statut--ouvert .statut__point { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-fond); }
@@ -1914,11 +1936,11 @@ p, li, dd { text-wrap: pretty; }
   padding-block: var(--e-8); }
 main > .hote-collant + .bande { margin-top: var(--e-5); }
 .bande > * + * { margin-top: var(--e-7); }
-.bande .infos { background: var(--surface); box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
+.bande .infos { background: var(--surface); box-shadow: var(--ombre-1); }
 .bande .infos__item { border-color: var(--line); }
 .bande .jours__jour, .bande .planning__vide { background: var(--surface); }
 .bande .jours__jour--choisi { background: var(--accent); }
-.bande .seances { border-top-color: var(--line-strong); }
+.bande .seances { border-top-color: var(--line-strong); background: var(--surface); border-radius: var(--rayon); padding: 0 var(--e-5); box-shadow: var(--ombre-1); border-top: 0; }
 @media (max-width: 760px) { .bande { padding-block: var(--e-7); } .bande > * + * { margin-top: var(--e-6); } }
 
 /* Planning : semaine et filtres sur une ligne, séance sur une ligne. */
@@ -1929,25 +1951,26 @@ main > .hote-collant + .bande { margin-top: var(--e-5); }
   .seance-ligne__corps { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: var(--e-2) var(--e-4); }
   .seance-ligne__tags { margin-left: auto; }
 }
-.seance-ligne { align-items: baseline; }
+
 .seance-ligne__heure strong, .seance-ligne__heure span { font-variant-numeric: tabular-nums; }
-.seance-ligne--prochaine { background: var(--accent-fond); border-radius: var(--rayon-petit);
-  margin-inline: calc(-1 * var(--e-3)); padding-inline: var(--e-3); border-bottom-color: transparent; }
-.seance-ligne__prochaine { font-size: 12px; font-weight: 600; line-height: 1; color: var(--surface);
+.seance-ligne--prochaine { background: var(--accent-fond); border-radius: 0;
+  margin-inline: calc(-1 * var(--e-3)); padding-inline: var(--e-3); border-bottom-color: transparent;
+  margin: 0 calc(-1 * var(--e-5));
+  padding-left: var(--e-5);
+  padding-right: var(--e-5); }
+.seance-ligne__prochaine { font-size: var(--t-1); font-weight: 600; line-height: 1; color: var(--surface);
   background: var(--accent); border-radius: var(--rayon-xs); padding: 4px 7px; align-self: center; }
 
 /* Étoiles exactes : les pleines recouvrent les vides sur la largeur de la note. */
-.etoiles { position: relative; display: inline-block; line-height: 1; white-space: nowrap; }
-.etoiles__vide { color: var(--line-strong); }
+
 .etoiles__plein { position: absolute; left: 0; top: 0; overflow: hidden; color: #e3a008; }
 
 /* Texte de présentation : une colonne de lecture, un chapeau. */
-.presentation-club p { max-width: 62ch; }
-.presentation-club h2 + p { font-size: 19px; line-height: 30px; color: var(--ink); }
+
+.presentation-club h2 + p { font-size: var(--t-5); line-height: 30px; color: var(--ink); }
 
 /* Cartes club : les deux actions l'une sous l'autre, pieds alignés d'une
    carte à l'autre quelle que soit la longueur du nom du club. */
-.carte-club__pied { flex-direction: column; align-items: flex-start; gap: var(--e-1); }
 
 /* Action tertiaire longue dans une carte : le texte passe à la ligne
    comme un lien, la flèche suit le dernier mot au lieu de se détacher. */
@@ -1964,58 +1987,41 @@ main > .hote-collant + .bande { margin-top: var(--e-5); }
    partagés, pour valoir sur les cinq sites. */
 
 /* Typo : titres plus tendus, H1 de page club plus présent. */
-h1 { letter-spacing: -.025em; }
-h2 { letter-spacing: -.022em; }
-.hero-club h1 { font-size: 56px; line-height: 60px; letter-spacing: -.03em; margin-bottom: .3em; }
-@media (max-width: 760px) { .hero-club h1 { font-size: 36px; line-height: 42px; } }
+
+.hero-club h1 { font-size: var(--t-9); line-height: 60px; letter-spacing: -.03em; margin-bottom: .3em; }
+@media (max-width: 760px) { .hero-club h1 { font-size: var(--t-7); line-height: 42px; } }
 
 /* Tags : une pastille claire, cernée d'un filet, lisible sur blanc comme
    sur aplat. Le gris plein se lisait comme un bouton désactivé. */
-.tag { background: var(--surface); border-color: var(--line); color: var(--ink-muted); font-weight: 500; }
 
 /* Liens d'une liste (cours d'un objectif, séances) : ce sont des entrées,
    pas des liens dans un texte. Encre, sans soulignement, souligné au survol
    et au focus. Le soulignement reste la règle dans un paragraphe. */
-.objectif-carte__cours a.lien-texte, .seance-ligne__nom {
-  color: var(--ink); font-weight: 500; text-decoration: none; }
-.seance-ligne__nom { font-weight: 600; }
+.objectif-carte__cours a.lien-texte { color: var(--ink); font-weight: 500; text-decoration: none; }
 .objectif-carte__cours a.lien-texte:hover, .seance-ligne__nom:hover,
 .objectif-carte__cours a.lien-texte:focus-visible, .seance-ligne__nom:focus-visible {
   color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* Cartes par objectif : le nombre au bleu de marque, la carte respire. */
-.objectif-carte__nombre { color: var(--accent); }
+
 .objectif-carte--liste { padding: var(--e-6); }
 .objectif-carte--liste .titre-carte { margin-bottom: var(--e-3); }
-.objectif-carte__cours li { padding: 10px 0; }
+
 @media (max-width: 760px) { .objectif-carte--liste { padding: var(--e-5); } }
 
 /* Infos pratiques : valeur en encre et lisible, libellé petit. */
-.infos__item { padding: var(--e-5); }
-.infos dt { font-size: 13px; color: var(--ink-muted); margin-bottom: 4px; }
-.infos dd { font-size: 16px; line-height: 1.5; }
 
-/* Jours du planning : un rail, pas sept boîtes. Le jour choisi est la seule
-   forme pleine ; aujourd'hui garde son mot. */
-.jours { gap: 0; padding: 4px; border-radius: var(--rayon); background: var(--surface);
-  box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
 .bande .jours__jour, .jours__jour { background: transparent; border-color: transparent; min-height: 60px; }
-.jours__jour:hover { background: var(--surface-tint); border-color: transparent; }
+
 .bande .jours__jour--choisi, .jours__jour--choisi, .jours__jour--choisi:hover {
   background: var(--accent); border-color: var(--accent); }
-.jours__date { font-size: 20px; }
 
 /* Séances : la liste du jour sur une carte blanche dans la bande. */
-.bande .seances { background: var(--surface); border-radius: var(--rayon); padding: 0 var(--e-5);
-  box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
+
 .bande .seance-ligne:last-child { border-bottom: 0; }
-.seance-ligne__heure strong { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.seance-ligne--prochaine { margin: 0 calc(-1 * var(--e-5)); padding-left: var(--e-5); padding-right: var(--e-5); border-radius: 0; }
 
 /* Présentation du club : le corps du texte à taille de lecture. */
-.presentation-club p { font-size: 17px; line-height: 1.7; }
-.bande .seances { border-top: 0; }
-.seances__titre { font-size: 18px; color: var(--ink-muted); font-weight: 500; }
+
 /* Sur mobile, une info par ligne : à deux colonnes, le picto écrasait
    l'adresse sur cinq lignes. */
 @media (max-width: 560px) {
@@ -2030,19 +2036,19 @@ h2 { letter-spacing: -.022em; }
 .hero-club--photo-cote { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: var(--e-8); }
 .hero-club--photo-cote > div:first-child { max-width: none; align-self: center; }
 .hero-club__media .img { aspect-ratio: auto; height: 100%; min-height: 320px; border-radius: var(--rayon-grand); }
-@media (max-width: 1099px) { .hero-club--photo-cote { gap: var(--e-6); } .hero-club--photo-cote h1 { font-size: 44px; line-height: 50px; } }
+@media (max-width: 1099px) { .hero-club--photo-cote { gap: var(--e-6); } .hero-club--photo-cote h1 { font-size: var(--t-8); line-height: 50px; } }
 @media (max-width: 760px) {
   .hero-club--photo-cote { grid-template-columns: 1fr; gap: var(--e-5); }
   .hero-club__media .img { aspect-ratio: 2 / 1; height: auto; min-height: 0; }
 }
 /* Ligne de réassurance : label, note et état d'ouverture d'un même ton,
    séparés d'un filet. */
-.hero-club__labels { gap: var(--e-3) 0; font-size: 15px; }
+
 .hero-club__labels > span:not(:empty) + span:not(:empty) { padding-left: var(--e-3); margin-left: var(--e-3);
   border-left: 1px solid var(--line-strong); }
-.hero-club__abonner .mention { color: var(--ink-muted); font-size: 14px; }
+
 @media (max-width: 760px) {
-  .hero-club--photo-cote h1 { font-size: 36px; line-height: 42px; }
+  .hero-club--photo-cote h1 { font-size: var(--t-7); line-height: 42px; }
   .hero-club__labels { gap: var(--e-2) var(--e-3); }
   .hero-club__labels > span:not(:empty) + span:not(:empty) { padding-left: 0; margin-left: 0; border-left: 0; }
 }
@@ -2069,3 +2075,34 @@ h2 { letter-spacing: -.022em; }
     width: 100%; justify-self: stretch; }
   .hero-accueil__actions, .hero-landing__actions { flex-direction: column; align-items: stretch; }
 }
+
+/* ===== Hiérarchie des cartes (Hugo, 2026-11-30) =====
+   La carte (.bloc, .produit) est réservée à ce qu'on choisit ou ouvre :
+   formule, cours, club, article, offre. Le contenu à lire (engagements,
+   étapes, catégories, idées, témoignages, listes de clubs) passe en
+   colonnes sur fond blanc, ouvertes par un filet : quand tout était carte,
+   rien n'était mis en avant. Composant .colonne, tous sites. */
+.colonne { display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);
+  padding-top: var(--e-5); }
+.colonne h3, .colonne .titre-carte { margin-bottom: var(--e-2); }
+.colonne p:last-child { margin-bottom: 0; }
+.colonne--serree { padding-top: var(--e-4); }
+.grille:has(> .colonne) { row-gap: var(--e-6); }
+.temoignage.colonne { background: transparent; border-radius: 0; padding: var(--e-5) 0 0; }
+.temoignage.colonne > p { font-size: var(--t-4); line-height: 1.55; color: var(--ink); }
+.attribut-aussi { margin: calc(-1 * var(--e-1)) 0 var(--e-2); font-size: var(--t-2); color: var(--ink-muted); }
+/* Carte Extra : même fond que les autres, le marqueur « Extra » suffit.
+   Le gris plus foncé la faisait lire comme désactivée. */
+
+/* ===== Grammaire des liens (Hugo, 2026-11-30) =====
+   « Aller voir la suite » = action tertiaire dans l'en-tête de section
+   (enteteSection), jamais un lien posé seul sous une grille. Dans un
+   tableau comme dans une liste, un nom (cours, club) est une entrée : encre,
+   souligné au survol. Le soulignement permanent reste pour un lien dans
+   une phrase. */
+:is(.tableau, .planning) a:not(.btn) { color: var(--ink); font-weight: 500; text-decoration: none; }
+:is(.tableau, .planning) a:not(.btn):hover, :is(.tableau, .planning) a:not(.btn):focus-visible {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.apercu-clubs__liste li > a { text-decoration: none; }
+.apercu-clubs__liste li > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.colonnes-demo { display: grid; gap: var(--e-3); }

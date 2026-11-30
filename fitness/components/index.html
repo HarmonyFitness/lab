@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Composants partagés · Lab Harmony Fitness</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30h">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30i">
 </head>
 <body>
 
@@ -26,12 +26,68 @@
 
     <nav class="wf-note">
       <strong>Sommaire.</strong>
+      <a href="#fondations">Fondations</a> ·
       <a href="#structure">Structure</a> ·
       <a href="#club">Club et catégories</a> ·
       <a href="#tarifs">Tarifs</a> ·
       <a href="#contenu">Contenu</a> ·
       <a href="#outillage">Outillage</a>
     </nav>
+
+    <!-- ============================================================ -->
+    <!-- Fondations (2026-11-30) : les règles communes aux cinq sites, avant
+         les composants. Noms alignés sur l'annexe A. -->
+    <h2 id="fondations" class="h-bloc">0. Fondations</h2>
+
+    <h3>0.1 Échelle typographique</h3>
+    <p class="mention">Neuf tailles (jetons <code>--t-1</code> à <code>--t-9</code>), trois graisses (400, 500, 600). Rien sous 14 px pour du texte à lire.</p>
+    <div class="colonnes-demo">
+      <p style="font-size:var(--t-9);line-height:1.1;font-weight:600;letter-spacing:-.03em;margin:0">56 · H1 de lieu et accueil</p>
+      <p style="font-size:var(--t-8);line-height:1.15;font-weight:600;letter-spacing:-.025em;margin:0">44 · H1</p>
+      <p style="font-size:var(--t-7);line-height:1.2;letter-spacing:-.022em;margin:0">36 · H2</p>
+      <p style="font-size:var(--t-6);line-height:1.2;margin:0">28 · H2 mobile, prix</p>
+      <p style="font-size:var(--t-5);font-weight:600;margin:0">22 · H3</p>
+      <p style="font-size:var(--t-4);font-weight:600;margin:0">18 · Titre de carte, chapeau</p>
+      <p style="font-size:var(--t-3);margin:0">16 · Texte courant</p>
+      <p style="font-size:var(--t-2);color:var(--ink-muted);margin:0">14 · Mention</p>
+      <p style="margin:0"><span class="tag">12 · Tag</span></p>
+    </div>
+
+    <h3 class="h-bloc">0.2 Boutons</h3>
+    <p class="mention">Principal plein (une action principale par écran), secondaire en contour, tertiaire pour aller voir ailleurs, promo réservé aux offres chiffrées. Sous 480 px, principal, secondaire et promo prennent la largeur de leur conteneur.</p>
+    <p class="hero-club__actions" style="margin-top:0">
+      <a class="btn" href="#">S'abonner</a>
+      <a class="btn btn--secondaire" href="#">Demander une séance d'essai</a>
+      <a class="btn btn--tertiaire btn--petit" href="#">Tous nos clubs</a>
+      <a class="btn btn--promo" href="#">Profiter de l'offre</a>
+    </p>
+
+    <h3 class="h-bloc">0.3 En-tête de section</h3>
+    <p class="mention">Titre, intro facultative, et l'action « aller voir la suite » à droite. Jamais un lien seul sous une grille.</p>
+    <div x-html="HF.vues.enteteSection('Un club près de chez vous', { intro: 'Prenez celui qui vous arrange, près de chez vous ou du travail.', action: { href: '#', libelle: 'Tous nos clubs' } })"></div>
+
+    <h3 class="h-bloc">0.4 Carte ou colonne</h3>
+    <p class="mention">La carte est réservée à ce qu'on choisit ou ouvre. Le contenu à lire passe en colonnes ouvertes par un filet.</p>
+    <div class="grille grille--3">
+      <div class="colonne"><h3>Un bilan avec un coach</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      <div class="colonne"><h3>Un programme personnalisé</h3><p>Ut enim ad minim veniam, quis nostrud exercitation.</p></div>
+      <div class="colonne"><h3>Un suivi dans l'application</h3><p>Duis aute irure dolor in reprehenderit in voluptate.</p></div>
+    </div>
+
+    <h3 class="h-bloc">0.5 Bande</h3>
+    <p class="mention">Aplat teinté pleine largeur qui regroupe deux sections liées. Une seule par page (page club : infos pratiques et planning).</p>
+
+    <h3 class="h-bloc">0.6 État d'ouverture</h3>
+    <p class="mention">Calculé sur les horaires de la fiche Google, le mot porte le sens.</p>
+    <p x-html="HF.vues.statutOuverture(HF.data.clubs[0])"></p>
+
+    <h3 class="h-bloc">0.7 Variantes du hero</h3>
+    <ul>
+      <li><strong>Immersif</strong> : photo plein cadre, texte posé dessus en blanc. Accueil et landing de campagne.</li>
+      <li><strong>Lieu</strong> : texte à gauche, photo à droite à la même hauteur (<code>.hero-club--photo-cote</code>), bandeau après les actions sur mobile. Page club, et demain bassin ou dojo.</li>
+      <li><strong>Contenu</strong> : texte puis photo en bandeau pleine largeur. Pages Sport, Bien-être, coaching, fiches cours.</li>
+      <li><strong>Outil</strong> : texte seul, l'outil suit (choix du club, filtres). Tarifs, catalogue des cours, formulaires.</li>
+    </ul>
 
     <!-- ============================================================ -->
     <h2 id="structure" class="h-bloc">1. Structure</h2>
@@ -344,10 +400,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-11-30h"></script>
+<script src="../data/data.js?v=2026-11-30i"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../data/google.js?v=2026-11-30h&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-11-30h"></script>
+<script>document.write('<script src="../data/google.js?v=2026-11-30i&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-11-30i"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('galerie', function () {
@@ -389,7 +445,7 @@ document.addEventListener('alpine:init', function () {
 });
 </script>
 <!-- Alpine 3.14.1, copie locale : les wireframes s'ouvrent sans serveur et sans réseau. -->
-<script defer src="../assets/alpine.min.js?v=2026-11-30h"></script>
+<script defer src="../assets/alpine.min.js?v=2026-11-30i"></script>
 
 </body>
 </html>

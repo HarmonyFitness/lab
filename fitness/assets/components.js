@@ -1177,7 +1177,7 @@ window.HF.vues = (function () {
          la section (3 colonnes sur toute la largeur), pas la largeur des
          cartes produit. */
       '<div class="grille grille--3">' + D.categories.map(function (cat) {
-        return '<div class="bloc">' +
+        return '<div class="colonne">' +
           '<h3>' + labelCat(cat) + '</h3>' +
           '<p>' + esc(cat.promesse) + aValider(cat.promesseAValider) + '</p>' +
           (o.court ? '' : '<ul>' + cat.socle.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>') +
@@ -2173,7 +2173,7 @@ Object.assign(window.HF.vues, (function () {
         '<ul class="voix voix--une voix--sans-visage">' + autres.join('') + '</ul></div></div>';
     }
     for (var i = 0; i < (n || 3); i++) {
-      out.push('<div class="temoignage"><p>« ' + txt + ' »</p>' +
+      out.push('<div class="temoignage colonne"><p>« ' + txt + ' »</p>' +
         '<div class="temoignage__auteur">[Prénom], membre à [' + H.lieu() + ']</div></div>');
     }
     return '<div class="grille grille--3" data-spec="Annexe A > A.2 > Bloc témoignage">' +
@@ -2365,10 +2365,9 @@ Object.assign(window.HF.vues, (function () {
   function autresArticles(id, n, base) {
     var liste = R.autresArticles(id, n);
     if (!liste.length) return '';
-    return '<h2>À lire aussi</h2><div class="grille grille--3">' +
-      liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div>' +
-      '<p style="margin-top:14px"><a class="lien-texte" href="' + (base || '') +
-      'actualites/">Toutes les actualités</a></p>';
+    return V.enteteSection('À lire aussi', { action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
+      '<div class="grille grille--3">' +
+      liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div>';
   }
 
   /* Note Google d'un club, pour son hero : « ★ 4,5 · 75 avis Google »,
@@ -2496,10 +2495,11 @@ Object.assign(window.HF.vues, (function () {
   function apercuClubs(etat, base) {
     var b = base || '';
     return '<section id="clubs" data-spec="B.3 > Accueil > aperçu carte clubs">' +
-      '<h2>Un club près de chez vous</h2>' +
+      V.enteteSection('Un club près de chez vous', { intro: 'Prenez celui qui vous arrange, près de chez vous ou du travail.',
+        action: { href: b + 'clubs/', libelle: 'Tous nos clubs' } }) +
       /* Relecture du 2026-10-28 : « 10 clubs entre Genève et Vaud » redisait
          la preuve du hero, mot pour mot ou presque. */
-      '<p class="bloc__intro">Prenez celui qui vous arrange, près de chez vous ou du travail.</p>' +
+
       '<div class="apercu-clubs">' +
       '<div class="apercu-clubs__liste">' + R.clubsParCanton().map(function (g) {
         return '<div><h3 class="choix-club__canton">' + esc(H.libelleCanton(g.canton)) + '</h3>' +
@@ -2509,7 +2509,7 @@ Object.assign(window.HF.vues, (function () {
               ' ' + V.labelCat(cat) + '</li>';
           }).join('') + '</ul></div>';
       }).join('') +
-      '<p><a class="lien-texte" href="' + b + 'clubs/">Tous nos clubs</a></p></div>' +
+      '</div>' +
       '<div class="apercu-clubs__carte">' + V.carte(etat, { lien: b }) + '</div>' +
       '</div>' +
       /* Le module Catégories réduit à une ligne (Hugo, 2026-10-23, Q70) :
@@ -2680,14 +2680,13 @@ Object.assign(window.HF.vues, (function () {
          faire » après le « comment » (Hugo). Pas de question : les autres
          titres de l'accueil n'en posent pas (Hugo, même jour). Le nombre
          est calculé, comme la preuve du hero. */
-      '<h2>Des cours selon votre objectif</h2>' +
+      V.enteteSection('Des cours selon votre objectif', { intro: 'Tous nos cours collectifs, rangés par ce que vous venez chercher.',
+        action: { href: b + 'sport/cours-collectifs/', libelle: 'Tous les cours et le planning' } }) +
       /* Relecture du 2026-10-28 : le nombre est dans la preuve du hero et
          l'eau a sa carte plus haut ; l'intro dit seulement le rangement. */
-      '<p class="bloc__intro">Tous nos cours collectifs, rangés par ce que vous venez chercher.</p>' +
+
       cartesObjectif(groupes, { lienObjectif: function (o) {
-        return b + 'sport/cours-collectifs/#objectif-' + o.id; } }) +
-      '<p class="bloc__action"><a class="lien-texte" href="' + b +
-      'sport/cours-collectifs/">Voir tous les cours et le planning</a></p></section>';
+        return b + 'sport/cours-collectifs/#objectif-' + o.id; } }) + '</section>';
   }
 
   /* Les quatre piliers du sport, une seule source pour le hub Sport et
@@ -2784,10 +2783,9 @@ Object.assign(window.HF.vues, (function () {
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Accueil > teaser actualités">' +
       /* Sur mobile, les articles défilent à l'horizontale (Hugo, 2026-10-28). */
-      '<h2>La vie de nos clubs</h2><div class="grille grille--3 defile-mobile defile-mobile--egal">' +
-      liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div>' +
-      '<p style="margin-top:14px"><a class="lien-texte" href="' + (base || '') +
-      'actualites/">Toutes les actualités</a></p></section>';
+      V.enteteSection('La vie de nos clubs', { action: { href: (base || '') + 'actualites/', libelle: 'Toutes les actualités' } }) +
+      '<div class="grille grille--3 defile-mobile defile-mobile--egal">' +
+      liste.map(function (a) { return carteArticle(a, base); }).join('') + '</div></section>';
   }
 
   /* idClub (facultatif) : la demande arrive avec son club et sa source,
@@ -3893,14 +3891,15 @@ Object.assign(window.HF.vues, (function () {
        ligne et passe seul à la ligne suivante quand il ne tient pas. */
     if (nomIntensite(co.intensite)) tags.push({ texte: nomIntensite(co.intensite) });
     if (nomFormat(co.format)) tags.push({ texte: nomFormat(co.format) });
-    if (co.objectifSecondaire && !o.sansSecondaire) {
-      tags.push({ texte: 'aussi ' + nomObjectif(co.objectifSecondaire).toLowerCase(),
-                  classe: ' tag--secondaire' });
-    }
-    if (!tags.length) return '';
+    /* L'objectif secondaire en une ligne de texte, plus en pastille
+       (2026-11-30) : la pastille blanche en pointillé se lisait comme un
+       champ de formulaire, et ce n'est pas une valeur qu'on filtre. */
+    var aussi = (co.objectifSecondaire && !o.sansSecondaire)
+      ? '<p class="attribut-aussi">Aussi pour ' + esc(nomObjectif(co.objectifSecondaire).toLowerCase()) + '</p>' : '';
+    if (!tags.length) return aussi;
     return '<p class="tags">' + tags.map(function (t) {
       return '<span class="tag' + (t.classe || '') + '">' + esc(t.texte) + '</span>';
-    }).join('') + aValider(co.objectifsAValider) + '</p>';
+    }).join('') + aValider(co.objectifsAValider) + '</p>' + aussi;
   }
 
   function selectFiltre(liste, courant, cle, vide) {
@@ -4091,13 +4090,11 @@ Object.assign(window.HF.vues, (function () {
     if (!liste.length) return '';
     var obj = D.referentiels.objectifs.filter(function (o) { return o.id === co.objectifPrincipal; })[0];
     return '<section data-spec="B.3 > Sport > Fiches cours">' +
-      '<h2>Dans le même objectif</h2>' +
+      V.enteteSection('Dans le même objectif', { action: { href: (base || '') + 'sport/cours-collectifs/#objectif-' + obj.id,
+        libelle: 'Tous les cours pour ' + obj.nom.charAt(0).toLowerCase() + obj.nom.slice(1) } }) +
       '<div class="grille grille--cartes catalogue">' + liste.map(function (x) {
         return carteCours(x, base, { sansObjectif: true, titre: 'h3' });
-      }).join('') + '</div>' +
-      '<p style="margin-top:14px"><a class="lien-texte" href="' + (base || '') +
-      'sport/cours-collectifs/#objectif-' + obj.id + '">Tous les cours « ' + esc(obj.nom) + ' »</a></p>' +
-      '</section>';
+      }).join('') + '</div></section>';
   }
 
   /* B.3 > Catégories de clubs : "Pas de cours collectifs" en Gym, des Small

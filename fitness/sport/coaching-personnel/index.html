@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Coach sportif à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30h">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30i">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -42,10 +42,10 @@
       <h2>Comment ça marche</h2>
       <div class="grille grille--3">
         <template x-for="e in etapes" :key="e.titre">
-          <div class="bloc"><h3 x-text="e.titre"></h3><p x-text="e.texte"></p></div>
+          <div class="colonne"><h3 x-text="e.titre"></h3><p x-text="e.texte"></p></div>
         </template>
       </div>
-      <div class="bloc" style="margin-top:16px">
+      <div class="bloc" style="margin-top:32px">
         <h3>Ce qui est inclus</h3>
         <p x-text="HF.regles.seancesCoachingTexte() + '.'"></p>
         <p class="mention">Pas de séances de coaching incluses dans la formule Gym.</p>
@@ -137,8 +137,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-11-30h"></script>
-<script src="../../assets/components.js?v=2026-11-30h"></script>
+<script src="../../data/data.js?v=2026-11-30i"></script>
+<script src="../../assets/components.js?v=2026-11-30i"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -180,6 +180,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-11-30h"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-11-30i"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Bien-être : sauna, hammam et soins | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30h">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-11-30i">
 </head>
 <body>
 
@@ -41,8 +41,8 @@
     <section data-spec="B.3 &gt; Bien-être &gt; hub">
       <div class="grille grille--3">
         <template x-for="b in vision" :key="b.titre">
-          <div class="bloc">
-            <h2 style="font-size:16px" x-text="b.titre"></h2>
+          <div class="colonne">
+            <h2 class="titre-carte" x-text="b.titre"></h2>
             <p x-text="b.texte"></p>
           </div>
         </template>
@@ -87,12 +87,13 @@
     <!-- Clubs concernés. B.3 dit « surtout Premium » : on ne l'écrit pas,
          on le montre. La liste vient des équipements de chaque club. -->
     <section data-spec="B.3 &gt; Bien-être &gt; hub">
-      <h2>Où en profiter</h2>
-      <p class="mention" x-text="lignePremium()"></p>
+      <div class="entete-section"><div class="entete-section__texte"><h2>Où en profiter</h2>
+        <p class="entete-section__intro" x-text="lignePremium()"></p></div>
+        <a class="btn btn--tertiaire btn--petit entete-section__action" href="espaces/">Voir la répartition club par club</a></div>
       <div class="grille grille--3" style="margin-top:12px">
         <template x-for="c in clubs()" :key="c.id">
-          <div class="bloc">
-            <h3 style="font-size:15px">
+          <div class="colonne colonne--serree">
+            <h3 class="titre-carte">
               <a :href="'../clubs/club/?club=' + c.id" x-text="c.nom"></a>
               <span class="mention" x-text="' · ' + HF.categorie(c.categorie).nom"></span>
             </h3>
@@ -100,9 +101,6 @@
           </div>
         </template>
       </div>
-      <p style="margin-top:14px">
-        <a class="lien-texte" href="espaces/">Voir la répartition club par club</a>
-      </p>
     </section>
 
     <!-- ====================================================== BLOC 5 -->
@@ -114,8 +112,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-11-30h"></script>
-<script src="../assets/components.js?v=2026-11-30h"></script>
+<script src="../data/data.js?v=2026-11-30i"></script>
+<script src="../assets/components.js?v=2026-11-30i"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageBienEtre', function () {
@@ -164,7 +162,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-11-30h"></script>
+<script defer src="../assets/alpine.min.js?v=2026-11-30i"></script>
 
 </body>
 </html>
