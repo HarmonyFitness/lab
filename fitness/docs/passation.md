@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-20a`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30a`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -58,13 +58,15 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
      confirmé par les métriques : 20 à 45 appels par jour, le lab n'appelle
      Google que par le relevé). Ne pas y toucher. Elle partage le projet,
      donc la tranche gratuite mensuelle de Google, avec le relevé du lab.
+   - Relevé passé en mensuel le 30 novembre (Hugo : c'est une maquette),
+     le 1er du mois à 4 h 17 UTC. Lancement à la main toujours possible.
    Ne jamais mettre une clé dans le dépôt ni dans le chat.
    Cache : `google.js` est appelé avec la date du jour. Un navigateur qui a
-   chargé la page le même jour avant le relevé garde l'ancienne copie jusqu'au
+   chargé la page le jour même avant un relevé garde l'ancienne copie jusqu'au
    lendemain (vu le 30 novembre). Rechargement forcé pour s'en sortir.
 2. **Q76, point 2** : `docs/questions.md` et la page Notion disent que Fernando
    a lancé la demande d'accès à l'API Google Business Profile. Ce n'est pas
    confirmé : Hugo a seulement validé le 10 novembre qu'il fallait le faire.
    Demander à Hugo la réponse de Fernando, puis corriger les deux.
-3. Conditions de l'API Places : le relevé quotidien reste une solution de
+3. Conditions de l'API Places : le relevé mensuel reste une solution de
    maquette. En production, API Google Business Profile côté serveur.

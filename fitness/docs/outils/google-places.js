@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-/* Relevé quotidien des fiches Google des clubs (Hugo, 2026-11-20).
+/* Relevé mensuel des fiches Google des clubs (Hugo, 2026-11-20 ; mensuel
+   depuis le 2026-11-30, c'est une maquette).
 
    Lit l'identifiant Google de chaque club dans data/data.js, demande sa
    fiche à l'API Places (New), une fois par club, et écrit la copie dans
    data/google.js, que les pages lisent. Les visiteurs ne déclenchent
-   aucun appel : 10 appels par jour, environ 300 par mois, dans la tranche
+   aucun appel : 10 appels par mois, dans la tranche
    gratuite du palier « Enterprise + Atmosphere » (celui des avis).
 
-   Lancé chaque nuit par .github/workflows/google-places.yml, ou à la main :
+   Lancé le 1er de chaque mois par .github/workflows/google-places.yml, ou à la main :
      GOOGLE_PLACES_KEY=… node fitness/docs/outils/google-places.js
    La clé vient de l'environnement, jamais d'un fichier du dépôt. GOOGLE_REFERER
    (facultatif) envoie un en-tête Referer, pour une clé restreinte à un site.
@@ -104,7 +105,7 @@ async function fiche(id) {
   }
   const contenu = {
     releve: new Date().toISOString().slice(0, 10),
-    source: 'Google Places API (New), relevé quotidien',
+    source: 'Google Places API (New), relevé mensuel',
     lieux: lieux
   };
   fs.writeFileSync(SORTIE,

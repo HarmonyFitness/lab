@@ -4213,9 +4213,9 @@ document.addEventListener('keydown', function (ev) {
 
 /* ------------------------------------------------------------------ */
 /* Google : adresse, horaires et avis d'un club, lus dans la copie du    */
-/* relevé quotidien (Hugo, 2026-11-20, remplace l'appel en direct).     */
+/* relevé mensuel (Hugo, 2026-11-20, remplace l'appel en direct).      */
 /* ------------------------------------------------------------------ */
-/* data/google.js (window.GOOGLE_DATA) est écrit une fois par jour par
+/* data/google.js (window.GOOGLE_DATA) est écrit une fois par mois par
    docs/outils/google-places.js, lancé par la tâche planifiée
    .github/workflows/google-places.yml. Les visiteurs ne déclenchent aucun
    appel à Google, et aucune clé n'est dans le site. Sans copie, ou sans

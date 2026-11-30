@@ -1,5 +1,6 @@
-# Relevé quotidien des fiches Google des clubs (Hugo, 2026-11-20).
-# Un appel par club et par jour, environ 300 par mois, au lieu d'un appel
+# Relevé mensuel des fiches Google des clubs (Hugo, 2026-11-20 ; mensuel
+# depuis le 2026-11-30, c'est une maquette). Un appel par club et par mois,
+# 10 appels, au lieu d'un appel
 # par visite. Le script écrit fitness/data/google.js, que les pages lisent.
 # La clé est le secret GOOGLE_PLACES_KEY (limitée à Places API (New), avec
 # un plafond quotidien), jamais un fichier du dépôt.
@@ -9,7 +10,7 @@ name: Relevé Google des clubs
 
 on:
   schedule:
-    - cron: '17 4 * * *'   # 4 h 17 UTC, chaque jour
+    - cron: '17 4 1 * *'   # 4 h 17 UTC, le 1er de chaque mois
   workflow_dispatch:
 
 permissions:
