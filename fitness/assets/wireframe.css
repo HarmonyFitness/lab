@@ -2270,3 +2270,7 @@ h2 { letter-spacing: -.025em; }
    réservé à l'accueil. */
 .hero-club h1, .hero-club--photo-cote h1 { font-size: var(--t-8); line-height: 50px; letter-spacing: -.03em; }
 @media (max-width: 760px) { .hero-club h1, .hero-club--photo-cote h1 { font-size: var(--t-7); line-height: 42px; } }
+/* Une colonne n'est pas un bloc : pas de contour ni de fond, seulement le
+   filet du haut. Le contour des blocs s'appliquait aussi aux témoignages
+   en colonne et collait le texte au bord (Hugo, 2026-11-30). */
+.colonne, .temoignage.colonne { background: transparent; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; }
