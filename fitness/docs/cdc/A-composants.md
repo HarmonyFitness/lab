@@ -111,6 +111,9 @@ L'inventaire ci-dessus traite la page Tarifs comme une seule ligne de complexit�
 - **Catalogue de cours** — FIT — M. Rangé par objectif, avec les filtres de 6.1 et la recherche par nom. Pas de slider à la place d'une liste que le référencement doit voir.
 - **Onglets d'une page** — TOUS — S. Menu d'ancres collé en haut d'une page longue (page club, Hugo, 2026-10-28), section en cours soulignée, action principale à droite une fois collé. Une liste de sections en entrée : il sert à toute page longue d'une verticale (page bassin, page discipline). Ne cache aucun contenu.
 - **Fil d'Ariane** — TOUS — S. Absent de l'inventaire initial, présent sur toutes les pages profondes. Liste ordonnée, séparateur en CSS tu aux lecteurs d'écran, page courante en aria-current, doublé d'un BreadcrumbList en JSON-LD (2026-11-30).
+- **En-tête de section** — TOUS — S (2026-11-30). Titre de section à gauche, une action tertiaire calée à droite sur la même ligne (« Tout le catalogue des cours », « Tous nos clubs »), sous le titre sur mobile. Remplace le lien posé seul sous une grille. Pas de surtitre.
+- **État d'ouverture** — TOUS — S (2026-11-30). « Ouvert · ferme à 21:00 » ou « Fermé · ouvre à … », calculé à l'affichage depuis les horaires de la fiche Google, avec un point plein ou creux ; le mot porte le sens. Sert à tout lieu qui a des horaires (club, bassin, dojo). Rien si les horaires manquent.
+- **Bande** — TOUS — S (2026-11-30). Aplat teinté sur toute la largeur de la fenêtre qui regroupe deux sections liées (infos pratiques et planning sur la page club). Une seule par page, sinon elle ne distingue plus rien.
 - **Tableau de disponibilité par club** — FIT — S. Une colonne par espace bien-être, une ligne par club, déduit des équipements. Réutilisable pour toute matrice club × attribut.
 - **En-tête, hero et pied de landing** — FIT, MAA — M à eux trois. Variante de gabarit pour les pages de campagne, voir 6.1 et l'Annexe B.3. À valider par Harmony.
 

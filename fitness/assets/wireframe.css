@@ -1883,3 +1883,75 @@ p, li, dd { text-wrap: pretty; }
   .bloc--equipements .img, .bloc--couche--inverse .img { aspect-ratio: 16 / 9; }
 }
 .bloc--couche--inverse .tags { margin-bottom: var(--e-3); }
+
+/* ================================================================== */
+/* Passe haute fidélité de la page club (Hugo, 2026-11-30)             */
+/* Mêmes jetons, mêmes polices : des composants plus précis, et une     */
+/* page qui montre que le club vit. Tout est réutilisable ailleurs.     */
+/* ================================================================== */
+
+/* En-tête de section : titre à gauche, action à droite sur sa ligne. */
+.entete-section { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--e-3) var(--e-6); margin-bottom: var(--e-5); }
+.entete-section h2 { margin: 0; }
+.entete-section__intro { margin: var(--e-2) 0 0; max-width: 62ch; color: var(--ink-muted); }
+.entete-section__action { flex: none; margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .entete-section { flex-direction: column; align-items: flex-start; }
+  .entete-section__action { margin-bottom: 0; }
+}
+
+/* État d'ouverture : un point et une ligne, pas un badge. */
+.statut { display: inline-flex; align-items: center; gap: var(--e-2); font-size: 14px; color: var(--ink-muted); }
+.statut__point { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+.statut--ouvert { color: var(--ink); font-weight: 500; }
+.statut--ouvert .statut__point { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-fond); }
+
+/* Bande pleine largeur, sans débordement horizontal : le fond s'étend
+   par une ombre, la découpe le borne à l'écran. Une seule par page. */
+.bande { position: relative; background: var(--surface-tint);
+  box-shadow: 0 0 0 100vmax var(--surface-tint); clip-path: inset(0 -100vmax);
+  padding-block: var(--e-8); }
+main > .hote-collant + .bande { margin-top: var(--e-5); }
+.bande > * + * { margin-top: var(--e-7); }
+.bande .infos { background: var(--surface); box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
+.bande .infos__item { border-color: var(--line); }
+.bande .jours__jour, .bande .planning__vide { background: var(--surface); }
+.bande .jours__jour--choisi { background: var(--accent); }
+.bande .seances { border-top-color: var(--line-strong); }
+@media (max-width: 760px) { .bande { padding-block: var(--e-7); } .bande > * + * { margin-top: var(--e-6); } }
+
+/* Planning : semaine et filtres sur une ligne, séance sur une ligne. */
+.planning__barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--e-3) var(--e-5); margin-bottom: var(--e-4); }
+.planning__barre .semaine-nav, .planning__barre .filtres { margin: 0; }
+@media (min-width: 761px) {
+  .seance-ligne__corps { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: var(--e-2) var(--e-4); }
+  .seance-ligne__tags { margin-left: auto; }
+}
+.seance-ligne { align-items: baseline; }
+.seance-ligne__heure strong, .seance-ligne__heure span { font-variant-numeric: tabular-nums; }
+.seance-ligne--prochaine { background: var(--accent-fond); border-radius: var(--rayon-petit);
+  margin-inline: calc(-1 * var(--e-3)); padding-inline: var(--e-3); border-bottom-color: transparent; }
+.seance-ligne__prochaine { font-size: 12px; font-weight: 600; line-height: 1; color: var(--surface);
+  background: var(--accent); border-radius: var(--rayon-xs); padding: 4px 7px; align-self: center; }
+
+/* Étoiles exactes : les pleines recouvrent les vides sur la largeur de la note. */
+.etoiles { position: relative; display: inline-block; line-height: 1; white-space: nowrap; }
+.etoiles__vide { color: var(--line-strong); }
+.etoiles__plein { position: absolute; left: 0; top: 0; overflow: hidden; color: #e3a008; }
+
+/* Texte de présentation : une colonne de lecture, un chapeau. */
+.presentation-club p { max-width: 62ch; }
+.presentation-club h2 + p { font-size: 19px; line-height: 30px; color: var(--ink); }
+
+/* Cartes club : les deux actions l'une sous l'autre, pieds alignés d'une
+   carte à l'autre quelle que soit la longueur du nom du club. */
+.carte-club__pied { flex-direction: column; align-items: flex-start; gap: var(--e-1); }
+
+/* Action tertiaire longue dans une carte : le texte passe à la ligne
+   comme un lien, la flèche suit le dernier mot au lieu de se détacher. */
+.carte__action .btn.btn--tertiaire { display: inline; text-align: left; padding-top: 0; padding-bottom: 0; line-height: 1.5; }
+.carte__action .btn--tertiaire::after { display: inline-block; margin-left: .35em; }
+/* La cible tactile des liens d'infos ne doit pas casser le flex du lien WhatsApp. */
+.infos__item dd a.lien-whatsapp { display: inline-flex; }

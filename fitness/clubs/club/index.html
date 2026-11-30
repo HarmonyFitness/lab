@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de sport | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30e">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-11-30f">
 </head>
 <body>
 
@@ -38,11 +38,13 @@
         <section data-spec="B.3 &gt; Trame de la page club &gt; 1">
           <div class="hero-club">
             <div>
-              <h1 x-text="'Harmony ' + club.nom"></h1>
+              <h1 x-text="'Harmony ' + club.nom.replace(' · ', '\u00a0· ')"></h1>
               <p x-text="sousTitre()"></p>
               <p class="hero-club__labels"><span x-html="HF.vues.badgeCategorie(club.categorie, { sansLigne: true, cle: 'hero', ouvert: etat.catOuverte === club.categorie + '@hero' })"></span>
                 <!-- La note Google du club, lien vers sa fiche (Hugo, 2026-11-10). -->
-                <span x-html="HF.vues.noteClub(club)"></span></p>
+                <span x-html="HF.vues.noteClub(club)"></span>
+                <!-- État d'ouverture calculé sur la fiche Google (Hugo, 2026-11-30). -->
+                <span x-html="HF.vues.statutOuverture(club)"></span></p>
               <p class="mention" x-show="club.categorie === 'gym'">
                 Horaires élargis : [plage horaire Gym].
               </p>
@@ -66,10 +68,16 @@
           cta: { href: '../../tarifs/?club=' + club.id + '&source=page-club', libelle: 'S\'abonner' } })"></div>
 
         <!-- ================================================== BLOC 3 -->
+        <!-- Bande « pratique » (Hugo, 2026-11-30) : infos pratiques et
+             planning regroupés sur une bande teintée pleine largeur, 48 px
+             entre les deux au lieu de 112 : c'est un seul usage, venir et
+             s'entraîner. Composant .bande, un seul par page. -->
+        <div class="bande">
         <div x-html="HF.vues.infosPratiques(club)"></div>
 
         <!-- ================================================== BLOC 4 -->
         <div x-html="HF.vues.planning(club.id, etat)"></div>
+        </div>
         <!-- La photo du club après les infos pratiques et le planning, sur
              la page club seulement (revue du 2026-11-30) : B.3 veut que les
              membres trouvent horaires et planning sans défiler, et la photo
@@ -86,10 +94,10 @@
 
         <!-- ================================================== BLOC 7 -->
         <section id="equipe" data-spec="B.3 &gt; Trame de la page club &gt; 7">
-          <h2 x-text="'L\'équipe de ' + club.nom"></h2>
+          <!-- Maillage interne (Hugo, 2026-10-28) : de l'équipe au coaching,
+               en action d'en-tête plutôt qu'en lien orphelin sous la grille. -->
+          <div x-html="HF.vues.enteteSection('L\'équipe de ' + HF.esc(club.nom), { action: { href: '../../sport/coaching-personnel/', libelle: 'Découvrir le coaching personnel' } })"></div>
           <div x-html="HF.vues.grilleCoachs(HF.regles.coachsDuClub(club.id), etat)"></div>
-          <!-- Maillage interne (Hugo, 2026-10-28) : de l'équipe au coaching. -->
-          <p style="margin-top:14px"><a class="lien-texte" href="../../sport/coaching-personnel/">Découvrir le coaching personnel</a></p>
         </section>
 
         <!-- ================================================== BLOC 8 -->
@@ -143,10 +151,10 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-11-30e"></script>
+<script src="../../data/data.js?v=2026-11-30f"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../../data/google.js?v=2026-11-30e&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../../assets/components.js?v=2026-11-30e"></script>
+<script>document.write('<script src="../../data/google.js?v=2026-11-30f&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../../assets/components.js?v=2026-11-30f"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClub', function () {
@@ -195,8 +203,7 @@ document.addEventListener('alpine:init', function () {
       sousTitre: function () {
         var c = this.club;
         return 'Votre salle de sport à ' + c.commune +
-          (c.quartier && c.quartier !== c.commune ? ', quartier ' + c.quartier : '') +
-          '. Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.';
+          (c.quartier && c.quartier !== c.commune ? ', quartier ' + c.quartier : '') + '.';
       },
       /* B.3 > Trame de la page club > 13 : parking, vestiaires, enfants, piscine. */
       faqLocale: function () {
@@ -212,7 +219,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-11-30e"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-11-30f"></script>
 
 </body>
 </html>

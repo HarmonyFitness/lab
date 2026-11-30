@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-30e`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30f`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -70,3 +70,12 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
    Demander à Hugo la réponse de Fernando, puis corriger les deux.
 3. Conditions de l'API Places : le relevé mensuel reste une solution de
    maquette. En production, API Google Business Profile côté serveur.
+4. **Passe haute fidélité de la page club (30 novembre).** Fait : en-tête de
+   section partagé, état d'ouverture dans le hero, bande infos + planning,
+   prochaine séance, étoiles exactes, JSON-LD sans note ni GPS (Q78 ouverte).
+   Reste de la critique à 30/40, pas encore traité : un slug inconnu affiche
+   Blandonnet ; meta description identique d'un club à l'autre (variante Gym) ;
+   onglets mobiles sans indice qu'il y en a d'autres ; filtres du planning qui
+   listent des valeurs absentes du club ; trainings Gym non liés dans
+   `carteExtra` ; liens WhatsApp et natation en « # » qui ont l'air actifs.
+   Le hub Clubs ne charge pas `google.js` : ses cartes affichent `[adresse]`.

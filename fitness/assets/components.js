@@ -19,6 +19,14 @@ window.HF = (function () {
   /* Accès aux données                                                  */
   /* ---------------------------------------------------------------- */
   function club(id)      { return D.clubs.find(function (c) { return c.id === id; }) || null; }
+  /* L'adresse d'un club, partout la même : celle de la fiche Google quand
+     le relevé l'a, sinon le champ, sinon l'emplacement (revue du
+     2026-11-30 : les cartes de proximité affichaient « [adresse] » alors
+     que l'adresse était connue). */
+  function adresseClub(c) {
+    var g = window.HF.google ? window.HF.google.lieu(c) : null;
+    return g && g.adresse ? g.adresse : window.HF.texte(c.adresse, '[adresse]');
+  }
   function categorie(id) { return D.categories.find(function (c) { return c.id === id; }) || null; }
   function cours(id)     { return D.cours.find(function (c) { return c.id === id; }) || null; }
   function extra(id)     { return D.extras.find(function (e) { return e.id === id; }) || null; }
@@ -769,7 +777,7 @@ window.HF = (function () {
 
   return {
     data: D,
-    club: club, categorie: categorie, cours: cours, extra: extra,
+    club: club, adresseClub: adresseClub, categorie: categorie, cours: cours, extra: extra,
     produit: produit, coach: coach, tarif: tarif, engagement: engagement,
     promotion: promotion, engagementDefaut: engagementDefaut,
     nomProduitHtml: nomProduitHtml,
@@ -1264,7 +1272,7 @@ window.HF.vues = (function () {
               ' data-survol="' + c.id + '">' +
               '<span><span class="club-ligne__nom">' + esc(c.nom) + '</span> ' + labelCat(cat) +
               '<span class="club-ligne__meta"><br>' +
-              esc(texte(c.adresse, '[adresse]')) + '</span></span></a>';
+              esc(H.adresseClub(c)) + '</span></span></a>';
           }).join('');
       }).join('') +
       '<button type="button" class="btn btn--secondaire btn--bloc" data-act="ouvrir-carte" ' +
@@ -1310,7 +1318,7 @@ window.HF.vues = (function () {
       carte(etat, { mobile: true }) +
       (c ? '<div class="carte-plein__fiche"><strong>' + esc(c.nom) + '</strong> · ' +
         esc(H.categorie(c.categorie).nom) + '<br><span class="mention">' +
-        esc(texte(c.adresse, '[adresse]')) + '</span><br>' +
+        esc(H.adresseClub(c)) + '</span><br>' +
         '<button type="button" class="btn btn--petit" data-act="choisir-club" data-id="' + c.id +
         '" style="margin-top:8px">Choisir ce ' + H.lieu() + '</button></div>' : '') +
       '</div>';
@@ -1920,7 +1928,7 @@ Object.assign(window.HF.vues, (function () {
          formule est dans le panneau qui s'ouvre au clic sur le label. */
       '<p>' + V.badgeCategorie(c.categorie, { sansLigne: true, cle: c.id,
         ouvert: etat.catOuverte === c.categorie + '@' + c.id }) + '</p>' +
-      '<p class="mention">' + esc(texte(c.adresse, '[adresse]')) + '</p>' +
+      '<p class="mention">' + esc(H.adresseClub(c)) + '</p>' +
       /* Atouts en liste cochée, comme les équipements du ClubCard du
          design system : deux ou trois points forts, lus d'un coup d'oeil. */
       '<ul class="atouts">' + c.atouts.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' +
@@ -2029,16 +2037,23 @@ Object.assign(window.HF.vues, (function () {
       .sort(function (a, b) { return a.heure.localeCompare(b.heure); });
     var titreJour = jourMois(dates[choisi], { weekday: 'long', day: 'numeric', month: 'long' })
       .replace(/^./, function (x) { return x.toUpperCase(); });
+    /* La prochaine séance du jour, quand on regarde aujourd'hui : le club
+       vit, la page le montre (Hugo, 2026-11-30). */
+    var maintenantMin = new Date().getHours() * 60 + new Date().getMinutes();
+    var prochaine = (dec === 0 && choisi === idxAuj)
+      ? duJour.filter(function (s) { return minutes(s.heure) >= maintenantMin; })[0] : null;
     var liste = duJour.length
       ? '<ul class="seances">' + duJour.map(function (s) {
           var co = H.cours(s.cours);
           var inten = D.referentiels.intensites.find(function (x) { return x.id === co.intensite; });
           var form = D.referentiels.formats.find(function (x) { return x.id === co.format; });
-          return '<li class="seance-ligne' + (co.estExtra ? ' seance-ligne--extra' : '') + '">' +
+          return '<li class="seance-ligne' + (co.estExtra ? ' seance-ligne--extra' : '') +
+            (s === prochaine ? ' seance-ligne--prochaine' : '') + '">' +
             '<div class="seance-ligne__heure"><strong>' + esc(s.heure) + '</strong>' +
             '<span>' + esc(fin(s)) + '</span></div>' +
             '<div class="seance-ligne__corps">' +
             '<a class="seance-ligne__nom" href="' + H.lienCours(co, '../../') + '">' + esc(co.nom) + '</a>' +
+            (s === prochaine ? ' <span class="seance-ligne__prochaine">Prochaine</span>' : '') +
             '<span class="seance-ligne__tags">' +
             (co.estExtra ? '<span class="extra__marque">Extra</span>' : '') +
             (inten ? '<span class="tag">' + esc(inten.nom) + '</span>' : '') +
@@ -2085,7 +2100,9 @@ Object.assign(window.HF.vues, (function () {
       : '';
 
     return '<section id="planning" data-spec="B.3 > Trame de la page club > 4">' +
-      '<h2>Planning</h2>' + mentionGym + filtres + nav + jours +
+      '<h2>Planning</h2>' + mentionGym +
+      /* Semaine et filtres sur une ligne au-dessus des jours (2026-11-30). */
+      '<div class="planning__barre">' + nav + filtres + '</div>' + jours +
       '<h3 class="seances__titre">' + esc(titreJour) + '</h3>' + liste +
       '</section>';
   }
@@ -2372,11 +2389,16 @@ Object.assign(window.HF.vues, (function () {
      moyenne et ce lien restent : le tri ne cache pas la réalité. Google
      est cité comme source, l'auteur de chaque avis aussi. Sans réponse de
      Google, les témoignages de remplissage restent. */
+  /* Étoiles exactes (revue du 2026-11-30 : 4,6 s'affichait en cinq
+     étoiles pleines et se lisait « 5 sur 5 »). Les étoiles pleines
+     recouvrent les vides sur la largeur de la note, au dixième ; le
+     lecteur d'écran entend la note réelle. */
   function etoiles(n) {
-    /* 4,5 donne 4 étoiles, pas 5 : on n'arrondit pas une note à la hausse. */
-    var e = Math.round((n || 0) - 0.01);
-    return '<span class="etoiles" aria-label="' + e + ' sur 5">' +
-      '★★★★★'.slice(0, e) + '<span class="etoiles__vide">' + '★★★★★'.slice(e) + '</span></span>';
+    var v = Math.max(0, Math.min(5, n || 0));
+    var txt = v.toLocaleString('fr-CH', { maximumFractionDigits: 1 }) + ' sur 5';
+    return '<span class="etoiles" role="img" aria-label="' + txt + '">' +
+      '<span class="etoiles__vide" aria-hidden="true">★★★★★</span>' +
+      '<span class="etoiles__plein" aria-hidden="true" style="width:' + (v / 5 * 100).toFixed(1) + '%">★★★★★</span></span>';
   }
   function avisGoogle(c) {
     var g = H.google ? H.google.lieu(c) : null;
@@ -2578,6 +2600,18 @@ Object.assign(window.HF.vues, (function () {
       'sport/cours-collectifs/">Tous les cours</a></p></section>';
   }
 
+  /* En-tête de section (composant partagé, 2026-11-30) : le titre à
+     gauche, une intro courte dessous, l'action de la section à droite sur
+     la ligne du titre. Remplace les liens orphelins posés sous les blocs.
+     o.intro (texte), o.action { href, libelle }. */
+  function enteteSection(titre, o) {
+    o = o || {};
+    return '<div class="entete-section"><div class="entete-section__texte"><h2>' + titre + '</h2>' +
+      (o.intro ? '<p class="entete-section__intro">' + o.intro + '</p>' : '') + '</div>' +
+      (o.action ? '<a class="btn btn--tertiaire btn--petit entete-section__action" href="' + o.action.href + '">' +
+        esc(o.action.libelle) + '</a>' : '') + '</div>';
+  }
+
   /* Cartes par objectif : composant partagé (annexe A), un seul dessin pour
      l'accueil et la page club (Hugo, 2026-11-30, « une cohérence sur tout
      le site »). Le nombre de cours en grand tient lieu de visuel, puis le
@@ -2619,7 +2653,7 @@ Object.assign(window.HF.vues, (function () {
               V.attributsCours(co, { sansObjectif: true, sansSecondaire: true }) + '</li>';
           }).join('') + '</ul>' +
           '<p class="carte__action"><a class="btn btn--tertiaire btn--petit" href="' + href + '">' +
-          'Tous les cours de cet objectif</a></p></div>';
+          'Tous les cours pour ' + esc(g.objectif.nom.charAt(0).toLowerCase() + g.objectif.nom.slice(1)) + '</a></p></div>';
       }).join('') + '</div>';
   }
 
@@ -2834,7 +2868,7 @@ Object.assign(window.HF.vues, (function () {
     pourquoiHarmony: pourquoiHarmony, apercuClubs: apercuClubs, teaserOffre: teaserOffre,
     teaserTarifs: teaserTarifs, coursEnAvant: coursEnAvant, teaserBienEtre: teaserBienEtre,
     piliersSport: piliersSport, sportEnAvant: sportEnAvant, objectifsCours: objectifsCours,
-    cartesObjectif: cartesObjectif,
+    cartesObjectif: cartesObjectif, enteteSection: enteteSection,
     blocPrix: blocPrix, ligneRemise: ligneRemise, annoncePromo: annoncePromo,
     infoClubs: infoClubs,
     ligneRemiseAilleurs: ligneRemiseAilleurs,
@@ -3252,8 +3286,13 @@ Object.assign(window.HF.vues, (function () {
     '<path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 
   function infosPratiques(c) {
+    /* Itinéraire vers la fiche Google elle-même (revue du 2026-11-30) :
+       chercher par nom tombait à côté quand la fiche s'appelle autrement
+       (« Fitness Gym by Harmony » pour Pâquis). */
+    var gl = H.google ? H.google.lieu(c) : null;
     var itineraire = 'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Harmony Fitness ' + c.nom);
+      encodeURIComponent(H.adresseClub(c)) +
+      (c.googlePlaceId ? '&query_place_id=' + encodeURIComponent(c.googlePlaceId) : '');
     /* Adresse et horaires lus sur la fiche Google du club quand elle a
        répondu (Hugo, 2026-11-10) : B.3 les veut identiques à la fiche, ils
        le sont par construction. Sinon, les emplacements. */
@@ -3268,7 +3307,7 @@ Object.assign(window.HF.vues, (function () {
       : esc(texte(c.horaires, '[horaires, jours fériés compris]')) +
         '<br><span class="mention">Ouvert aujourd\'hui jusqu\'à [heure]</span>';
     var lignes = [
-      ['Adresse', esc(g && g.adresse ? g.adresse : texte(c.adresse, '[adresse]')) +
+      ['Adresse', esc(H.adresseClub(c)) +
         '<br><a class="lien-texte" href="' + esc(itineraire) + '" target="_blank" rel="noopener">Itinéraire</a>'],
       ['Horaires', horaires],
       ['Transports', '[transports]'],
@@ -3311,13 +3350,50 @@ Object.assign(window.HF.vues, (function () {
     if (!groupes.length) return '';
     var seances = R.seancesDuClub(c.id);
     return '<section data-spec="B.3 > Trame de la page club > 5">' +
-      '<h2>Les cours de ' + esc(c.nom) + '</h2>' +
+      V.enteteSection('Les cours de ' + esc(c.nom), { action: { href: b + 'sport/cours-collectifs/',
+        libelle: 'Tout le catalogue des cours' } }) +
       V.cartesObjectif(groupes, {
         mode: 'liste',
         lienObjectif: function (o) { return b + 'sport/cours-collectifs/#objectif-' + o.id; },
         lienCours: function (co) { return H.lienCours(co, b); },
         seances: function (co) { return seances.filter(function (s) { return s.cours === co.id; }).length; }
       }) + '</section>';
+  }
+
+  /* État d'ouverture du club, calculé sur les horaires de la fiche Google
+     (Hugo, 2026-11-30 : la page montre que le club vit). Une ligne :
+     « Ouvert · ferme à 21:00 », « Fermé · ouvre à 06:30 », « Fermé ·
+     ouvre demain à 08:00 ». Sans horaires, rien : on n'invente pas. */
+  var JOURS_FR = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  function plagesDuJour(ligne) {
+    var plages = [], re = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g, m;
+    if (/24\s*h/i.test(ligne)) return [[0, 1440]];
+    while ((m = re.exec(ligne))) {
+      var a = +m[1] * 60 + +m[2], z = +m[3] * 60 + +m[4];
+      plages.push([a, z <= a ? z + 1440 : z]);
+    }
+    return plages;
+  }
+  function hhmm(min) { min %= 1440; return ('0' + Math.floor(min / 60)).slice(-2) + ':' + ('0' + (min % 60)).slice(-2); }
+  function statutOuverture(c, maintenant) {
+    var g = H.google ? H.google.lieu(c) : null;
+    if (!g || !g.horaires || g.horaires.length !== 7) return '';
+    var d = maintenant || new Date(), j = (d.getDay() + 6) % 7, t = d.getHours() * 60 + d.getMinutes();
+    var auj = plagesDuJour(g.horaires[j]);
+    for (var i = 0; i < auj.length; i++) {
+      if (t >= auj[i][0] && t < auj[i][1]) {
+        return '<span class="statut statut--ouvert"><span class="statut__point" aria-hidden="true"></span>' +
+          'Ouvert · ferme à ' + hhmm(auj[i][1]) + '</span>';
+      }
+    }
+    var suite = auj.filter(function (p) { return p[0] > t; })[0];
+    var quand = suite ? 'ouvre à ' + hhmm(suite[0]) : '';
+    for (var k = 1; !quand && k <= 7; k++) {
+      var p = plagesDuJour(g.horaires[(j + k) % 7])[0];
+      if (p) quand = 'ouvre ' + (k === 1 ? 'demain' : JOURS_FR[(j + k) % 7]) + ' à ' + hhmm(p[0]);
+    }
+    return '<span class="statut"><span class="statut__point" aria-hidden="true"></span>Fermé' +
+      (quand ? ' · ' + quand : '') + '</span>';
   }
 
   /* B.3 > SEO des pages clubs : 200 à 300 mots écrits pour chaque club,
@@ -3448,7 +3524,7 @@ Object.assign(window.HF.vues, (function () {
       '<div class="produit"><h2>Envie de cours collectifs ?</h2>' +
       '<p>Ils sont inclus dès la formule Essential.</p>' +
       '<p><a class="btn btn--secondaire" href="../../tarifs/?club=' + c.id +
-      '">Voir les formules</a></p></div></section>';
+      '&amp;source=page-club">Comparer les formules</a></p></div></section>';
   }
 
   /* B.3 > Trame de la page club > 14 : 2 ou 3 clubs avec leur catégorie. */
@@ -3456,7 +3532,7 @@ Object.assign(window.HF.vues, (function () {
     var liste = c.proximite.map(H.club).filter(Boolean);
     if (!liste.length) return '';
     return '<section data-spec="B.3 > Trame de la page club > 14">' +
-      '<h2>Clubs à proximité</h2>' +
+      V.enteteSection('Clubs à proximité', { action: { href: '../', libelle: 'Tous nos clubs' } }) +
       '<div class="grille grille--3">' + liste.map(function (v) {
         return V.carteClub(v, etat, { base: '../../', source: 'page-club' });
       }).join('') + '</div></section>';
@@ -3493,6 +3569,7 @@ Object.assign(window.HF.vues, (function () {
 
   return {
     infosPratiques: infosPratiques, coursDuClub: coursDuClub, presentationClub: presentationClub,
+    statutOuverture: statutOuverture,
     formulesEtExtras: formulesEtExtras, equipementsBloc: equipementsBloc,
     bienEtreBloc: bienEtreBloc, passerelleNatation: passerelleNatation,
     passerelleCoursCollectifs: passerelleCoursCollectifs,
@@ -4435,11 +4512,14 @@ document.addEventListener('keydown', function (ev) {
       var l = document.createElement('link'); l.rel = 'canonical'; return l; }).href = url;
     var club = { '@type': 'HealthClub', '@id': url + '#club', name: 'Harmony ' + c.nom, url: url,
       description: desc, address: adresseSchema(g && g.adresse, c) };
-    if (c.gps) club.geo = { '@type': 'GeoCoordinates', latitude: c.gps.lat, longitude: c.gps.lng };
+    /* Pas de geo : les coordonnées de data.js sont celles de la commune,
+       les publier serait donner une valeur approchée pour un fait (revue
+       du 2026-11-30). À ajouter quand le relevé Google lira location. */
     var heures = heuresSchema(g && g.horaires);
     if (heures.length) club.openingHoursSpecification = heures;
-    if (g && g.note != null && g.nombre) club.aggregateRating = { '@type': 'AggregateRating',
-      ratingValue: g.note, reviewCount: g.nombre, bestRating: 5 };
+    /* Pas d'aggregateRating : Google refuse les avis repris d'un autre
+       site et les avis qu'une entreprise publie sur elle-même (revue du
+       2026-11-30, Q78). La note reste affichée sur la page. */
     var eq = (c.equipements || []).map(function (id) {
       var e = D.referentiels.equipements.find(function (x) { return x.id === id; });
       return e ? { '@type': 'LocationFeatureSpecification', name: e.nom, value: true } : null;

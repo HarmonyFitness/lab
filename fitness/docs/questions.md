@@ -2129,3 +2129,18 @@ Manquent : qui écrit les dix textes (Axelle, les managers de club, Hugo ?),
 validation de l'emplacement, et ce que chaque texte doit dire de propre au
 club (quartier, accès, ambiance, ce qui le distingue des autres).
 **Placeholder :** lorem ipsum à la longueur attendue (environ 215 mots).
+
+### Q78 · Note Google dans les données structurées de la page club
+**Statut :** ouverte
+**Source :** passe haute fidélité de la page club, 2026-11-30. B.3 (SEO des
+pages clubs) demandait la note dans le JSON-LD HealthClub. Retirée : les
+règles de Google sur les extraits d'avis excluent la note d'un établissement
+publiée sur sa propre page quand elle reprend des avis collectés ailleurs (ici
+Google lui-même) ; au mieux elle est ignorée, au pire elle vaut une action
+manuelle. La note reste visible dans la page (hero et avis), sans balisage.
+Le GPS est retiré aussi : celui du lab n'est que celui de la commune, un point
+faux nuit plus qu'un champ absent.
+Manquent : confirmation d'Harmony (ou du prestataire SEO) qu'on renonce aux
+étoiles dans les résultats pour les pages clubs, et les coordonnées exactes de
+chaque club (à lire sur la fiche Google Business en production).
+**Placeholder :** aucun, champs omis du JSON-LD.
