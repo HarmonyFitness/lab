@@ -2386,3 +2386,14 @@ h2 { letter-spacing: -.025em; }
   .hero-accueil__panneau { padding: var(--e-6) var(--e-5) var(--e-5); }
   .hero-accueil .preuves--photo { margin-top: var(--e-6); }
 }
+
+/* Barre groupe (2026-11-30). Le site actif se souligne en anthracite : le
+   bleu reste aux actions du header. Sur mobile, la liste défile et un
+   fondu à droite montre qu'il y a une suite (elle était coupée net). */
+.barre-groupe a[aria-current] { color: var(--ink); text-decoration-color: var(--ink); }
+@media (max-width: 760px) {
+  .barre-groupe__sites { scrollbar-width: none; padding-right: var(--e-7);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+  .barre-groupe__sites::-webkit-scrollbar { display: none; }
+}
