@@ -41,17 +41,25 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 
 ## En cours
 
-1. **Notes Google absentes des pages club depuis le 20 novembre.** Les pages
-   lisent `data/google.js`, écrit chaque nuit par
-   `.github/workflows/google-places.yml` (script `docs/outils/google-places.js`).
-   La copie est vide parce que le secret GitHub `GOOGLE_PLACES_KEY` n'existe
-   pas encore. À faire par Hugo : créer une clé limitée à Places API (New),
-   avec un plafond quotidien, et la poser en secret. Puis lancer le workflow
-   « Relevé Google des clubs » à la main et vérifier les pages club. Ensuite
-   supprimer l'ancienne clé du lab dans Google Cloud. Ne jamais mettre une clé
-   dans le dépôt ni dans le chat.
-   Jusqu'au 29 novembre la tâche passait au vert malgré l'échec ; corrigé
-   (`shell: bash`), elle passe désormais en rouge sans clé.
+1. **Notes Google rétablies le 30 novembre.** Clé « lab-releve-google-github »
+   créée dans Google Cloud (projet harmony-lab), Places API (New) seulement,
+   sans restriction de site (l'appel part de GitHub). Posée par Hugo dans le
+   secret `GOOGLE_PLACES_KEY`. Premier relevé lancé à la main : 10 fiches lues,
+   0 en échec, déploiement de `data/google.js` seul. Pages club, accueil et
+   landing vérifiées.
+   Reste à faire :
+   - Plafond quotidien : « Modifier le quota » est grisé sur ce compte (essai
+     gratuit). À poser quand le compte passe en payant.
+   - Supprimer l'ancienne clé « Places API - maquettes fitness.harmony.ch »
+     (référents HTTP, elle était lisible dans les pages). Avant, trouver ce
+     qui appelle encore l'API : 3 requêtes GetPlace le 30 novembre au matin,
+     avant que le relevé ait une clé.
+   - Demander à Hugo à quoi sert la clé « harmony-site-places » (10 novembre,
+     même réglage que la nouvelle). Ne pas y toucher sans réponse.
+   Ne jamais mettre une clé dans le dépôt ni dans le chat.
+   Cache : `google.js` est appelé avec la date du jour. Un navigateur qui a
+   chargé la page le même jour avant le relevé garde l'ancienne copie jusqu'au
+   lendemain (vu le 30 novembre). Rechargement forcé pour s'en sortir.
 2. **Q76, point 2** : `docs/questions.md` et la page Notion disent que Fernando
    a lancé la demande d'accès à l'API Google Business Profile. Ce n'est pas
    confirmé : Hugo a seulement validé le 10 novembre qu'il fallait le faire.
