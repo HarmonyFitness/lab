@@ -2487,3 +2487,9 @@ h3 .pastille-cat { width: 26px; height: 26px; font-size: var(--t-2); }
 }
 @media (min-width: 1041px) { .entete__inner { column-gap: var(--e-8); } }
 .nav-rub__lien { white-space: nowrap; }
+/* Plus de chevrons dans le header (Hugo, 2026-11-30) : le panneau s'ouvre
+   au survol de la rubrique et au focus clavier (focus-within), comme sur
+   Webflow. Le libellé mène toujours à la rubrique. Le menu mobile garde
+   ses flèches d'accordéon. */
+.nav-rub__fleche { display: none; }
+.nav-rub__lien, .nav-rub--simple .nav-rub__lien { padding-left: 14px; padding-right: 14px; }
