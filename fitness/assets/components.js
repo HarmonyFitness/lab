@@ -2780,12 +2780,8 @@ Object.assign(window.HF.vues, (function () {
          seul titre centré du site rejoint la lecture à gauche, et la
          section change le rythme de l'accueil. */
       '<div class="modes-bloc__titre"><h2 class="manifeste">' + MANIFESTE.map(esc).join('<br>') + '</h2>' +
-      /* Les quatre façons sont repérées dans l'intro : au défilement, celle
-         de la carte qu'on lit s'allume (Hugo, 2026-11-30, effet sur le
-         titre fixe). */
-      '<p class="bloc__intro modes-bloc__intro"><span data-mode="0">En autonomie</span>, ' +
-      '<span data-mode="1">avec un coach</span>, <span data-mode="2">en groupe</span> ou ' +
-      '<span data-mode="3">dans l\'eau</span> : passez de l\'un à l\'autre selon vos envies.</p></div>' +
+      '<p class="bloc__intro modes-bloc__intro">En autonomie, avec un coach, en groupe ou dans l\'eau : ' +
+      'passez de l\'un à l\'autre selon vos envies.</p></div>' +
       '<div class="grille grille--cartes defile-mobile defile-mobile--egal modes">' +
       carte('Photo : une membre en autonomie sur le plateau', 'En autonomie', plateau,
         '<p><strong>Plateau fitness</strong></p><p>Vos machines, vos charges, vos horaires.</p><p class="mention">' + plateau.inclus + '</p>', 'Découvrir le plateau') +
@@ -4597,32 +4593,3 @@ window.HF.defiler = function (bouton, sens) {
   liste.scrollBy({ left: sens * pas, behavior: doux ? 'smooth' : 'auto' });
 };
 
-
-/* Accueil, quatre façons de s'entraîner (Hugo, 2026-11-30) : pendant que
-   le titre reste fixe, la façon dont on lit la carte s'allume dans
-   l'intro. Simple calcul au défilement, sans dépendance. */
-(function () {
-  var prochain = false;
-  function maj() {
-    prochain = false;
-    var bloc = document.querySelector('.modes-bloc');
-    if (!bloc || window.innerWidth < 1100) return;
-    var cartes = bloc.querySelectorAll('.modes .produit');
-    var milieu = window.innerHeight * 0.45, actif = -1, ecart = Infinity;
-    cartes.forEach(function (c, i) {
-      var r = c.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;
-      var d = Math.abs((r.top + r.bottom) / 2 - milieu);
-      if (d < ecart) { ecart = d; actif = i; }
-    });
-    var r0 = bloc.getBoundingClientRect();
-    if (r0.top > window.innerHeight * 0.5 || r0.bottom < 0) actif = -1;
-    bloc.classList.toggle('modes-bloc--suivi', actif >= 0);
-    bloc.querySelectorAll('[data-mode]').forEach(function (s) {
-      s.classList.toggle('est-actif', +s.getAttribute('data-mode') === actif);
-    });
-  }
-  window.addEventListener('scroll', function () {
-    if (!prochain) { prochain = true; requestAnimationFrame(maj); }
-  }, { passive: true });
-})();

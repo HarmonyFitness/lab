@@ -2526,10 +2526,3 @@ h1.h-display { font-size: 80px; line-height: 80px; }
   .modes-bloc { grid-template-columns: 1fr; gap: var(--e-6); }
   .modes-bloc__titre { position: static; }
 }
-/* Effet sur le titre fixe : la façon en cours de lecture s'allume dans
-   l'intro, les autres s'effacent. */
-.modes-bloc__intro [data-mode] { transition: color .3s ease; }
-.modes-bloc--suivi .modes-bloc__intro { color: #b5b5b5; transition: color .3s ease; }
-.modes-bloc--suivi .modes-bloc__intro [data-mode].est-actif { color: var(--ink); font-weight: 500; }
-@media (min-width: 1100px) { .modes-bloc__intro { font-size: var(--t-5); line-height: 32px; max-width: 26ch; } }
-@media (prefers-reduced-motion: reduce) { .modes-bloc__intro, .modes-bloc__intro [data-mode] { transition: none; } }
