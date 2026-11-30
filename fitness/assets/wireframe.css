@@ -1126,7 +1126,7 @@ textarea.champ { resize: vertical; }
 .conseil strong { color: var(--gris-95); }
 
 .fil { font-size: 13px; color: var(--gris-60); padding: var(--e-3) 0 0; }
-.fil ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+.fil ol { display: flex; flex-wrap: wrap; align-items: baseline; list-style: none; margin: 0; padding: 0; }
 /* Le séparateur est décoratif : la seconde valeur de content le tait
    pour les lecteurs d'écran. */
 .fil li + li::before { content: "›" / ""; margin: 0 var(--e-2); color: var(--gris-60); }
@@ -1838,3 +1838,27 @@ a.carte__repere { text-decoration: none; }
 /* Texte de présentation d'un club (B.3 > SEO des pages clubs, 200 à 300
    mots) : une colonne de lecture, pas une carte. */
 .presentation-club p { max-width: 68ch; }
+
+/* Cibles tactiles sur mobile (revue du 2026-11-30 : 77 cibles sur 139 sous
+   44 px à La Praille). Les actions passent à 44 px ; les liens courts
+   gardent leur dessin, leur zone de toucher s'agrandit par une marge
+   intérieure compensée ou un pseudo-élément. Les liens dans un paragraphe
+   restent tels quels (exemptés par WCAG 2.5.8). */
+.planning__vide p { margin: 0 0 var(--e-2); }
+.planning__vide p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .btn--petit { min-height: 44px; }
+  .fil a, .fil [aria-current] { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  .note-club, .horaires summary, .seance-ligne__nom { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .pied a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .infobulle__point { position: relative; }
+  .infobulle__point::after { content: ""; position: absolute; inset: -13px; }
+  .infos__item dd a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .barre-groupe .barre-groupe__compte { min-height: 24px; min-width: 24px; justify-content: center; }
+}
+
+/* Titres équilibrés et paragraphes sans mot seul en dernière ligne
+   (détecteur, revue du 2026-11-30 : « d'essai. », « e-mail. », H1 long
+   sur mobile). Ignoré sans dommage par les navigateurs qui ne le gèrent pas. */
+h1, h2, h3, .titre-carte { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }

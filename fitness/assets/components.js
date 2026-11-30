@@ -2022,7 +2022,8 @@ Object.assign(window.HF.vues, (function () {
     function minutes(h) { var p = h.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
     function fin(s) {
       var m = minutes(s.heure) + s.duree;
-      return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2);
+      /* Même écriture que l'heure de début (« 07:45 », pas « 7:45 »). */
+      return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
     }
     var duJour = visibles.filter(function (s) { return s.jour === D.referentiels.jours[choisi]; })
       .sort(function (a, b) { return a.heure.localeCompare(b.heure); });
@@ -2044,12 +2045,47 @@ Object.assign(window.HF.vues, (function () {
             (form ? '<span class="tag">' + esc(form.nom) + '</span>' : '') +
             '<span class="seance-ligne__duree">' + esc(s.duree) + ' min</span></span></div></li>';
         }).join('') + '</ul>'
-      : '<p class="planning__vide">Aucun cours ' +
-        (f.objectif || f.intensite || f.format ? 'ne correspond à ces filtres ' : '') +
-        'ce jour-là.</p>';
+      : videJour();
+
+    /* Un jour sans cours n'est pas une impasse (revue du 2026-11-30) : on
+       dit quand a lieu le prochain cours et on y mène, et un filtre actif
+       se réinitialise d'un geste (règle du lab pour tout planning vide). */
+    function videJour() {
+      var filtre = !!(f.objectif || f.intensite || f.format);
+      var proche = null;
+      for (var k = 1; k <= 7 && !proche; k++) {
+        var i = choisi + k, semSuiv = i > 6, jour = D.referentiels.jours[i % 7];
+        if (semSuiv && dec >= 3) break;
+        var dj = visibles.filter(function (s) { return s.jour === jour; })
+          .sort(function (a, b) { return a.heure.localeCompare(b.heure); });
+        if (dj.length) proche = { idx: i % 7, semSuiv: semSuiv, seance: dj[0] };
+      }
+      var html = '<div class="planning__vide"><p>Aucun cours ' +
+        (filtre ? 'ne correspond à ces filtres ' : '') + 'ce jour-là.</p>';
+      if (proche) {
+        var d = new Date(dates[proche.idx]); if (proche.semSuiv) d.setDate(d.getDate() + 7);
+        var nomJour = jourMois(d, { weekday: 'long', day: 'numeric', month: 'long' });
+        html += '<p>Prochain cours : ' + esc(nomJour) + ' à ' + esc(proche.seance.heure) + ', ' +
+          esc(H.cours(proche.seance.cours).nom) + '.</p>' +
+          '<p><button type="button" class="btn btn--secondaire btn--petit" data-act="' +
+          (proche.semSuiv ? 'jour-semaine-suivante' : 'jour-planning') + '" data-id="' + proche.idx + '">' +
+          'Voir le ' + esc(nomJour) + '</button>' +
+          (filtre ? ' <button type="button" class="btn btn--tertiaire btn--petit btn--sans-fleche" data-act="reinit-filtres">Réinitialiser les filtres</button>' : '') +
+          '</p>';
+      } else if (filtre) {
+        html += '<p><button type="button" class="btn btn--tertiaire btn--petit btn--sans-fleche" data-act="reinit-filtres">Réinitialiser les filtres</button></p>';
+      }
+      return html + '</div>';
+    }
+    /* Variante Gym : la mention vit dans la section, plus en paragraphe
+       isolé entre deux sections (revue du 2026-11-30). */
+    var clubP = H.club ? H.club(idClub) : null;
+    var mentionGym = clubP && clubP.categorie === 'gym'
+      ? '<p class="mention" data-spec="B.3 > Variante Gym">Pas de cours collectifs dans un club Gym : seuls les Small Group Training apparaissent au planning, marqués « Extra ».</p>'
+      : '';
 
     return '<section id="planning" data-spec="B.3 > Trame de la page club > 4">' +
-      '<h2>Planning</h2>' + filtres + nav + jours +
+      '<h2>Planning</h2>' + mentionGym + filtres + nav + jours +
       '<h3 class="seances__titre">' + esc(titreJour) + '</h3>' + liste +
       '</section>';
   }
@@ -2983,6 +3019,10 @@ Object.assign(window.HF, (function () {
       if (id === 'courante') etat.jourPlanning = null;
     },
     'jour-planning': function (etat, id) { etat.jourPlanning = Number(id); },
+    /* Jour vide : « Voir [jour] » peut viser la semaine suivante. */
+    'jour-semaine-suivante': function (etat, id) {
+      etat.semaine = Math.min(3, (etat.semaine || 0) + 1); etat.jourPlanning = Number(id);
+    },
     'story': function (etat, id) { etat.storyOuverte = Number(id); },
     'story-fermer': function (etat) { etat.storyOuverte = null; },
     'story-nav': function (etat, id) {
