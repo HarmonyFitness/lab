@@ -1955,3 +1955,102 @@ main > .hote-collant + .bande { margin-top: var(--e-5); }
 .carte__action .btn--tertiaire::after { display: inline-block; margin-left: .35em; }
 /* La cible tactile des liens d'infos ne doit pas casser le flex du lien WhatsApp. */
 .infos__item dd a.lien-whatsapp { display: inline-flex; }
+
+/* ===== Passe visuelle haute fidélité (Hugo, 2026-11-30) =====
+   Améliorer sans transformer : mêmes blocs, mêmes jetons. Ce qui faisait
+   « wireframe » : des liens soulignés partout dans les listes, des tags
+   gris sales sur les aplats, des cases de jour lourdes, des infos sans
+   repère, une typo sans tension. Tout est réglé ici, dans les composants
+   partagés, pour valoir sur les cinq sites. */
+
+/* Typo : titres plus tendus, H1 de page club plus présent. */
+h1 { letter-spacing: -.025em; }
+h2 { letter-spacing: -.022em; }
+.hero-club h1 { font-size: 56px; line-height: 60px; letter-spacing: -.03em; margin-bottom: .3em; }
+@media (max-width: 760px) { .hero-club h1 { font-size: 36px; line-height: 42px; } }
+
+/* Tags : une pastille claire, cernée d'un filet, lisible sur blanc comme
+   sur aplat. Le gris plein se lisait comme un bouton désactivé. */
+.tag { background: var(--surface); border-color: var(--line); color: var(--ink-muted); font-weight: 500; }
+
+/* Liens d'une liste (cours d'un objectif, séances) : ce sont des entrées,
+   pas des liens dans un texte. Encre, sans soulignement, souligné au survol
+   et au focus. Le soulignement reste la règle dans un paragraphe. */
+.objectif-carte__cours a.lien-texte, .seance-ligne__nom {
+  color: var(--ink); font-weight: 500; text-decoration: none; }
+.seance-ligne__nom { font-weight: 600; }
+.objectif-carte__cours a.lien-texte:hover, .seance-ligne__nom:hover,
+.objectif-carte__cours a.lien-texte:focus-visible, .seance-ligne__nom:focus-visible {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Cartes par objectif : le nombre au bleu de marque, la carte respire. */
+.objectif-carte__nombre { color: var(--accent); }
+.objectif-carte--liste { padding: var(--e-6); }
+.objectif-carte--liste .titre-carte { margin-bottom: var(--e-3); }
+.objectif-carte__cours li { padding: 10px 0; }
+@media (max-width: 760px) { .objectif-carte--liste { padding: var(--e-5); } }
+
+/* Infos pratiques : valeur en encre et lisible, libellé petit. */
+.infos__item { padding: var(--e-5); }
+.infos dt { font-size: 13px; color: var(--ink-muted); margin-bottom: 4px; }
+.infos dd { font-size: 16px; line-height: 1.5; }
+
+/* Jours du planning : un rail, pas sept boîtes. Le jour choisi est la seule
+   forme pleine ; aujourd'hui garde son mot. */
+.jours { gap: 0; padding: 4px; border-radius: var(--rayon); background: var(--surface);
+  box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
+.bande .jours__jour, .jours__jour { background: transparent; border-color: transparent; min-height: 60px; }
+.jours__jour:hover { background: var(--surface-tint); border-color: transparent; }
+.bande .jours__jour--choisi, .jours__jour--choisi, .jours__jour--choisi:hover {
+  background: var(--accent); border-color: var(--accent); }
+.jours__date { font-size: 20px; }
+
+/* Séances : la liste du jour sur une carte blanche dans la bande. */
+.bande .seances { background: var(--surface); border-radius: var(--rayon); padding: 0 var(--e-5);
+  box-shadow: 0 1px 2px rgba(14, 26, 35, .04); }
+.bande .seance-ligne:last-child { border-bottom: 0; }
+.seance-ligne__heure strong { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.seance-ligne--prochaine { margin: 0 calc(-1 * var(--e-5)); padding-left: var(--e-5); padding-right: var(--e-5); border-radius: 0; }
+
+/* Présentation du club : le corps du texte à taille de lecture. */
+.presentation-club p { font-size: 17px; line-height: 1.7; }
+.bande .seances { border-top: 0; }
+.seances__titre { font-size: 18px; color: var(--ink-muted); font-weight: 500; }
+/* Sur mobile, une info par ligne : à deux colonnes, le picto écrasait
+   l'adresse sur cinq lignes. */
+@media (max-width: 560px) {
+  .infos { grid-template-columns: 1fr; }
+  .infos__item, .infos__item:nth-child(n) { border-right: 0; border-bottom: 1px solid var(--line); grid-column: auto; }
+  .infos__item:last-child { border-bottom: 0; }
+}
+
+/* Hero de la page club avec photo à droite (Hugo, 2026-11-30). La photo est
+   à la hauteur du texte : elle donne le lieu sans repousser les horaires.
+   Modificateur réutilisable pour toute page de lieu (bassin, dojo). */
+.hero-club--photo-cote { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: var(--e-8); }
+.hero-club--photo-cote > div:first-child { max-width: none; align-self: center; }
+.hero-club__media .img { aspect-ratio: auto; height: 100%; min-height: 320px; border-radius: var(--rayon-grand); }
+@media (max-width: 1099px) { .hero-club--photo-cote { gap: var(--e-6); } .hero-club--photo-cote h1 { font-size: 44px; line-height: 50px; } }
+@media (max-width: 760px) {
+  .hero-club--photo-cote { grid-template-columns: 1fr; gap: var(--e-5); }
+  .hero-club__media .img { aspect-ratio: 2 / 1; height: auto; min-height: 0; }
+}
+/* Ligne de réassurance : label, note et état d'ouverture d'un même ton,
+   séparés d'un filet. */
+.hero-club__labels { gap: var(--e-3) 0; font-size: 15px; }
+.hero-club__labels > span:not(:empty) + span:not(:empty) { padding-left: var(--e-3); margin-left: var(--e-3);
+  border-left: 1px solid var(--line-strong); }
+.hero-club__abonner .mention { color: var(--ink-muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .hero-club--photo-cote h1 { font-size: 36px; line-height: 42px; }
+  .hero-club__labels { gap: var(--e-2) var(--e-3); }
+  .hero-club__labels > span:not(:empty) + span:not(:empty) { padding-left: 0; margin-left: 0; border-left: 0; }
+}
+/* Actions du hero pleine largeur sur mobile (Hugo, 2026-11-30) : cibles
+   plus grandes, bords alignés avec le texte et la photo. Tarif sous
+   « S'abonner », l'essai ensuite. Vaut pour tous les heros intérieurs. */
+@media (max-width: 480px) {
+  .hero-club__actions, .hero-club__actions:has(.hero-club__abonner) { display: grid; grid-template-columns: 1fr; }
+  .hero-club__actions .btn, .hero-club__actions:has(.hero-club__abonner) .btn { justify-self: stretch; width: 100%; }
+  .hero-club__abonner .mention { text-align: center; }
+}

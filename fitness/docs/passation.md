@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-11-30f`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-11-30g`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -78,4 +78,5 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
    onglets mobiles sans indice qu'il y en a d'autres ; filtres du planning qui
    listent des valeurs absentes du club ; trainings Gym non liés dans
    `carteExtra` ; liens WhatsApp et natation en « # » qui ont l'air actifs.
+   Passe visuelle faite le même jour (hero photo à droite, tags, listes, planning, boutons mobiles pleine largeur, sans icônes). À reprendre ensuite : équipe, avis, blocs de bas de page.
    Le hub Clubs ne charge pas `google.js` : ses cartes affichent `[adresse]`.
