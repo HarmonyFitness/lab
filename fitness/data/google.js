@@ -1,8 +1,8 @@
 /* Copie des fiches Google des clubs, écrite par docs/outils/google-places.js.
    Ne pas modifier à la main : le prochain relevé l'écraserait. */
 window.GOOGLE_DATA = {
- "releve": "2026-11-30",
- "source": "Google Places API (New), relevé quotidien",
+ "releve": "2026-12-01",
+ "source": "Google Places API (New), relevé mensuel",
  "lieux": {
   "ChIJq2rv7J1kjEcRplEJLkZ90Z0": {
    "adresse": "Rte de Pré-Bois 6, 1214 Vernier",
@@ -174,15 +174,15 @@ window.GOOGLE_DATA = {
     },
     {
      "note": 5,
-     "texte": "J’ai été recommandé par une amie de venir chez vous pour avoir des explications et un programme avec le responsable Ahmed, je ne regrette pas du tout, c’est un très bon entraîneur qui explique bien les exercices et prend le temps. Il s’adapte à nos facilités et difficultés et il m’a beaucoup motivée, grâce à lui j’ai perdu 15kg et il m’a appris à aimer le sport donc merci à lui.",
-     "date": "2026-04-08",
-     "auteur": "NourYz"
-    },
-    {
-     "note": 5,
      "texte": "Super salle de fitness avec un bon horaire d’ouverture et un emplacement parfait au plein millieu du centre ville. Le coach Ahmed m’a fait une visite de la salle et était toujours a disposition. Je m’attendais pas à voir 3 étages.\n\nSi vous cherchez un endroit où faire du sport à Genève et à un bon prix, je ne vois pas beaucoup d’autres endroits meilleurs que ce Harmony.",
      "date": "2025-12-21",
      "auteur": "Proxi"
+    },
+    {
+     "note": 5,
+     "texte": "J’ai été recommandé par une amie de venir chez vous pour avoir des explications et un programme avec le responsable Ahmed, je ne regrette pas du tout, c’est un très bon entraîneur qui explique bien les exercices et prend le temps. Il s’adapte à nos facilités et difficultés et il m’a beaucoup motivée, grâce à lui j’ai perdu 15kg et il m’a appris à aimer le sport donc merci à lui.",
+     "date": "2026-04-08",
+     "auteur": "NourYz"
     },
     {
      "note": 5,
@@ -356,15 +356,15 @@ window.GOOGLE_DATA = {
     },
     {
      "note": 5,
-     "texte": "Fitness ayant un spa et une piscine ainsi que des cours aqua, c'est rare dans la région...\nC'est important pour moi, après l'effort, le reconfort...\n\nCerte ça n'est pas parfait, mais quel fitness l'est?  A part si on a les moyens d'avoir une maison et son espace privé je ne vois pas 😉",
-     "date": "2026-05-25",
-     "auteur": "Sandrine Bataillard"
-    },
-    {
-     "note": 5,
      "texte": "J’ai repris le sport grâce à mon coach de choc! Ma femme est la première à avoir vu une différence sur mon physique et le moral aussi. Mon fils s’est aussi inscrit après moi, pareil il est conquis. Bravo à tous pour votre implication.",
      "date": "2026-07-06",
      "auteur": "Laurent Cerutti"
+    },
+    {
+     "note": 5,
+     "texte": "Fitness ayant un spa et une piscine ainsi que des cours aqua, c'est rare dans la région...\nC'est important pour moi, après l'effort, le reconfort...\n\nCerte ça n'est pas parfait, mais quel fitness l'est?  A part si on a les moyens d'avoir une maison et son espace privé je ne vois pas 😉",
+     "date": "2026-05-25",
+     "auteur": "Sandrine Bataillard"
     },
     {
      "note": 5,
@@ -415,15 +415,15 @@ window.GOOGLE_DATA = {
     },
     {
      "note": 5,
-     "texte": "Une salle de fitness exceptionnelle avec des infrastructures modernes et impeccables, avec une vue magique sur le Mont-Blanc. Le hammam et le sauna sont un vrai plus et apportent une touche de bien-être très appréciable après l’entraînement.\nJe suis membre depuis l’ouverture et je m’y sens toujours comme à la maison. Ici, on ne se sent jamais comme un simple numéro : l’accueil est personnalisé et l’ambiance est vraiment conviviale.\nLes coachs sont à l’écoute, professionnels et passionnés. Le fait qu’il y ait très peu de changements dans l’équipe est un vrai gage de qualité et de stabilité.\nUne mention spéciale à Yann, qui est un coach hors pair. Je suis ses cours depuis 10 ans et il arrive encore à me surprendre avec de nouveaux exercices, toujours variés et motivants.\nJ’apprécie aussi beaucoup le fait que le club forme de jeunes talents qui deviennent d’excellents coachs, comme Coralie.\nUn lieu que je recommande sans hésitation !",
-     "date": "2026-04-09",
-     "auteur": "Rosanna Vaccaro"
-    },
-    {
-     "note": 5,
      "texte": "Très beau centre. Le samedi excellent combo Body Pump & RPM ! Brigitte est une coach exceptionnelle !",
      "date": "2026-09-19",
      "auteur": "Alexandra Moreschi"
+    },
+    {
+     "note": 5,
+     "texte": "Si je devais conseiller un club se serait bien celui-ci. De l’accueil au vestiaire au personnel tout est parfait.\n\nL’accueil est chaleureux, le personnel est accueillant et se soucie de vous.\n\nLes machines sont propres, il y a tout ce qu’il faut pour bien s’entraîner.\n\nIl règne une bonne ambiance, les adhérents entre eux se parlent.  Il n’y a pas de problème intergénérationnel, tout le monde est courtois et souriant.\n\nLes cours sont parfaits. Les instructeurs rendent les cours vivants et dynamiques, chaque cours est différent.\n\nAllez y !!",
+     "date": "2026-04-17",
+     "auteur": "Théo 10"
     }
    ]
   },
