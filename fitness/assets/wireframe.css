@@ -2855,3 +2855,58 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
    choisi en anthracite plein. L'encart sans club garde son bleu léger. */
 .segments button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
 .segments button[aria-pressed="true"]:hover { background: var(--ink); color: #fff; }
+
+/* ================================================================== */
+/* Remboursement par l'assurance (Hugo, 2026-12-10)                    */
+/* Le bloc près du prix prend le bleu de Fitness en transparence, comme */
+/* les autres états à signaler : c'est une information qui fait vendre, */
+/* pas une deuxième couleur.                                            */
+/* ================================================================== */
+.remb { margin: var(--e-3) 0 0; padding: var(--e-3); background: var(--accent-fond); border-radius: var(--rayon-petit); }
+.remb--vide { visibility: hidden; }
+.remb__titre { font-size: var(--t-2); font-weight: 600; line-height: 1.35; color: var(--ink); }
+.remb__titre strong { font-weight: 600; }
+.remb__reste { font-size: var(--t-2); line-height: 1.35; margin-top: 2px; color: var(--ink); }
+.remb__reste strong { font-weight: 600; }
+.remb__mention { font-size: var(--t-1); line-height: 1.4; color: var(--ink-muted); margin: var(--e-1) 0 0; }
+.remb__lien { display: inline-block; margin-top: var(--e-1); font-size: var(--t-1); color: var(--lien); text-decoration: underline; text-underline-offset: 2px; }
+
+.remb-section { margin-top: var(--e-6); padding: var(--e-6); background: var(--surface-tint);
+  border: 1px solid var(--line-bloc); border-radius: var(--rayon); scroll-margin-top: 120px; }
+.remb-section__tete { max-width: 62ch; }
+.remb-section h2 { margin-bottom: var(--e-2); }
+.remb-section__choix { display: flex; flex-direction: column; gap: var(--e-1); margin: var(--e-4) 0 0; font-size: var(--t-2); font-weight: 600; }
+.remb-section__choix select { max-width: 340px; padding: 10px 12px; font: inherit; font-weight: 400;
+  border: 1px solid var(--line-strong); border-radius: var(--rayon-petit); background: var(--surface); }
+.remb-section__phrase { margin: var(--e-4) 0 0; padding-left: var(--e-3); border-left: 3px solid var(--accent); }
+.remb-table__defile { overflow-x: auto; }
+.remb-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line-bloc);
+  border-radius: var(--rayon-petit); font-size: var(--t-3); font-variant-numeric: tabular-nums; }
+.remb-table__legende { margin: var(--e-5) 0 var(--e-2); font-size: var(--t-2); color: var(--ink-muted); }
+.remb-table th, .remb-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.remb-table thead th { font-size: var(--t-2); font-weight: 600; color: var(--ink-muted); }
+.remb-table tbody tr:last-child th, .remb-table tbody tr:last-child td { border-bottom: 0; }
+.remb-table tbody th { font-weight: 600; }
+.remb-table__non { color: var(--ink-muted); }
+.remb-section > .remb__mention { margin-top: var(--e-3); }
+.faq__etapes { margin: var(--e-2) 0 0; padding-left: 1.3em; }
+.faq__etapes li { margin-bottom: 4px; }
+@media (max-width: 700px) {
+  .remb-section { padding: var(--e-4); }
+  .remb-section__choix select { max-width: none; }
+  .remb-table th, .remb-table td { padding: 10px; font-size: var(--t-2); }
+}
+/* Mobile : une formule par bloc, chaque valeur avec son libellé. Le reste
+   à payer ne doit jamais partir hors de l'écran. */
+@media (max-width: 700px) {
+  .remb-table, .remb-table tbody, .remb-table tr, .remb-table th, .remb-table td { display: block; }
+  .remb-table thead { display: none; }
+  .remb-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .remb-table tbody tr:last-child { border-bottom: 0; }
+  .remb-table th, .remb-table td { padding: 2px 0; border: 0; white-space: normal; }
+  .remb-table tbody th { font-size: var(--t-3); margin-bottom: 4px; }
+  .remb-table td { display: flex; justify-content: space-between; gap: 12px; }
+  .remb-table td::before { content: attr(data-label); color: var(--ink-muted); }
+  .remb-table td.remb-table__reste { margin-top: 2px; }
+  .remb-table__defile { overflow: visible; }
+}

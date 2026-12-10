@@ -2,7 +2,7 @@
 
 > Source : Notion, "B.3 — fitness.harmony.ch"
 > (Livrables / Cahier des charges : Refonte digitale Harmony Groupe / Annexe B – Site maps et mapping fonctionnel par site).
-> Miroir du 2026-11-30. **Notion fait foi.** Ce fichier en est une copie, tenue à
+> Miroir du 2026-12-10. **Notion fait foi.** Ce fichier en est une copie, tenue à
 > jour en même temps que la page Notion : toute décision se reporte dans les deux,
 > jamais dans un seul.
 
@@ -122,18 +122,19 @@ Une page, deux états, un gabarit. `/tarifs` : aucun club choisi. `/tarifs/[slug
 **Trame**
 
 1. **Hero** : H1 « Tarifs Harmony Fitness » (état club : « Tarifs à [club] »), sous-titre « Le prix dépend des clubs que vous voulez fréquenter. »
-2. **Choix du club référent**, dans la page (pas de pop-up, pas de géolocalisation). Ordinateur : liste par canton à gauche, carte à droite, survol synchronisé. Mobile : pastilles par canton et « Voir sur la carte » en plein écran. Une fois choisi, le bloc se replie en une ligne : « Club référent : [club] · Modifier ».
+2. **Choix du club référent**, dans la page (pas de pop-up, pas de géolocalisation). Ordinateur : liste par canton à gauche, carte à droite, survol synchronisé. Mobile : pastilles par canton et « Voir sur la carte » en plein écran. Une fois choisi, le bloc se replie en une ligne : « Club référent : [club] · Modifier ». Seuls les clubs dont la catégorie peut être club référent sont proposés (réglage de la catégorie dans le CMS). Les clubs Gym en sont retirés pour le moment (Hugo, 2026-12-10) : la formule Gym ne se souscrit donc plus en ligne. Les remettre est un réglage, pas un développement.
 3. **Offre du moment** : les produits promo dédiés en cartes (durée aussi visible que le prix, accès en nombre de clubs, « soit env. CHF X.– par mois »). Une promotion sur des produits existants s'annonce en une ligne (« Jusqu'au [date] : [nom] ») avec un lien vers le produit. Jamais de carte en double : un produit, une carte, un bouton.
-4. **Abonnements** : en tête, le sélecteur d'engagement (« Sans engagement », « 12 mois » présélectionné) et « Votre tarif » (Adulte par défaut). Puis les quatre formules : Gym, Essential, Premium, Premium Platinum. Puis les **Extras** du club, bouton « Ajouter » ; ceux qui se vendent en club affichent « Sur demande en club », sans prix ni bouton, en bas de liste.
+4. **Abonnements** : en tête, le sélecteur d'engagement (« Sans engagement », « 12 mois » présélectionné) et « Votre tarif » (Adulte par défaut). Puis les quatre formules : Gym, Essential, Premium, Premium Platinum. Sous les formules, le comparatif du remboursement par l'assurance (voir plus bas). Puis les **Extras** du club, bouton « Ajouter » ; ceux qui se vendent en club affichent « Sur demande en club », sans prix ni bouton, en bas de liste.
 5. **Carnets d'entrées** : 5 et 10 entrées dans chacune des trois catégories (6 carnets), avec leur durée de validité. Prix ramené à l'entrée. « Acheter ce carnet ». Pas de cartes cadeaux.
-6. **Fin de page** : une ligne discrète « Vous ne trouvez pas la formule qui vous convient ? » vers le formulaire de contact (club, motif et source dans le lien), le module Catégories (court), la réassurance, la FAQ tarifs (engagement, frais d'inscription, résiliation, pause, accord parental), le CTA essai.
+6. **Fin de page** : une ligne discrète « Vous ne trouvez pas la formule qui vous convient ? » vers le formulaire de contact (club, motif et source dans le lien), le module Catégories (court), la réassurance, la FAQ tarifs (remboursement par l'assurance, engagement, frais d'inscription, résiliation, pause, accord parental), le CTA essai.
 
 **Carte formule**
 
 - Nom, accès en nombre de clubs (« Accès à 1 club », « Accès aux 10 clubs ») avec un point d'info qui liste les clubs par canton, ce qui est inclus, puis le prix par mois, le total et « Choisir [formule] » en pied de carte, alignés d'une carte à l'autre.
-- **Mêmes lignes d'inclusion, dans le même ordre**, avec « Non inclus » quand la formule ne couvre pas la ligne : plateau fitness, cours collectifs en salle (« 25 cours »), cours aquatiques (« 4 cours »), espaces wellness (déduits des clubs couverts), séances de coaching, Extras. Les lignes de cours comptent des cours différents, pas des séances, avec la même règle que le catalogue.
+- **Mêmes lignes d'inclusion, dans le même ordre**, avec « Non inclus » quand la formule ne couvre pas la ligne : plateau fitness, cours collectifs en salle (« 25 cours »), cours aquatiques (« 4 cours »), espaces wellness (déduits des clubs couverts), séances de coaching, Extras, remboursable par l'assurance (« Non » sur Gym). Les lignes de cours comptent des cours différents, pas des séances, avec la même règle que le catalogue.
 - **Premium Platinum** est Premium plus les Extras compris. Sa carte dit « Tout ce qui est inclus dans la formule Premium, plus : » puis les Extras, un par ligne. Elle ne se souscrit que depuis un club Premium. Choisie, elle fait passer les Extras compris en « Inclus avec la formule Premium Platinum » et vide ceux déjà ajoutés, en le disant.
 - Une photo d'illustration en tête de carte (champ du produit), sans cadre vide si elle manque.
+- Sur une formule remboursable, le bloc remboursement sous le total (voir plus bas).
 
 **Règles**
 
@@ -148,6 +149,33 @@ Une page, deux états, un gabarit. `/tarifs` : aucun club choisi. `/tarifs/[slug
 - **Mobile** : les formules défilent à l'horizontale pour se comparer d'un geste.
 - **Paramètre** `?tarif=jeune` présélectionne le tarif.
 - **SEO** : `/tarifs` est la seule page indexable, avec tout le catalogue en HTML. Les états club ont un canonical vers `/tarifs` et sortent du sitemap. Title type « Tarifs et abonnements fitness à Genève et Vaud | Harmony », à valider. 301 depuis l'actuelle page tarifs.
+
+### Remboursement par l'assurance
+
+**Pourquoi.** Les assurances complémentaires remboursent les formules Essential et Premium, de 200 à 900 CHF selon l'assurance et le contrat. La formule Gym n'est pas remboursée. Après remboursement, Essential peut coûter moins cher que Gym : un prospect qui prend Gym pour payer moins peut payer plus au final, et Harmony perd une vente. Le message dit que le prix affiché n'est pas le prix payé et montre ce qui reste à payer. Sur le futur site seulement, pas sur le site actuel (Hugo, 2026-12-10).
+
+1. **Bloc près du prix**, sur les cartes des formules remboursables : « Jusqu'à CHF 900.– remboursés par votre assurance », « Dès CHF [reste] sur 12 mois après remboursement », la mention, et « Calculer avec mon assurance » vers le comparatif. Jamais sur Gym : sa carte garde la place vide, pour que les prix restent alignés. Une assurance choisie dans le comparatif remplace le maximum par son montant.
+2. **Ligne d'inclusion** « Remboursable par l'assurance » sur toutes les cartes formule : coche sur les formules remboursables, « Non » sur Gym.
+3. **Comparatif et simulateur**, sous les formules : titre « Le prix affiché n'est pas le prix que vous payez », choix de l'assurance (liste du CMS, plus « Mon assurance n'est pas dans la liste »), tableau sur 12 mois (formule, prix, remboursé, reste à payer) et une phrase d'exemple calculée, qui compare la formule remboursable la moins chère à Gym (« Avec CHF 900.– remboursés, Essential vous revient à CHF 299.– sur 12 mois : CHF 400.– de moins que Gym »). Sans assurance choisie, la fourchette de 200 à 900 CHF. Toutes les formules y figurent, club choisi ou non. Sur mobile, une formule par bloc, sans défilement horizontal.
+4. **FAQ tarifs** : « Mon abonnement est-il remboursé par mon assurance ? », avec la marche à suivre en étapes.
+5. **Mention** « Montant indicatif, selon votre assurance et votre contrat. » partout où un montant de remboursement apparaît.
+
+**Calcul.** Le remboursement est annuel : il se déduit du prix sur 12 mois (prix mensuel × 12, quel que soit l'engagement affiché). Le reste à payer ne descend jamais sous zéro. Rien n'est écrit en dur : prix, montants et textes viennent du CMS, la phrase d'exemple suit les prix.
+
+**Deux versions du message.** 2026 : le membre paie, puis se fait rembourser. 2027 : l'assurance paie sa part directement (« Jusqu'à CHF 900.– payés directement par votre assurance », « Vous payez dès … »). Chaque texte existe dans les deux versions, la version active se choisit dans le CMS : la page ne change pas.
+
+**Back-office** (voir 7.2, Remboursement) : texte du bloc, montant minimum, montant maximum, liste des assurances avec leur montant (et, pour 2027, paiement direct ou non), éligibilité par formule (oui ou non, sur le produit), texte de la mention, question et étapes de la FAQ, version active. Tout se modifie sans développeur. Le choix des clubs référents se règle aussi dans le CMS, par catégorie.
+
+**Critères de validation**
+
+- Le bloc s'affiche sur Essential et Premium, jamais sur Gym.
+- Montants, assurances et textes viennent du CMS : changer un montant met à jour le bloc, le tableau, la phrase d'exemple et la FAQ.
+- La mention est présente partout où un montant est affiché.
+- Passer de la version 2026 à 2027 dans le CMS change les textes sans toucher à la page.
+- Remettre les clubs Gym en clubs référents se fait dans le CMS, sans développement.
+- Tout fonctionne sur mobile : bloc lisible, tableau sans défilement horizontal, choix de l'assurance au doigt.
+
+**À confirmer** (laissés en variables) : la liste des assurances et le montant de chacune ; le paiement direct en 2027 (date de démarrage, assurances concernées, lien avec Echino) ; les prix des formules au lancement ; Premium Platinum remboursable ou non (oui dans la maquette) ; la marche à suivre exacte (attestation dans l'espace membre ?).
 
 ### Page Offre du moment
 

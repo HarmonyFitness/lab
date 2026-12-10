@@ -608,13 +608,25 @@ window.HF = (function () {
       return n + ' cours par semaine';
     },
 
-    clubsParCanton: function () {
+    /* Club référent possible : réglé par catégorie dans le CMS (Hugo,
+       2026-12-10, les clubs Gym retirés pour le moment). Le sélecteur du
+       wireframe peut les remettre (etat.gymReferent). */
+    estReferent: function (c, etat) {
+      var cat = categorie(c.categorie);
+      if (etat && etat.gymReferent) return true;
+      return !cat || cat.referent !== false;
+    },
+
+    /* referent : un état de page qui demande les seuls clubs référents
+       (choix du club de souscription). Sans lui, tous les clubs. */
+    clubsParCanton: function (referent) {
+      var liste = referent ? D.clubs.filter(function (c) { return regles.estReferent(c, referent); }) : D.clubs;
       var cantons = [];
-      D.clubs.forEach(function (c) { if (cantons.indexOf(c.canton) === -1) cantons.push(c.canton); });
+      liste.forEach(function (c) { if (cantons.indexOf(c.canton) === -1) cantons.push(c.canton); });
       return cantons.map(function (canton) {
         return {
           canton: canton,
-          clubs: D.clubs.filter(function (c) { return c.canton === canton; })
+          clubs: liste.filter(function (c) { return c.canton === canton; })
             .sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); })
         };
       });
@@ -1319,10 +1331,16 @@ window.HF.vues = (function () {
 
   function carte(etat, opts) {
     var o = opts || {};
+    /* referent : la carte sert à choisir le club de souscription, elle ne
+       montre que les clubs référents. */
+    var clubs = o.referent ? D.clubs.filter(function (c) { return R.estReferent(c, etat); }) : D.clubs;
+    var catsVues = D.categories.filter(function (cat) {
+      return clubs.some(function (c) { return c.categorie === cat.id; });
+    });
     return '<div class="carte-bloc">' +
-      '<div class="carte" role="group" aria-label="Carte des ' + D.clubs.length + ' ' + H.lieu(true) + '">' +
+      '<div class="carte" role="group" aria-label="Carte des ' + clubs.length + ' ' + H.lieu(true) + '">' +
       '<div class="carte__plan">' + fondCarte() +
-      D.clubs.map(function (c) {
+      clubs.map(function (c) {
         var cat = H.categorie(c.categorie), p = H.position(c);
         var actif = etat.club === c.id || etat.survol === c.id;
         var classes = 'carte__repere carte__repere--' + cat.id +
@@ -1343,7 +1361,7 @@ window.HF.vues = (function () {
       '</div><span class="carte__source">Fond : OFS, GEOSTAT</span></div>' +
       /* Légende sous la carte, pour ne masquer aucun repère : la pastille
          du repère, sa lettre et le nom. La couleur ne dit rien seule. */
-      '<div class="carte__legende">' + D.categories.map(function (cat) {
+      '<div class="carte__legende">' + catsVues.map(function (cat) {
         return '<span><span class="carte__pastille carte__repere--' + cat.id + '">' + cat.lettre +
           '</span>' + esc(cat.nom) + '</span>';
       }).join('') + '</div>';
@@ -1360,7 +1378,7 @@ window.HF.vues = (function () {
        cassent la hiérarchie et se lisent comme deux sections. */
     return '<section class="choix-club" id="choix-club" data-spec="B.3 > Page Tarifs > Trame > 2">' +
       '<div>' + (o.sansTitre ? '' : '<h2>' + esc(libelle) + '</h2>') +
-      R.clubsParCanton().map(function (g) {
+      R.clubsParCanton(o.referent ? etat : null).map(function (g) {
         return '<div class="choix-club__canton">' + esc(H.libelleCanton(g.canton)) + '</div>' +
           g.clubs.map(function (c) {
             var cat = H.categorie(c.categorie);
@@ -1379,7 +1397,7 @@ window.HF.vues = (function () {
       }).join('') +
       '<button type="button" class="btn btn--secondaire btn--bloc" data-act="ouvrir-carte" ' +
       'style="margin-top:10px">Voir sur la carte</button></div>' +
-      carte(etat) + '</section>';
+      carte(etat, { referent: o.referent }) + '</section>';
   }
 
   function clubReplie(etat, opts) {
@@ -1394,9 +1412,10 @@ window.HF.vues = (function () {
   }
 
   /* Mobile : pastilles par canton, puis carte en plein écran. */
-  function pastillesMobile(etat) {
+  function pastillesMobile(etat, opts) {
+    var o = opts || {};
     return '<section id="choix-club-mobile" data-spec="B.3 > Page Tarifs > Trame > 2 (mobile)">' +
-      R.clubsParCanton().map(function (g) {
+      R.clubsParCanton(o.referent ? etat : null).map(function (g) {
         return '<div class="choix-club__canton">' + esc(H.libelleCanton(g.canton)) + '</div>' +
           '<div class="pastilles">' + g.clubs.map(function (c) {
             var cat = H.categorie(c.categorie);
@@ -1417,7 +1436,7 @@ window.HF.vues = (function () {
       '<div class="carte-plein__barre">' +
       '<button type="button" class="btn btn--discret btn--petit" data-act="fermer-carte">Retour</button>' +
       '<strong>Nos ' + H.lieu(true) + '</strong></div>' +
-      carte(etat, { mobile: true }) +
+      carte(etat, { mobile: true, referent: o.referent }) +
       (c ? '<div class="carte-plein__fiche"><strong>' + esc(c.nom) + '</strong> · ' +
         esc(H.categorie(c.categorie).nom) + '<br><span class="mention">' +
         esc(H.adresseClub(c)) + '</span><br>' +
@@ -1536,6 +1555,13 @@ Object.assign(window.HF.vues, (function () {
          Les espaces wellness ouverts par la formule séparent nettement Gym,
          Essential et Premium, et personne n'a à les saisir produit par
          produit. */
+      if (inc.derive === 'assurance') {
+        if (!D.remboursement || !D.remboursement.actif) return '';
+        return p.remboursable
+          ? '<li><span class="produit__marque">✓</span><span>' + esc(inc.libelle) + '</span></li>'
+          : '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' +
+            esc(inc.libelle) + '</span><span class="produit__non">Non</span></li>';
+      }
       if (inc.derive === 'wellness') {
         var espaces = R.espacesDeFormule(p.categorie);
         if (!espaces.length) {
@@ -1716,7 +1742,11 @@ Object.assign(window.HF.vues, (function () {
       bas =
         blocPrix(pr, '/ mois') +
         '<div class="produit__total">Total ' +
-        esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) + '</div>';
+        esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) + '</div>' +
+        /* Remboursement par l'assurance, collé au prix (Hugo, 2026-12-10).
+           Une formule non remboursable garde la place vide pour que les
+           prix restent alignés d'une carte à l'autre. */
+        (H.vues.blocRemboursement ? H.vues.blocRemboursement(p, etat, pr) : '');
       pied = etat.club
         ? '<button type="button" class="btn btn--bloc" data-act="choisir-produit" data-id="' +
           p.id + '">Choisir ' + esc(p.nom) + '</button>'
@@ -2256,7 +2286,10 @@ Object.assign(window.HF.vues, (function () {
         var ouvert = etat.faqOuverte === i;
         return '<button type="button" class="faq__q" data-act="faq" data-id="' + i + '"' +
           ' aria-expanded="' + ouvert + '">' + esc(it.q) + '<span>' + (ouvert ? '−' : '+') + '</span></button>' +
-          (ouvert ? '<div class="faq__r">' + esc(it.r) + '</div>' : '');
+          (ouvert ? '<div class="faq__r">' + esc(it.r) +
+            (it.etapes ? '<ol class="faq__etapes">' + it.etapes.map(function (e) {
+              return '<li>' + esc(e) + '</li>'; }).join('') + '</ol>' : '') +
+            (it.mention ? '<p class="mention">' + esc(it.mention) + '</p>' : '') + '</div>' : '');
       }).join('') + '</section>';
   }
 
@@ -3029,6 +3062,13 @@ Object.assign(window.HF, (function () {
       engagement: H.engagementDefaut(),
       offreActive: offre === '1',
       promo: (promo && H.promotion(promo)) ? promo : null,
+      /* Remboursement par l'assurance : la version du message (2026 ou
+         2027, réglée dans le CMS, simulée ici par ?remb=2027), l'assurance
+         choisie dans le simulateur, et les clubs Gym remis en référents
+         (?gym=1) pour montrer le réglage. */
+      remb: params.get('remb') === '2027' ? '2027' : ((D.remboursement || {}).versionActive || '2026'),
+      assurance: null,
+      gymReferent: params.get('gym') === '1',
       contactMotif: (motif && D.contact.motifs.some(function (m) { return m.id === motif; }))
         ? motif : '',
       /* Demande d'essai : la date indicative et ce que la personne vient
@@ -3062,6 +3102,8 @@ Object.assign(window.HF, (function () {
     if (etat.tarif && etat.tarif !== 'adulte') p.set('tarif', etat.tarif); else p.delete('tarif');
     if (etat.offreActive) p.set('offre', '1'); else p.delete('offre');
     if (etat.promo) p.set('promo', etat.promo); else p.delete('promo');
+    if (etat.remb === '2027') p.set('remb', '2027'); else p.delete('remb');
+    if (etat.gymReferent) p.set('gym', '1'); else p.delete('gym');
     var q = p.toString();
     window.history.replaceState(null, '', window.location.pathname + (q ? '?' + q : ''));
   }
@@ -3268,6 +3310,14 @@ Object.assign(window.HF, (function () {
       (etat.offreActive ? ' checked' : '') + '> Offre active</label></span>' +
       '<span class="wf-champ"><label>Promo</label><select data-etat="promo">' +
       select('promo', 'Aucune', D.promotions || [], etat.promo) + '</select></span>' +
+      (o.gabarit === 'tarifs' && D.remboursement ?
+        '<span class="wf-champ"><label>Assurance</label><select data-etat="remb">' +
+        Object.keys(D.remboursement.versions).map(function (k) {
+          return '<option value="' + k + '"' + (etat.remb === k ? ' selected' : '') + '>' + k + ' · ' +
+            esc(D.remboursement.versions[k].nom) + '</option>';
+        }).join('') + '</select></span>' +
+        '<span class="wf-champ"><label><input type="checkbox" data-etat="gymReferent"' +
+        (etat.gymReferent ? ' checked' : '') + '> Gym référent</label></span>' : '') +
       (url ? '<span class="wf-champ"><label>URL</label><code>' + esc(url) + '</code></span>' : '') +
       '<span class="wf-champ" style="margin-left:auto"><a href="' + (o.base || '') + 'sommaire/">Sommaire du lab</a></span>' +
       '</div></div>';
@@ -4920,4 +4970,134 @@ window.HF.defiler = function (bouton, sens) {
       '<div class="lo__corps">' + corps + '</div></div>';
   };
   V.phaseLanding = phaseDe;
+})();
+
+/* ------------------------------------------------------------------ */
+/* Remboursement par l'assurance (Hugo, 2026-12-10)                     */
+/* Le prix affiché n'est pas le prix payé : Essential et Premium sont   */
+/* remboursés en partie par les assurances complémentaires, pas Gym.    */
+/* Tout vient de D.remboursement (une fiche CMS) et du champ            */
+/* remboursable de chaque produit. La mention suit chaque montant.      */
+/* ------------------------------------------------------------------ */
+(function () {
+  'use strict';
+  var H = window.HF, D = H.data, R = H.regles, V = H.vues;
+  var esc = H.esc, prixTexte = H.prixTexte;
+  var RB = D.remboursement;
+  if (!RB) return;
+
+  function version(etat) { return RB.versions[(etat && etat.remb) || RB.versionActive] || RB.versions[RB.versionActive]; }
+  function assurance(id) { return RB.assurances.filter(function (a) { return a.id === id; })[0] || null; }
+  /* Les variables d'un texte du CMS, toujours mises en forme en CHF. */
+  function remplir(t, vars) {
+    return esc(t).replace(/\{(\w+)\}/g, function (m, k) {
+      if (!(k in vars)) return m;
+      var v = vars[k];
+      return typeof v === 'number' ? '<strong>' + prixTexte(v) + '</strong>' : esc(v);
+    });
+  }
+  function reste(prix, montant) { return Math.max(0, prix - montant); }
+  /* Le coût annuel : le remboursement est annuel, le prix est mensuel. */
+  function annuel(p, etat, engagement) {
+    var pr = R.prix(p, etat.tarif, engagement || etat.engagement, etat);
+    return typeof pr.valeur === 'number' ? Math.round(pr.valeur * 12 * 100) / 100 : null;
+  }
+  function eligible(p) { return RB.actif && !!p.remboursable; }
+
+  R.remboursement = { version: version, assurance: assurance, reste: reste, eligible: eligible };
+
+  function mention() { return '<p class="remb__mention">' + esc(RB.mention) + '</p>'; }
+
+  /* Fiche formule : le bloc près du prix. Avec une assurance choisie dans
+     le simulateur, le montant exact ; sinon, le maximum et « dès ». */
+  V.blocRemboursement = function (p, etat) {
+    if (!RB.actif || p.type !== 'formule') return '';
+    var v = version(etat), a = assurance(etat.assurance);
+    var prix = annuel(p, etat);
+    var html = '<div class="remb__titre">' +
+        (a ? remplir(v.blocAssurance, { montant: a.montant, assurance: a.nom }) : remplir(v.bloc, { max: RB.max })) +
+      '</div>' +
+      '<div class="remb__reste">' +
+        (a ? remplir(v.reste, { reste: reste(prix, a.montant) }) : remplir(v.resteDes, { reste: reste(prix, RB.max) })) +
+      '</div>' + mention() +
+      '<a class="remb__lien" href="#remboursement"' + (eligible(p) ? '' : ' tabindex="-1"') + '>Calculer avec mon assurance</a>';
+    /* Non remboursable : le même bloc, invisible, pour garder la hauteur. */
+    if (!eligible(p)) return '<div class="remb remb--vide" aria-hidden="true">' + html + '</div>';
+    return '<div class="remb" data-spec="B.3 > Page Tarifs > Remboursement">' + html + '</div>';
+  };
+
+  /* Comparatif et simulateur, une seule section (Hugo, 2026-12-10, points
+     2 et 3) : le tableau sur 12 mois, la phrase qui compare la formule
+     remboursable la moins chère à la formule non remboursable, et le choix
+     de l'assurance. Sans assurance choisie : la fourchette min à max. */
+  V.simulateurRemboursement = function (etat) {
+    if (!RB.actif) return '';
+    var v = version(etat), a = assurance(etat.assurance);
+    /* Toutes les formules, club choisi ou non : c'est un comparatif de
+       prix, Gym y reste même quand elle ne se souscrit pas depuis le club. */
+    var formules = D.produits.filter(function (p) { return p.type === 'formule'; })
+      .sort(function (x, y) { return x.ordre - y.ordre; });
+    var lignes = formules.map(function (p) {
+      var prix = annuel(p, etat, '12mois');
+      var ok = eligible(p);
+      var montant = !ok ? '<span class="remb-table__non">' + esc(v.nonEligible) + '</span>'
+        : a ? prixTexte(Math.min(a.montant, prix))
+        : prixTexte(RB.min) + ' à ' + prixTexte(RB.max);
+      var rst = !ok ? prixTexte(prix)
+        : a ? prixTexte(reste(prix, a.montant))
+        : prixTexte(reste(prix, RB.max)) + ' à ' + prixTexte(reste(prix, RB.min));
+      return '<tr' + (ok ? '' : ' class="remb-table__ligne--non"') + '><th scope="row">' + H.nomProduitHtml(p) + '</th>' +
+        '<td data-label="Prix sur 12 mois">' + prixTexte(prix) + '</td>' +
+        '<td data-label="' + esc(v.colonneMontant) + '">' + montant + '</td>' +
+        '<td data-label="' + esc(v.colonneReste) + '" class="remb-table__reste"><strong>' + rst + '</strong></td></tr>';
+    }).join('');
+
+    /* La phrase d'exemple, calculée : la formule remboursable la moins
+       chère face à la formule non remboursable. Jamais écrite en dur, elle
+       suit les prix et les montants du CMS. */
+    var nonEl = formules.filter(function (p) { return !eligible(p); })[0];
+    var el = formules.filter(eligible)[0];
+    var phrase = '';
+    if (nonEl && el) {
+      var pNon = annuel(nonEl, etat, '12mois'), pEl = annuel(el, etat, '12mois');
+      var montantEx = a ? a.montant : RB.max;
+      var rEl = reste(pEl, montantEx);
+      var qui = a ? 'Avec ' + esc(a.nom) + ', ' : 'Avec ' + prixTexte(RB.max) + ' remboursés, ';
+      phrase = rEl < pNon
+        ? qui + esc(el.nom) + ' vous revient à <strong>' + prixTexte(rEl) + '</strong> sur 12 mois : ' +
+          prixTexte(pNon - rEl) + ' de moins que ' + esc(nonEl.nom) + ' (' + prixTexte(pNon) + '), avec les cours collectifs en plus.'
+        : qui + esc(el.nom) + ' vous revient à <strong>' + prixTexte(rEl) + '</strong> sur 12 mois, ' +
+          prixTexte(rEl - pNon) + ' de plus que ' + esc(nonEl.nom) + ', avec les cours collectifs en plus.';
+    }
+
+    return '<section class="remb-section" id="remboursement" data-spec="B.3 > Page Tarifs > Remboursement">' +
+      '<div class="remb-section__tete">' +
+        '<h2>' + esc(v.titre) + '</h2>' +
+        '<p>' + esc(v.intro) + '</p>' +
+        '<label class="remb-section__choix"><span>Votre assurance complémentaire</span>' +
+        '<select data-etat="assurance"><option value="">Mon assurance n\'est pas dans la liste</option>' +
+        RB.assurances.map(function (x) {
+          return '<option value="' + x.id + '"' + (etat.assurance === x.id ? ' selected' : '') + '>' + esc(x.nom) + '</option>';
+        }).join('') + '</select></label>' +
+        (phrase ? '<p class="remb-section__phrase">' + phrase + '</p>' : '') +
+      '</div>' +
+      '<p class="remb-table__legende" id="remb-legende">Engagement 12 mois, tarif ' + esc(H.tarif(etat.tarif).nom.toLowerCase()) + '</p>' +
+      '<div class="remb-table__defile"><table class="remb-table" aria-describedby="remb-legende">' +
+        '<thead><tr><th scope="col">Formule</th><th scope="col">Prix sur 12 mois</th>' +
+        '<th scope="col">' + esc(v.colonneMontant) + '</th><th scope="col">' + esc(v.colonneReste) + '</th></tr></thead>' +
+        '<tbody>' + lignes + '</tbody></table></div>' +
+      mention() +
+      '</section>';
+  };
+
+  /* La question de FAQ, avec sa marche à suivre et sa mention. */
+  V.faqRemboursement = function () {
+    if (!RB.actif || !RB.faq) return null;
+    return {
+      q: RB.faq.q,
+      r: RB.faq.r.replace('{min}', prixTexte(RB.min)).replace('{max}', prixTexte(RB.max)),
+      etapes: RB.faq.etapes,
+      mention: RB.mention
+    };
+  };
 })();

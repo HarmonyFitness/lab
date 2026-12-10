@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-01u">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-10a">
 </head>
 <body>
 
@@ -36,9 +36,9 @@
     <section id="bloc-club">
       <!-- Le tarif par âge vit dans Abonnements : seules les formules ont
            des tarifs réduits (Hugo, 2026-10-28). Le repli ne le répète pas. -->
-      <div class="ordi-seulement" x-html="HF.vues.choixClub(etat, { sansTarif: true })"></div>
+      <div class="ordi-seulement" x-html="HF.vues.choixClub(etat, { sansTarif: true, referent: true })"></div>
       <div class="mobile-seulement"
-           x-html="etat.club ? HF.vues.clubReplie(etat, { sansTarif: true }) : HF.vues.pastillesMobile(etat)"></div>
+           x-html="etat.club ? HF.vues.clubReplie(etat, { sansTarif: true }) : HF.vues.pastillesMobile(etat, { referent: true })"></div>
     </section>
 
     <!-- ====================================================== BLOC 3 -->
@@ -89,6 +89,10 @@
         </template>
       </div>
       <div x-html="HF.vues.ligneIndisponible(tous('formule'), etat)"></div>
+      <!-- Remboursement par l'assurance : comparatif sur 12 mois et choix
+           de l'assurance, juste sous les formules qu'il compare
+           (Hugo, 2026-12-10). -->
+      <div x-html="HF.vues.simulateurRemboursement(etat)"></div>
 
       <!-- Extras juste en dessous des abonnements. L'ancre sert à la
            navigation automatique : choisir une formule emmène ici. -->
@@ -161,13 +165,13 @@
 
   <!-- Carte en plein écran sur mobile -->
   <template x-if="etat.carteOuverte">
-    <div x-html="HF.vues.cartePleinEcran(etat, { fixe: true })"></div>
+    <div x-html="HF.vues.cartePleinEcran(etat, { fixe: true, referent: true })"></div>
   </template>
 
 </div>
 
-<script src="../data/data.js?v=2026-12-01u"></script>
-<script src="../assets/components.js?v=2026-12-01u"></script>
+<script src="../data/data.js?v=2026-12-10a"></script>
+<script src="../assets/components.js?v=2026-12-10a"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -176,7 +180,7 @@ document.addEventListener('alpine:init', function () {
       filtreCarnet: null,
       /* B.3 > Page Tarifs > trame > 6 : engagement, frais d'inscription,
          résiliation, pause, accord parental pour les moins de 18 ans. */
-      faqTarifs: [
+      faqTarifs: [HF.vues.faqRemboursement()].filter(Boolean).concat([
         { q: "Y a-t-il un engagement ?",
           r: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
         { q: "Y a-t-il des frais d'inscription ?",
@@ -187,7 +191,7 @@ document.addEventListener('alpine:init', function () {
           r: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
         { q: "Mon enfant a moins de 18 ans, que faut-il ?",
           r: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam." }
-      ],
+      ]),
       reassurance: [
         { titre: '[Engagement 1]', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.' },
         { titre: '[Engagement 2]', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut.' },
@@ -222,7 +226,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-01u"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-10a"></script>
 
 </body>
 </html>

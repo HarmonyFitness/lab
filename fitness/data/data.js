@@ -94,7 +94,11 @@ window.DATA = {
       /* Ajoutée avec la formule Premium Platinum : c'est la seule chose qui la
          distingue de Premium, il faut donc que les cartes se comparent sur
          cette ligne comme sur les autres. */
-      { id: 'extras',   libelle: 'Extras' }
+      { id: 'extras',   libelle: 'Extras' },
+      /* Ligne déduite du champ remboursable du produit (Hugo, 2026-12-10) :
+         le comparatif dit d'un coup d'oeil quelle formule l'assurance
+         rembourse. */
+      { id: 'assurance', libelle: "Remboursable par l'assurance", derive: 'assurance' }
     ],
 
     /* questions.md > Q7, provisoires. docs/cdc/cours-collectifs.md fera foi. */
@@ -174,6 +178,12 @@ window.DATA = {
   categories: [
     {
       id: 'gym',
+      /* Club référent possible ou non pour les produits Fitness (champ CMS,
+         Hugo, 2026-12-10). Les clubs Gym sont retirés des clubs référents
+         pour le moment : la formule Gym n'est pas remboursée par les
+         assurances, un prospect qui la prend pour payer moins peut payer
+         plus au final. Remettre true suffit à les rendre à nouveau. */
+      referent: false,
       /* Ce que la catégorie ouvre, en version courte : pastille longue
          (hero de la page club, choix du club). À valider par Harmony. */
       ouvre: 'plateau fitness, horaires élargis',
@@ -341,6 +351,68 @@ window.DATA = {
   ],
 
   /* ------------------------------------------------------------------ */
+  /* Remboursement par l'assurance : section 7.2 > Remboursement           */
+  /* (Hugo, 2026-12-10). Une fiche unique dans le CMS : textes, montants, */
+  /* assurances, mention. L'éligibilité se coche sur chaque produit       */
+  /* (champ remboursable). Les textes existent en deux versions : 2026,   */
+  /* le membre paie puis se fait rembourser ; 2027, l'assurance paie sa   */
+  /* part directement (fonctionnement à confirmer). La version active se  */
+  /* choisit dans le CMS, la page ne change pas.                          */
+  /* {max}, {min}, {montant}, {reste}, {assurance} : remplacés à          */
+  /* l'affichage, toujours formatés en CHF.                               */
+  /* ------------------------------------------------------------------ */
+  remboursement: {
+    actif: true,
+    versionActive: '2026',
+    min: 200,
+    max: 900,
+    mention: 'Montant indicatif, selon votre assurance et votre contrat.',
+    /* Liste à confirmer par Harmony : noms et montants fictifs. */
+    assurances: [
+      { id: 'assurance-a', nom: '[Assurance A]', montant: 200, paiementDirect: null },
+      { id: 'assurance-b', nom: '[Assurance B]', montant: 400, paiementDirect: null },
+      { id: 'assurance-c', nom: '[Assurance C]', montant: 600, paiementDirect: null },
+      { id: 'assurance-d', nom: '[Assurance D]', montant: 900, paiementDirect: null }
+    ],
+    versions: {
+      '2026': {
+        nom: 'Remboursement après paiement',
+        bloc: "Jusqu'à {max} remboursés par votre assurance",
+        blocAssurance: '{montant} remboursés par {assurance}',
+        resteDes: 'Dès {reste} sur 12 mois après remboursement',
+        reste: '{reste} sur 12 mois après remboursement',
+        titre: "Le prix affiché n'est pas le prix que vous payez",
+        intro: "Votre assurance complémentaire rembourse une partie des formules Essential et Premium. Choisissez votre assurance pour voir ce qu'il vous reste à payer.",
+        colonneMontant: 'Remboursé',
+        colonneReste: 'Reste à payer',
+        nonEligible: 'Non remboursable'
+      },
+      '2027': {
+        nom: 'Paiement direct par l\'assurance',
+        bloc: "Jusqu'à {max} payés directement par votre assurance",
+        blocAssurance: '{montant} payés directement par {assurance}',
+        resteDes: 'Vous payez dès {reste} sur 12 mois',
+        reste: 'Vous payez {reste} sur 12 mois',
+        titre: 'Votre assurance paie une partie de votre abonnement',
+        intro: "Avec le paiement direct, votre assurance règle sa part à Harmony : vous ne payez que le reste. Choisissez votre assurance pour voir votre prix.",
+        colonneMontant: 'Payé par l\'assurance',
+        colonneReste: 'À payer',
+        nonEligible: 'Pas de prise en charge'
+      }
+    },
+    faq: {
+      q: 'Mon abonnement est-il remboursé par mon assurance ?',
+      r: "Oui pour les formules Essential et Premium, non pour la formule Gym. Selon votre contrat d'assurance complémentaire, le remboursement va de {min} à {max} par an. Pour en profiter :",
+      etapes: [
+        "Vérifiez dans votre contrat d'assurance complémentaire la prise en charge des abonnements de fitness.",
+        'Choisissez une formule Essential ou Premium et souscrivez en ligne.',
+        "Téléchargez votre attestation d'abonnement dans votre espace membre. [Point à confirmer]",
+        "Envoyez-la à votre assurance, avec votre facture. Elle vous rembourse sa part."
+      ]
+    }
+  },
+
+  /* ------------------------------------------------------------------ */
   /* Produits : section 7.2 > Produit                                     */
   /* type formule | offre | carnet. Pas de champ club : les clubs          */
   /* accessibles découlent de la catégorie (section 7.4).                  */
@@ -359,6 +431,7 @@ window.DATA = {
          le nom et la ligne d'accès (Hugo, 2026-10-23). Rédigée, à valider
          par Harmony (Q62). */
       accroche: 'Le plateau fitness, avec des horaires plus larges.',
+      remboursable: false,
       inclus: { plateau: true, cours: false, aqua: false, coaching: false },
       prix: { adulte: { sans: 69.90, '12mois': 699 / 12 } },
       /* Frais d'inscription configurés dans la boutique, sans engagement
@@ -373,6 +446,7 @@ window.DATA = {
       accroche: 'Le plateau fitness et les cours collectifs en salle.',
       /* Séances de coaching incluses : 4 en Essential, 6 en Premium et
          Premium Platinum (Hugo, 2026-10-28). */
+      remboursable: true,
       inclus: { plateau: true, cours: true, aqua: false, coaching: '4 séances' },
       prix: {
         adulte: { sans: 119.90, '12mois': 1199 / 12 },
@@ -387,6 +461,7 @@ window.DATA = {
     {
       id: 'formule-premium', photo: 'Photo cours aquatique en piscine', type: 'formule', nom: 'Premium', categorie: 'premium', ordre: 3,
       accroche: 'Tout Essential, avec en plus la piscine et les cours aquatiques.',
+      remboursable: true,
       inclus: { plateau: true, cours: true, aqua: true, coaching: '6 séances' },
       prix: {
         adulte: { sans: 159.90, '12mois': 1599 / 12 },
@@ -416,6 +491,8 @@ window.DATA = {
       accroche: 'Tout Premium, Extras compris.',
       souscriptionDepuis: ['premium'],
       inclutExtras: true,
+      /* Remboursable comme Premium, à confirmer avec Harmony. */
+      remboursable: true,
       inclus: { plateau: true, cours: true, aqua: true, coaching: '6 séances', extras: true },
       /* Pas de tarif Ado, Jeune ni Senior en ligne (boutique, 2026-10-28) :
          la carte s'affiche au prix adulte avec « Pas de tarif [x], prix
