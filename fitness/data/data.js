@@ -1599,22 +1599,22 @@ window.DATA.campagnesLanding = [
     ]
   },
   {
-    id: 'rentree-250', nom: 'Offre de rentrée -250', type: 'remise', badge: 'Rentrée',
+    /* Prix lus dans le catalogue et la promotion liée, jamais saisis
+       (Hugo, 2026-12-11). */
+    id: 'rentree-250', nom: 'Offre de rentrée -250', type: 'remise', badge: 'Rentrée', promotion: 'abos-essential-premium',
     couleur: '#7E3AA8', texteSurCouleur: '#ffffff', clubRequis: false,
     dates: { ouverture: '2026-08-17T00:00:00+02:00', fin: '2026-09-30T23:59:59+02:00' },
-    hero: { h1: 'Rentrée : CHF 250.– de moins sur votre abonnement annuel', titre: 'sur votre abonnement annuel', chiffre: '−250 CHF',
-      texte: "Essential à CHF 949.– au lieu de CHF 1'199.–, Premium à CHF 1'349.– au lieu de CHF 1'599.–. Payable en 12 fois sans frais.",
+    hero: { h1: 'Rentrée : CHF 250.– de moins sur votre abonnement annuel', titre: 'sur votre abonnement annuel', chiffre: '- CHF 250',
+      texte: "Sur Essential et Premium, avec l'engagement 12 mois. En 12 fois sans frais avec HeyLight, sous réserve d'acceptation.",
       cta: 'Je choisis ma formule', photo: 'Photo : un cours collectif à la rentrée, énergie du groupe' },
     formules: [
       { id: 'essential', titre: 'Essential', badge: '', categories: ['gym', 'essential'],
-        accroche: 'Plateau fitness et cours collectifs, dans 7 clubs.', duree: '12 mois',
-        prixAvant: 1199, prix: 949, sousPrix: 'ou en 12x CHF 79.10 sans frais avec HeyLight',
+        accroche: 'Plateau fitness et cours collectifs, dans 7 clubs.', duree: '12 mois', produit: 'formule-essential',
         inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
           ['Espaces et cours aquatiques', false], ['Coaching', '4 séances par an']],
         cta: "Je m'abonne à Essential", produitId: '[id]' },
       { id: 'premium', titre: 'Premium', badge: 'Accès complet', categories: ['gym', 'essential', 'premium'],
-        accroche: 'Tous les clubs, piscines et cours aquatiques compris.', duree: '12 mois',
-        prixAvant: 1599, prix: 1349, sousPrix: 'ou en 12x CHF 112.42 sans frais avec HeyLight',
+        accroche: 'Tous les clubs, piscines et cours aquatiques compris.', duree: '12 mois', produit: 'formule-premium',
         inclus: [['Plateau fitness', true], ['Espaces wellness', true], ['Cours collectifs', true],
           ['Espaces et cours aquatiques', true], ['Coaching', '6 séances par an']],
         cta: "Je m'abonne à Premium", produitId: '[id]' }

@@ -5006,7 +5006,7 @@ window.HF.defiler = function (bouton, sens) {
     var recap = phase === 'terminee' ? '' :
       '<a class="lo-recap" href="#formules"><span class="lo-recap__titre">' +
       (c.type === 'remise' ? 'Deux formules, même remise' : 'Deux formules, un seul prix') + '</span>' +
-      c.formules.map(function (f) {
+      formulesDe(c).map(function (f) {
         return '<span class="lo-recap__ligne"><strong>' + esc(f.titre) + '</strong><span>' + esc(f.duree) + ', ' + clubsDe(f).length + ' clubs</span>' +
           '<span class="lo-recap__prix">' + (f.prixAvant ? '<s>' + prix(f.prixAvant) + '</s> ' : '') + prix(f.prix) + '</span></span>';
       }).join('') + '<span class="lo-recap__lien">Comparer les formules</span></a>';
@@ -5039,11 +5039,28 @@ window.HF.defiler = function (bouton, sens) {
      qu'un visiteur qui passe de l'une à l'autre retrouve la même carte.
      Seul ajout : la durée en grand quand le prix est le même pour les
      deux (promo chiffre). Hugo, 2026-11-30. */
+  /* Les prix d'une campagne de remise se lisent dans le catalogue et la
+     promotion liée (Hugo, 2026-12-11) : prix avant = le 12 mois du
+     catalogue, prix = moins la remise, mensualité HeyLight calculée. Rien
+     n'est écrit à la main ; un tarif qui change suit partout. */
+  function formulesDe(c) {
+    var promo = c.promotion ? H.promotion(c.promotion) : null;
+    return c.formules.map(function (f) {
+      if (!f.produit || !promo) return f;
+      var p = H.produit(f.produit), mois = p && p.prix && p.prix.adulte ? p.prix.adulte['12mois'] : null;
+      if (typeof mois !== 'number') return f;
+      var avant = Math.round(mois * 12 * 100) / 100;
+      var apres = promo.remise.type === 'montant' ? avant - promo.remise.valeur : Math.round(avant * (1 - promo.remise.valeur / 100) * 100) / 100;
+      return Object.assign({}, f, { prixAvant: avant, prix: apres,
+        sousPrix: 'En 12 fois sans frais avec HeyLight, sous réserve d\'acceptation : ' + H.prixTexte(apres / 12) + ' par mois.' });
+    });
+  }
+
   function formules(c, phase) {
     return '<section id="formules" class="lo-formules-section">' +
       V.enteteSection(c.type === 'remise' ? 'Choisissez votre abonnement' : 'Choisissez votre formule',
         { intro: c.type === 'remise' ? 'La remise s\'applique aux deux formules, sur 12 mois.' : 'Un seul prix, deux façons d\'en profiter.' }) +
-      '<div class="grille grille--cartes grille--tarifs lo-formules--' + c.type + '">' + c.formules.map(function (f) {
+      '<div class="grille grille--cartes grille--tarifs lo-formules--' + c.type + '">' + formulesDe(c).map(function (f) {
         var pied = phase === 'ouverte'
           ? '<a class="btn btn--bloc" href="#paiement" title="souscription.harmony.ch/paiement/?add-to-cart=' + esc(f.produitId) + '">' + esc(f.cta) + '</a>' +
             '<p class="mention produit__reassurance">' + esc(c.reassurance) + '</p>' : '';
@@ -5051,14 +5068,13 @@ window.HF.defiler = function (bouton, sens) {
           '<h3>' + esc(f.titre) + (f.badge ? ' <span class="produit__etiquette">' + esc(f.badge) + '</span>' : '') + '</h3>' +
           '<p class="produit__duree">' + esc(f.duree) + '</p>' +
           '<p class="produit__acces">' + esc(H.regles.ligneAcces(f.categories[f.categories.length - 1])) + '</p>' +
-          (f.prixAvant ? '<p class="mention produit__promo">' + esc(c.badge) + ' : ' + prix(f.prixAvant - f.prix) + ' de remise</p>' : '') +
           '<div class="produit__liste"><ul class="produit__inclus">' + f.inclus.map(function (l) {
             return l[1] !== false
               ? '<li><span class="produit__marque">✓</span><span>' + esc(l[0]) + (typeof l[1] === 'string' ? ' : ' + esc(l[1]) : '') + '</span></li>'
               : '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' + esc(l[0]) + '</span><span class="produit__non">Non inclus</span></li>';
           }).join('') + '</ul></div>' +
           '<div class="produit__bas"><div class="produit__prix">' + prix(f.prix) +
-            (f.prixAvant ? ' <span class="produit__barre">' + prix(f.prixAvant) + '</span>' : '') + '</div>' +
+            (f.prixAvant ? '<span class="produit__barre produit__barre--ligne">' + prix(f.prixAvant) + '</span>' : '') + '</div>' +
           '<div class="produit__total">' + esc(f.sousPrix) + '</div>' +
           (pied ? '<div class="produit__pied">' + pied + '</div>' : '') + '</div></article></div>';
       }).join('') + '</div></section>';
