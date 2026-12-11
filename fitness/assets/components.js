@@ -5200,9 +5200,9 @@ window.HF.blocs = (function () {
   var CATALOGUE = [
     { type: 'hero', nom: 'Hero', champs: 'titre, texte, mention, actions (2 au plus), photo, variante (outil, contenu, lieu)', role: "Haut de page : H1, une phrase, une ou deux actions. Variantes outil (texte seul), contenu (bandeau photo sous le texte), lieu (photo à droite). La variante immersive reste réservée à l'accueil et aux landings." },
     { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (texte ou liste à puces), corps (composant : ligne de prix…), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
-    { type: 'textePhoto', nom: 'Texte et photo', champs: 'titre, texte, puces, action, mention, photo, cote (droite, gauche)', role: 'Titre, texte, puces et une action à gauche, une photo à droite (ou l\'inverse).' },
+    { type: 'textePhoto', nom: 'Texte et photo', champs: 'titre, texte, puces, action, mention, photo, cote (droite, gauche), encadre (bande bleu pâle, titre centré, une par page)', role: 'Titre, texte, puces et une action à gauche, une photo à droite (ou l\'inverse).' },
     { type: 'colonnes', nom: 'Colonnes', champs: 'titre, intro, action, items (2 à 6 : titre, texte, photo, mention, lien du titre), nb (2, 3 ou 4), pied', role: 'Deux à quatre contenus de même rang à lire, avec ou sans photo. Pas cliquables : pour des liens, voir Cartes.' },
-    { type: 'etapes', nom: 'Étapes', champs: 'titre, intro, items (3 à 6 : titre, texte)', role: 'Une suite numérotée, dans l\'ordre où les choses se passent. Seulement pour une vraie séquence.' },
+    { type: 'etapes', nom: 'Étapes', champs: 'titre, intro, items (3 à 6 : titre, texte, photo). Avec une photo par étape : en ligne, numéro sur la photo', role: 'Une suite numérotée, dans l\'ordre où les choses se passent. Seulement pour une vraie séquence.' },
     { type: 'chiffres', nom: 'Chiffres clés', champs: 'titre, items (2 à 4 : valeur, libellé)', role: 'Deux à quatre valeurs avec leur libellé.' },
     { type: 'cartes', nom: 'Cartes', champs: 'titre, intro, action, items (2 à 4 : titre, texte, photo, lien, libellé du bouton)', role: 'Des liens vers d\'autres pages : photo, titre, phrase, bouton. Toute la carte est cliquable.' },
     { type: 'temoignages', nom: 'Témoignages', champs: 'titre, nombre, note (note Google au-dessus), portrait (variante accueil), avisDe (les avis Google d\'un lieu)', role: 'Des avis de membres, publiés avec leur accord écrit.' },
@@ -5262,7 +5262,21 @@ window.HF.blocs = (function () {
       (c.action ? '<p class="bloc__action">' + lien(c.action, c.action.principal ? '' : 'btn--secondaire') + '</p>' : ''));
   }
 
+  /* encadre : variante « mise en avant » (Hugo, 2026-12-11, l'application
+     du coaching) : bande bleu pâle pleine largeur, titre centré, puis la
+     photo moins large à gauche et le texte à droite, en largeur de lecture.
+     Une seule bande par page. */
   function textePhoto(c) {
+    if (c.encadre) {
+      return '<section class="bande bande--bleue texte-photo-encadre" data-bloc="textePhoto"' + (c.id ? ' id="' + esc(c.id) + '"' : '') +
+        ' data-spec="' + esc(c.spec || 'Annexe A > A.6 > Texte et photo (encadré)') + '">' +
+        '<h2>' + esc(c.titre) + '</h2><div class="texte-photo-encadre__ligne">' +
+        '<div class="texte-photo-encadre__photo">' + V.blocImage(c.photo, 'large') + '</div>' +
+        '<div class="texte-photo-encadre__texte">' + paragraphes(c.texte) +
+        (c.puces && c.puces.length ? '<ul class="puces">' + c.puces.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+        (c.corps || '') + (c.action ? '<p class="bloc__action">' + lien(c.action, c.action.principal ? '' : 'btn--secondaire') + '</p>' : '') +
+        (c.mention ? '<p class="mention">' + esc(c.mention) + '</p>' : '') + '</div></div></section>';
+    }
     return '<section class="texte-photo' + (c.cote === 'gauche' ? ' texte-photo--gauche' : '') + '" data-bloc="textePhoto"' +
       (c.id ? ' id="' + esc(c.id) + '"' : '') + ' data-spec="' + esc(c.spec || 'Annexe A > A.6 > Texte et photo') + '">' +
       '<div class="texte-photo__texte"><h2>' + esc(c.titre) + '</h2>' + paragraphes(c.texte) +
@@ -5289,9 +5303,14 @@ window.HF.blocs = (function () {
   }
   function colonnes(c) { return section('colonnes', c, colonnesListe(c.items || [], c.nb)); }
 
+  /* Avec une photo par étape, les étapes se lisent en ligne, de gauche à
+     droite, le numéro posé sur la photo (Hugo, 2026-12-11 : « pas assez
+     visuel »). Sans photo, la liste verticale. */
   function etapes(c) {
-    return section('etapes', c, '<ol class="etapes">' + (c.items || []).map(function (e) {
-      return '<li><div><h3>' + esc(e.titre) + '</h3>' + paragraphes(e.texte) + '</div></li>';
+    var items = c.items || [], photos = items.every(function (e) { return e.photo; });
+    return section('etapes', c, '<ol class="etapes' + (photos ? ' etapes--photos etapes--' + Math.min(items.length, 4) : '') + '">' + items.map(function (e) {
+      return '<li>' + (photos ? '<div class="etapes__photo">' + V.blocImage(e.photo, 'large') + '</div>' : '') +
+        '<div><h3>' + esc(e.titre) + '</h3>' + paragraphes(e.texte) + '</div></li>';
     }).join('') + '</ol>');
   }
 

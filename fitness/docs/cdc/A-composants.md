@@ -133,9 +133,9 @@ L'inventaire ci-dessus traite la page Tarifs comme une seule ligne de complexit�
 |---|---|---|
 | Hero | Haut de page : H1, une phrase, une ou deux actions | titre, texte, mention, actions (2 au plus), photo, variante (outil : texte seul ; contenu : bandeau photo sous le texte ; lieu : photo à droite) |
 | Texte | Un titre et un à trois paragraphes | titre, paragraphes, action |
-| Texte et photo | Texte à gauche, photo à droite (ou l'inverse) | titre, texte, puces, action, mention, photo, côté |
+| Texte et photo | Texte à gauche, photo à droite (ou l'inverse). Variante encadrée pour un moment mis en avant : bande bleu pâle, titre centré, photo moins large à gauche et texte en largeur de lecture à droite, une par page (2026-12-11) | titre, texte, puces, action, mention, photo, côté, encadré |
 | Colonnes | Deux à six contenus de même rang à lire, avec ou sans photo, non cliquables | titre, intro, action, éléments (titre, texte, photo, mention, lien du titre), nombre par ligne (2, 3 ou 4), pied |
-| Étapes | Une suite numérotée, seulement pour une vraie séquence | titre, intro, étapes (titre, texte) |
+| Étapes | Une suite numérotée, seulement pour une vraie séquence. Avec une photo par étape, les étapes se lisent en ligne, le numéro posé sur la photo (2026-12-11) | titre, intro, étapes (titre, texte, photo) |
 | Chiffres clés | Deux à quatre valeurs et leur libellé | titre, valeurs (valeur, libellé) |
 | Cartes | Liens vers d'autres pages, carte cliquable en entier | titre, intro, action, cartes (titre, texte, photo, lien, libellé du bouton) |
 | Témoignages | Avis de membres (accord écrit) ou avis Google d'un lieu | titre, nombre, note Google au-dessus, variante accueil, lieu dont on montre les avis |

@@ -56,6 +56,7 @@
   --bleu-clair: var(--surface-tint);
   --erreur: #b42318;           /* erreurs de formulaire, 6,1:1 sur blanc ; absent du design system, à y reporter */
   --bleu-clair-trait: #d9d9d9;
+  --bleu-pale: #ebf4f9;        /* bande mise en avant (2026-12-11) */
 
   /* Les gris du lab, rebranchés sur le système. Les noms restent pour que
      les règles existantes suivent sans être réécrites. */
@@ -3001,3 +3002,31 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 /* Fiche cours : les faits clés sous l'accroche, une ligne lisible plutôt
    que des pastilles de filtre (2026-12-11). */
 .faits-cours { font-weight: 600; color: var(--ink); margin: var(--e-3) 0 var(--e-1); }
+/* Bande bleu pâle : le bleu de Fitness très léger, pour un moment mis en
+   avant (une seule bande par page). */
+.bande--bleue { background: var(--bleu-pale); box-shadow: 0 0 0 100vmax var(--bleu-pale); }
+.texte-photo-encadre > h2 { text-align: center; }
+.texte-photo-encadre__ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e-7);
+  align-items: center; max-width: 960px; margin: var(--e-6) auto 0; }
+.texte-photo-encadre__texte { max-width: 46ch; }
+.texte-photo-encadre__texte > :first-child { margin-top: 0; }
+@media (max-width: 800px) { .texte-photo-encadre__ligne { grid-template-columns: 1fr; gap: var(--e-5); } }
+/* Étapes avec photos : en ligne, numéro posé sur la photo. */
+.etapes--photos { display: grid; gap: var(--e-5); }
+.etapes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.etapes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.etapes--photos li { display: block; position: relative; padding: 0; border-top: 0; }
+.etapes--photos li::before { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--surface); }
+.etapes--photos .etapes__photo { margin-bottom: var(--e-4); }
+.etapes--photos h3 { margin-top: 0; }
+@media (max-width: 1000px) { .etapes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--e-6); } }
+@media (max-width: 520px) { .etapes--3, .etapes--4 { grid-template-columns: 1fr; } }
+/* Photos des étapes et de l'encadré : 4/3, assez hautes pour se lire. */
+.etapes__photo .img, .texte-photo-encadre__photo .img { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+/* Bloc Chiffres clés seul (hors hero) : les valeurs portent la section. */
+[data-bloc="chiffres"] .preuves__valeur { font-size: var(--t-9); line-height: 1.05; font-weight: 600; }
+[data-bloc="chiffres"] .preuves__libelle { font-size: var(--t-3); margin-top: var(--e-2); }
+[data-bloc="chiffres"] .preuves li { padding: 0 var(--e-6); }
+[data-bloc="chiffres"] .preuves li:first-child { padding-left: 0; }
+@media (max-width: 520px) { [data-bloc="chiffres"] .preuves__valeur { font-size: var(--t-8); } }
+@media (max-width: 520px) { .etapes__photo .img { aspect-ratio: 16 / 9; } }

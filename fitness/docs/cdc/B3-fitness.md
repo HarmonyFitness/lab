@@ -363,10 +363,10 @@ Rien ne se vend en ligne ici : les séances incluses font partie des formules, l
 Le message (Hugo, 2026-12-11) : un programme fait pour vous, disponible dans une application ; vous vous entraînez en autonomie ; votre coach fait des points avec vous dans l'année. Être accompagné dans le programme et dans l'exécution est ce qui fait atteindre ses objectifs, quels qu'ils soient, et c'est l'esprit Harmony d'accompagner ses membres. Page montée uniquement avec les blocs de l'Annexe A (A.6).
 
 1. **Hero** (photo à droite) : « Coaching personnel : un coach à vos côtés », une phrase qui dit programme + application + points dans l'année, ligne « Des séances incluses dès la formule Essential », « Voir les formules » et « Demander une séance d'essai »
-2. **Pourquoi être accompagné change tout** (bloc Texte) : seul on stagne et on se blesse, quel que soit l'objectif ; accompagner ses membres est l'esprit Harmony, d'où des séances comprises dans les formules
-3. **Comment ça marche** (Étapes) : bilan avec le coach, programme installé dans l'application, entraînement en autonomie, points de suivi dans l'année
-4. **Votre programme toujours avec vous** (Texte et photo, photo à gauche) : l'application de suivi, sans nom ni captures (elle peut changer)
-5. **Ce que comprend votre abonnement** (Colonnes) : une colonne par nombre de séances par an, lu sur les formules (4 Essential, 6 Premium), « Envie de plus ? » en Extra sur demande au club ; mention : pas de coaching dans Gym
+2. **Comment ça marche** d'abord (Étapes avec photos, en ligne) : bilan avec le coach, programme dans l'application, entraînement en autonomie, points dans l'année. Une phrase courte par étape (Hugo, 2026-12-11 : « trop de texte, pas assez visuel », le comment avant le pourquoi)
+3. **Votre programme toujours avec vous** (Texte et photo encadré : bande bleu pâle, titre centré, photo à gauche, texte à droite) : l'application de suivi, sans nom ni captures
+4. **Pourquoi être accompagné change tout** (Colonnes, 3 points courts : vous progressez, vous ne vous blessez pas, vous tenez dans la durée), mention « Accompagner ses membres, c'est l'esprit Harmony »
+5. **Ce que comprend votre abonnement** (Chiffres clés) : séances par an lues sur les formules (4 Essential, 6 Premium) ; pied : séances en plus en Extra, pas de coaching dans Gym
 6. **Des programmes selon votre objectif**, rangés par les 6 objectifs (liste à fournir par Harmony)
 7. **Les coachs** : grille filtrable par club et spécialité
 8. **Témoignages**, avec un résultat concret et l'accord écrit du membre

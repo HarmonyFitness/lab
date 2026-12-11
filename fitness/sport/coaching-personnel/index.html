@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Coach sportif à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zn">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zo">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -24,10 +24,13 @@
          l'application, l'autonomie, des points dans l'année), ce que
          l'abonnement comprend, puis les programmes. Uniquement des blocs. -->
     <!-- ================================================== BLOC 2 -->
-    <div x-html="HF.blocs.texte(pourquoi)"></div>
+    <!-- Le comment d'abord, en images ; l'application mise en avant ; le
+         pourquoi en trois points courts ; ce que l'abonnement comprend en
+         chiffres (Hugo, 2026-12-11 : « trop de texte, pas assez visuel »). -->
     <div x-html="HF.blocs.etapes(etapes)"></div>
     <div x-html="HF.blocs.textePhoto(appli)"></div>
-    <div x-html="HF.blocs.colonnes(inclus())"></div>
+    <div x-html="HF.blocs.colonnes(pourquoi)"></div>
+    <div x-html="HF.blocs.chiffres(inclus())"></div>
 
     <!-- ================================================== BLOC 3 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 3">
@@ -88,8 +91,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zn"></script>
-<script src="../../assets/components.js?v=2026-12-11zn"></script>
+<script src="../../data/data.js?v=2026-12-11zo"></script>
+<script src="../../assets/components.js?v=2026-12-11zo"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -100,38 +103,38 @@ document.addEventListener('alpine:init', function () {
         texte: "Votre coach construit votre programme, vous l'avez toujours avec vous dans l'application, et il fait le point avec vous plusieurs fois dans l'année.",
         corps: '<p class="mention">' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + '</p>',
         actions: [{ libelle: 'Voir les formules', href: '../../tarifs/' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] },
-      pourquoi: { titre: 'Pourquoi être accompagné change tout', spec: 'B.3 > Page Coaching personnel > 2',
-        paragraphes: [
-          "Seul, on refait souvent les mêmes exercices, pas toujours de la bonne façon, et la motivation baisse au bout de quelques semaines. Avec un programme construit pour vous et un coach qui vérifie vos mouvements, chaque séance compte.",
-          "C'est vrai quel que soit votre objectif : perdre du poids, gagner en force, soulager votre dos, préparer une course ou simplement reprendre. Le bon programme vous fait progresser, la bonne exécution vous évite de vous blesser.",
-          "Chez Harmony, accompagner nos membres n'est pas une option de luxe : c'est notre façon de voir le sport. C'est pour cela que des séances de coaching sont comprises dans nos formules."
-        ] },
       etapes: { titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: [
-        { titre: 'Un bilan avec votre coach', texte: 'Au club, il fait le point avec vous : vos objectifs, votre niveau, vos douleurs éventuelles et vos disponibilités.' },
-        { titre: 'Un programme fait pour vous', texte: "Il construit votre plan d'entraînement et vous l'installe dans l'application : les bons exercices, les bonnes charges, un rythme que vous pouvez tenir." },
-        { titre: 'Vous vous entraînez en autonomie', texte: "Vous venez quand vous voulez et vous suivez votre programme, séance par séance. L'application vous guide." },
-        { titre: "Des points de suivi dans l'année", texte: 'Votre coach regarde vos progrès, corrige vos mouvements et fait évoluer le programme, ou vous fixe un nouvel objectif.' }
+        { titre: 'Un bilan avec votre coach', texte: 'Vos objectifs, votre niveau, vos disponibilités.', photo: 'Photo : bilan avec un coach' },
+        { titre: 'Votre programme dans l\'application', texte: 'Les bons exercices, les bonnes charges, un rythme tenable.', photo: 'Photo : le coach montre le programme sur le téléphone' },
+        { titre: 'Vous vous entraînez en autonomie', texte: 'Quand vous voulez, l\'application vous guide.', photo: 'Photo : un membre suit son programme sur le plateau' },
+        { titre: 'Des points dans l\'année', texte: 'Votre coach corrige, ajuste et fixe la suite.', photo: 'Photo : un point de suivi avec le coach' }
       ] },
-      appli: { titre: 'Votre programme toujours avec vous', spec: 'B.3 > Page Coaching personnel > 4', cote: 'gauche',
+      appli: { titre: 'Votre programme toujours avec vous', spec: 'B.3 > Page Coaching personnel > 4', encadre: true,
         texte: "Entre deux rendez-vous, vous n'êtes pas seul : l'application de suivi vous dit quoi faire, et comment.",
-        puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos charges et vos progrès, enregistrés d\'une séance à l\'autre.'],
+        puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos charges et vos progrès, d\'une séance à l\'autre.'],
         photo: "Illustration : l'application de suivi sur un téléphone" },
-      /* Une colonne par nombre de séances, lu sur les formules ; « par an »
-         (Hugo : des points dans l'année). */
+      pourquoi: { titre: 'Pourquoi être accompagné change tout', spec: 'B.3 > Page Coaching personnel > 2',
+        intro: 'Quel que soit votre objectif : perdre du poids, gagner en force, soulager votre dos ou reprendre le sport.',
+        items: [
+          { titre: 'Vous progressez', texte: 'Un programme fait pour vous, qui évolue avec vous.' },
+          { titre: 'Vous ne vous blessez pas', texte: 'Votre coach vérifie vos mouvements et ajuste les charges.' },
+          { titre: 'Vous tenez dans la durée', texte: 'Des rendez-vous dans l\'année et un objectif clair.' }
+        ],
+        mention: "Accompagner ses membres, c'est l'esprit Harmony : c'est pour cela que des séances de coaching sont comprises dans nos formules." },
+      /* Les séances par an, lues sur les formules, en chiffres clés. */
       inclus: function () {
-        var items = [];
+        var g = [];
         HF.data.produits.filter(function (p) { return p.type === 'formule' && p.inclus && p.inclus.coaching; })
           .sort(function (a, b) { return a.ordre - b.ordre; })
           .forEach(function (p) {
-            var g = items.filter(function (x) { return x.valeur === p.inclus.coaching; })[0];
-            if (g) g.noms.push(p.nom); else items.push({ valeur: p.inclus.coaching, noms: [p.nom] });
+            var x = g.filter(function (y) { return y.valeur === p.inclus.coaching; })[0];
+            if (x) x.noms.push(p.nom); else g.push({ valeur: p.inclus.coaching, noms: [p.nom] });
           });
-        var cols = items.map(function (g) {
-          return { titre: g.valeur + ' par an', texte: 'Avec ' + (g.noms.length > 1 ? 'les formules ' + g.noms.slice(0, -1).join(', ') + ' et ' + g.noms[g.noms.length - 1] : 'la formule ' + g.noms[0]) + '.' };
-        });
-        cols.push({ titre: 'Envie de plus ?', texte: 'Des séances supplémentaires en Extra, sur demande à l\'accueil de votre club.' });
-        return { titre: 'Ce que comprend votre abonnement', spec: 'B.3 > Page Coaching personnel > 2', items: cols,
-          mention: 'La formule Gym, en autonomie, ne comprend pas de séances de coaching.' };
+        return { titre: 'Ce que comprend votre abonnement', spec: 'B.3 > Page Coaching personnel > 2',
+          items: g.map(function (x) {
+            return { valeur: x.valeur.replace(/ séances?$/, ''), libelle: 'séances par an avec ' + x.noms.join(' et ') };
+          }),
+          pied: { texte: 'Envie de plus ? Des séances supplémentaires en Extra, sur demande à l\'accueil. La formule Gym ne comprend pas de coaching.' } };
       },
       filtreClub: '',
       filtreBadge: '',
@@ -158,6 +161,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zn"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11zo"></script>
 </body>
 </html>
