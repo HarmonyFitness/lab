@@ -1485,7 +1485,10 @@ window.HF.vues = (function () {
           (e.id === '12mois' && mo ? ' <span class="segments__gain">' + mo.offerts + ' mois offerts</span>' : '') +
           '</button>';
       }).join('') + '</div>' +
-      (mo ? '<p class="mention" style="margin-top:6px">12 mois au prix de ' + mo.payes + ' mensualités.</p>' : '');
+      /* La ligne ne vaut que pour le 12 mois : en sans engagement, la
+         pastille du segment et la ligne des cartes suffisent (Hugo,
+         2026-12-11). */
+      (mo && etat.engagement === '12mois' ? '<p class="mention" style="margin-top:6px">12 mois au prix de ' + mo.payes + ' mensualités.</p>' : '');
   }
   /* Le bouton d'une carte cliquable (Hugo, 2026-10-23) : une surface
      cliquable sans bouton ne se devine pas. Toute la carte reste le lien
