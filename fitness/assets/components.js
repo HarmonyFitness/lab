@@ -1482,14 +1482,16 @@ window.HF.vues = (function () {
       D.referentiels.engagements.map(function (e) {
         return '<button type="button" data-act="engagement" data-id="' + e.id + '" aria-pressed="' +
           (etat.engagement === e.id) + '">' + esc(e.nom) +
-          /* « au prix de 10 », pas « 2 mois offerts » : un fait sur le prix,
-             pas un ton de promo (Hugo, 2026-12-11). */
-          (e.id === '12mois' && mo ? ' <span class="segments__gain">au prix de ' + mo.payes + '</span>' : '') +
+
           '</button>';
       }).join('') + '</div>' +
-      /* La pastille dit déjà « 12 mois au prix de 10 » : plus de ligne
-         dessous qui le répète (2026-12-11). */
-      '';
+      /* Une phrase sous le sélecteur, pas de pastille (Hugo, 2026-12-11) :
+         en 12 mois elle dit ce qu'on gagne, en sans engagement elle
+         propose de basculer. Un fait sur le prix, jamais « offert ». */
+      (!mo ? '' : etat.engagement === '12mois'
+        ? '<p class="mention reglage__aide">12 mois au prix de ' + mo.payes + ' mensualités.</p>'
+        : '<p class="mention reglage__aide">Avec 12 mois, vous payez ' + mo.payes +
+          ' mensualités au lieu de 12. <button type="button" class="lien-bouton" data-act="engagement" data-id="12mois">Passer à 12 mois</button></p>');
   }
   /* Le bouton d'une carte cliquable (Hugo, 2026-10-23) : une surface
      cliquable sans bouton ne se devine pas. Toute la carte reste le lien

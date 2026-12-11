@@ -2881,3 +2881,13 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
 .produit__vers12 { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px; text-align: left; }
 .produit__vers12:hover { text-decoration-thickness: 2px; }
+/* Phrase sous le sélecteur d'engagement (2026-12-11), et son lien qui
+   bascule en 12 mois. */
+.reglage__aide { margin-top: 6px; }
+.lien-bouton { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px; }
+.lien-bouton:hover { text-decoration-thickness: 2px; }
+/* La phrase ne doit pas élargir la colonne : sinon « Votre tarif » saute
+   d'un état à l'autre. Elle prend la largeur du sélecteur et passe à la
+   ligne. */
+.reglage__aide { contain: inline-size; }
