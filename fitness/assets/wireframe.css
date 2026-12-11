@@ -2938,3 +2938,13 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .sgt-prix__ligne .extra__marque { margin-right: 6px; vertical-align: 2px; }
 .sgt-prix .btn { margin-top: var(--e-3); }
 .sgt-prix__ligne strong { white-space: nowrap; }
+
+/* Section texte et photo (2026-12-11, application de suivi du coaching) :
+   titre, texte et puces à gauche, illustration à droite, empilés sur
+   mobile. */
+.texte-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); align-items: center; }
+.texte-photo__texte p { max-width: 52ch; }
+.puces { margin: var(--e-2) 0 0; padding-left: 1.2em; }
+.puces li { margin-bottom: 6px; }
+@media (max-width: 800px) { .texte-photo { grid-template-columns: 1fr; gap: var(--e-4); } }
+.texte-photo__photo .img { aspect-ratio: 4 / 3; height: auto; min-height: 0; }

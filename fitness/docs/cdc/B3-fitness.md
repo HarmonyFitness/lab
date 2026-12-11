@@ -352,7 +352,7 @@ Le menu parle le vocabulaire Harmony, le title les mots cherchés. À valider av
 | Plateau fitness | Plateau fitness : musculation, cardio et fonctionnel | Salle de musculation à Genève et Vaud \| Harmony |
 | Cours collectifs | Cours collectifs (+ « Inclus dès la formule Essential ») | Cours collectifs fitness à Genève et Vaud \| Harmony |
 | Small Group Training | Small Group Training : l'entraînement en petit groupe (+ « Un coach pour quelques personnes, en Extra de votre abonnement. ») | Small Group Training et Hyrox à Genève \| Harmony |
-| Coaching personnel | Coaching personnel : un coach et un programme pour vous (+ « Des séances incluses dès la formule Essential, un suivi dans l'application [nom]. ») | Coach sportif à Genève et Vaud \| Harmony |
+| Coaching personnel | Coaching personnel : un coach et un programme pour vous (+ « Des séances incluses dès la formule Essential, un suivi dans une application. ») | Coach sportif à Genève et Vaud \| Harmony |
 
 Slug du plateau : `/sport/plateau-fitness`, ou `/sport/musculation` si la recherche le justifie. « Small Group Training » reste en anglais dans toutes les langues ; en allemand, le coaching se dit « Personal Training ».
 
@@ -363,7 +363,7 @@ Rien ne se vend en ligne ici : les séances incluses font partie des formules, l
 1. **Hero** : H1, sous-titre, « Voir les formules » et « Demander une séance d'essai »
 2. **Comment ça marche** : bilan, programme personnalisé, suivi dans l'application ; séances incluses (phrase déduite des formules) ; séances en plus sur demande en club
 3. **Les programmes**, rangés par les 6 objectifs (liste à fournir par Harmony)
-4. **L'application de suivi** : ce qu'elle permet, captures, liens vers les stores (nom à compléter)
+4. **Un suivi dans une application** : une section simple, titre, texte et puces à gauche (programme, exercices en vidéo, progrès), illustration de l'application à droite. L'application est installée par le coach au premier rendez-vous et peut changer : pas de nom mis en avant, ni de captures en série, ni de liens vers les magasins d'applications (Hugo, 2026-12-11)
 5. **Les coachs** : grille filtrable par club et spécialité
 6. **Témoignages**, avec un résultat concret et l'accord écrit du membre
 7. **FAQ** : séances incluses, réservation, changer de coach, séances en plus, formule Gym
