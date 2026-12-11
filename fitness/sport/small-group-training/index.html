@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zm">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zn">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -25,7 +25,7 @@
 
     <div x-html="HF.blocs.colonnes({ titre: 'Comment ça marche', spec: 'B.3 > Sport > Small Group Training (hub)', items: principe })"></div>
 
-    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
+    <section id="trainings" data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
       <div x-html="HF.vues.enteteSection('Nos Small Group Training', { intro: sgt().length + ' trainings, tous compris dans le même Extra.' })"></div>
       <!-- Recherche et filtres, comme le catalogue des cours collectifs
            (Hugo, 2026-12-11). Le champ est écrit en clair dans la page, pas
@@ -59,12 +59,17 @@
     </section>
 
 
+    <!-- Le prix après la découverte (Hugo, 2026-12-11 : « c'est un site
+         pour découvrir Harmony, on explique d'abord ce qu'est un Small Group
+         Training, la notion de prix doit arriver plus bas »). Une fois. -->
+    <div x-html="HF.blocs.texte(profiter())"></div>
+
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Sport > Small Group Training (hub)')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zm"></script>
-<script src="../../assets/components.js?v=2026-12-11zm"></script>
+<script src="../../data/data.js?v=2026-12-11zn"></script>
+<script src="../../assets/components.js?v=2026-12-11zn"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -75,11 +80,17 @@ document.addEventListener('alpine:init', function () {
       hero: function () {
         return { titre: "Small Group Training : l'entraînement en petit groupe", variante: 'contenu',
           spec: 'B.3 > Titres de la branche Sport', photo: 'Photo : un coach et un petit groupe en séance',
-          texte: 'Un coach pour quelques personnes, en Extra de votre abonnement.',
-          corps: '<div class="sgt-prix"><p class="sgt-prix__ligne"><span class="extra__marque">Extra</span> Un seul Extra pour tous les trainings : <strong>' +
+          texte: "Un coach, quelques personnes et un objectif précis. Vous avez l'énergie d'un cours et l'attention d'un coaching, séance après séance.",
+          actions: [{ libelle: 'Voir les trainings', href: '#trainings' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] };
+      },
+      /* Le prix, dit une fois, après les trainings. Lu sur l'Extra. */
+      profiter: function () {
+        return { titre: 'Comment en profiter', spec: 'B.3 > Sport > Small Group Training (hub)',
+          paragraphes: ["Les Small Group Training sont un Extra : vous l'ajoutez à votre abonnement, quelle que soit votre formule, et il vous ouvre tous les trainings de votre club."],
+          corps: '<div class="sgt-prix"><p class="sgt-prix__ligne"><span class="extra__marque">Extra</span> <strong>' +
             this.prixAn() + '</strong> par an, ou <strong>' + this.prixMois() + '</strong> par mois sans engagement.</p>' +
-            '<p class="mention">S\'ajoute à toutes les formules. Compris dans la formule ' + HF.nomProduitHtml(HF.regles.formuleAvecExtras()) + '.</p></div>',
-          actions: [{ libelle: 'Ajouter à mon abonnement', href: '../../tarifs/#extras' }] };
+            '<p class="mention">Compris dans la formule ' + HF.nomProduitHtml(HF.regles.formuleAvecExtras()) + '.</p></div>',
+          action: { libelle: 'Ajouter à mon abonnement', href: '../../tarifs/#extras', principal: true } };
       },
       principe: [
         { titre: 'Un coach', texte: 'Il prépare chaque séance, corrige vos mouvements et adapte les charges à votre niveau.' },
@@ -101,6 +112,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zm"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11zn"></script>
 </body>
 </html>

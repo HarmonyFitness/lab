@@ -5199,7 +5199,7 @@ window.HF.blocs = (function () {
 
   var CATALOGUE = [
     { type: 'hero', nom: 'Hero', champs: 'titre, texte, mention, actions (2 au plus), photo, variante (outil, contenu, lieu)', role: "Haut de page : H1, une phrase, une ou deux actions. Variantes outil (texte seul), contenu (bandeau photo sous le texte), lieu (photo à droite). La variante immersive reste réservée à l'accueil et aux landings." },
-    { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (texte ou liste à puces), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
+    { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (texte ou liste à puces), corps (composant : ligne de prix…), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
     { type: 'textePhoto', nom: 'Texte et photo', champs: 'titre, texte, puces, action, mention, photo, cote (droite, gauche)', role: 'Titre, texte, puces et une action à gauche, une photo à droite (ou l\'inverse).' },
     { type: 'colonnes', nom: 'Colonnes', champs: 'titre, intro, action, items (2 à 6 : titre, texte, photo, mention, lien du titre), nb (2, 3 ou 4), pied', role: 'Deux à quatre contenus de même rang à lire, avec ou sans photo. Pas cliquables : pour des liens, voir Cartes.' },
     { type: 'etapes', nom: 'Étapes', champs: 'titre, intro, items (3 à 6 : titre, texte)', role: 'Une suite numérotée, dans l\'ordre où les choses se passent. Seulement pour une vraie séquence.' },
@@ -5258,8 +5258,8 @@ window.HF.blocs = (function () {
 
   function texte(c) {
     return section('texte', Object.assign({}, c, { titre: null, action: null }),
-      (c.titre ? '<h2>' + esc(c.titre) + '</h2>' : '') + '<div class="bloc-texte__corps">' + paragraphes(c.paragraphes) + '</div>' +
-      (c.action ? '<p>' + lien(c.action, 'btn--secondaire') + '</p>' : ''));
+      (c.titre ? '<h2>' + esc(c.titre) + '</h2>' : '') + '<div class="bloc-texte__corps">' + paragraphes(c.paragraphes) + (c.corps || '') + '</div>' +
+      (c.action ? '<p class="bloc__action">' + lien(c.action, c.action.principal ? '' : 'btn--secondaire') + '</p>' : ''));
   }
 
   function textePhoto(c) {

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cours | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zm">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zn">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -42,7 +42,7 @@
              Le bloc sort aussi sur une fiche partagée, dont l'entrée
              principale est un cours collectif : c'est là qu'il faut dire que
              dans certains clubs, la même pratique est un Extra. -->
-        <div x-show="aUnExtra() && !estTraining()"
+        <div id="extra" x-show="aUnExtra()"
              x-html="cours ? HF.vues.blocExtraDuCours(cours, '../../') : ''"></div>
 
         <div id="creneaux" x-html="creneaux()"></div>
@@ -64,8 +64,8 @@
     </div>
   </template>
 </div>
-<script src="../../data/data.js?v=2026-12-11zm"></script>
-<script src="../../assets/components.js?v=2026-12-11zm"></script>
+<script src="../../data/data.js?v=2026-12-11zn"></script>
+<script src="../../assets/components.js?v=2026-12-11zn"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -97,26 +97,15 @@ document.addEventListener('alpine:init', function () {
         if (co && V.nomIntensite(co.intensite)) faits.push('Intensité ' + V.nomIntensite(co.intensite).toLowerCase().replace(/^doux$/, 'douce').replace(/é$/, 'ée'));
         if (co && V.nomFormat(co.format)) faits.push(V.nomFormat(co.format));
         var training = this.estTraining();
-        var acces = !co ? '' : training ? this.ligneExtraTraining() : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
+        var acces = !co ? '' : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
         return { titre: this.titre(), variante: 'lieu', spec: 'B.3 > Cours collectifs > H1 et title des pages cours',
           photo: 'Photo ou vidéo du ' + (training ? 'training ' : 'cours ') + this.titre(), texte: t.accroche,
           corps: (faits.length ? '<p class="faits-cours">' + faits.map(HF.esc).join(' · ') + '</p>' : '') +
-            (acces ? (training ? acces : '<p class="mention">' + acces + '</p>') : '') +
+            (acces ? '<p class="mention">' + acces + '</p>' : '') +
             (this.estFamille ? '<p class="mention">Plusieurs façons de la pratiquer, présentées plus bas.</p>' : ''),
           actions: [{ libelle: 'Voir les créneaux', href: '#creneaux' },
-            training ? { libelle: 'Ajouter à mon abonnement', href: '../../tarifs/#extras', secondaire: true }
+            training ? { libelle: 'Comment en profiter', href: '#extra', secondaire: true }
               : { libelle: 'Essayer ce cours', href: '../../seance-essai/' + (co ? '?cours=' + co.id : ''), secondaire: true }] };
-      },
-      /* Le prix de l'Extra, dit une fois, comme sur la page Small Group
-         Training : lu sur l'Extra, jamais écrit ici. */
-      ligneExtraTraining: function () {
-        var e = HF.regles.extraDesSgt(), f = HF.regles.formuleAvecExtras();
-        if (!e) return '';
-        return '<div class="sgt-prix"><p class="sgt-prix__ligne"><span class="extra__marque">Extra</span> <strong>' +
-          HF.prixTexte(HF.regles.prixExtra(e, '12mois').total) + '</strong> par an, ou <strong>' +
-          HF.prixTexte(HF.regles.prixExtra(e, 'sans').valeur) + '</strong> par mois sans engagement.</p>' +
-          '<p class="mention">Un seul Extra pour tous les Small Group Training. S\'ajoute à toutes les formules' +
-          (f ? ', compris dans la formule ' + HF.nomProduitHtml(f) : '') + '.</p></div>';
       },
       presentation: function () {
         var t = this.texte(), quoi = this.estFamille ? 'cette discipline' : this.estTraining() ? 'ce training' : 'ce cours';
@@ -233,6 +222,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zm"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11zn"></script>
 </body>
 </html>
