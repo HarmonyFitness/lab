@@ -708,8 +708,10 @@ window.DATA = {
        est attendue d'Harmony (questions.md > Q27). Un club où une séance de
        Small Group Training est programmée y est ajouté d'office, plus bas. */
     { id: 'small-group-training', nom: 'Small Group Training', type: 'sgt',
-      clubs: ['blandonnet', 'geneve-eaux-vives', 'geneve-la-praille', 'geneve-paquis',
-              'meyrin', 'versoix', 'veyrier', 'denges', 'gland', 'signy'],
+      /* Réduit aux clubs qui ont un training programmé (Hugo, 2026-12-11) :
+         le training fictif « Lorem Ipsum » est supprimé, on ne vend plus
+         l'Extra là où aucun training n'existe. */
+      clubs: ['geneve-la-praille', 'geneve-paquis', 'meyrin'],
       /* CHF 300.– à l'année, CHF 50.– par mois (Hugo, 2026-10-28). */
       modeVente: 'en-ligne', prix: { '12mois': 300 / 12, sans: 50 },
       formules: ['gym', 'essential', 'premium'], compris: true,
@@ -1182,17 +1184,6 @@ window.DATA = {
       description: 'Neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit.',
       benefices: ['Neque porro quisquam', 'Est qui dolorem', 'Ipsum quia dolor'] },
 
-    /* Small Group Training de remplissage, en attendant la liste d'Harmony
-       (Hugo, 2026-09-16, Q27). Donné partout sauf à Genève · Pâquis, pour
-       qu'un club au moins montre une offre différente des autres. Son nom
-       est un placeholder assumé : il part le jour où Harmony donne le vrai. */
-    { id: 'lorem-ipsum', nom: 'Lorem Ipsum', famille: null, traitement: 'page',
-      objectifPrincipal: 'se-renforcer', objectifSecondaire: null,
-      intensite: 'modere', format: 'petit-groupe', estExtra: true, extra: 'small-group-training',
-      coachs: ['lea', 'thomas'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-      benefices: ['Ut enim ad minim veniam', 'Quis nostrud exercitation', 'Ullamco laboris nisi'] },
-
     { id: 'ceremony-hyrox-max', nom: 'Ceremony Hyrox Max', famille: null, traitement: 'page',
       objectifPrincipal: 'se-depasser', objectifSecondaire: null,
       intensite: 'intense', format: 'petit-groupe', estExtra: true, extra: 'small-group-training',
@@ -1269,18 +1260,6 @@ window.DATA = {
 
     /* Lorem Ipsum : tous les clubs sauf Genève · Pâquis. Les clubs de
        l'Extra Small Group Training se complètent d'eux-mêmes à partir d'ici. */
-    { club: 'blandonnet',        jour: 'lundi',    heure: '12:15', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'blandonnet',        jour: 'jeudi',    heure: '18:30', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'geneve-eaux-vives', jour: 'mardi',    heure: '12:15', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'geneve-eaux-vives', jour: 'vendredi', heure: '18:00', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'meyrin',            jour: 'mercredi', heure: '12:15', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'meyrin',            jour: 'vendredi', heure: '07:15', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'versoix',           jour: 'lundi',    heure: '18:30', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'veyrier',           jour: 'mardi',    heure: '18:30', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'veyrier',           jour: 'samedi',   heure: '10:00', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'denges',            jour: 'jeudi',    heure: '12:15', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'gland',             jour: 'lundi',    heure: '19:00', duree: 45, cours: 'lorem-ipsum' },
-    { club: 'signy',             jour: 'mercredi', heure: '18:30', duree: 45, cours: 'lorem-ipsum' },
 
     { club: 'meyrin', jour: 'lundi',    heure: '12:15', duree: 45, cours: 'les-mills-body-pump' },
     { club: 'meyrin', jour: 'lundi',    heure: '19:00', duree: 55, cours: 'hiit' },

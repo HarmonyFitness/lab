@@ -339,6 +339,8 @@ mieux) et Les Mills Body Balance (aussi bouger mieux).
 Si les coachs le poussent côté cardio ou côté détente, le classement bouge.
 
 ### Q27 · Liste détaillée des Extras
+
+> 2026-12-11 : le training de remplissage « Lorem Ipsum » est supprimé. Small Group Training n'est plus proposé qu'à La Praille, Pâquis et Meyrin, là où un training est programmé. Toujours en attente : la vraie liste des trainings par club.
 **Statut :** ouverte (prix et inclusions réglés le 2026-10-28, clubs à confirmer)
 **Réponse partielle de Hugo, 2026-10-28 :**
 - Service linge : compris dans Premium Platinum, CHF 300.– à l'année pour
