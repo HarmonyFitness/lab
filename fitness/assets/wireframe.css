@@ -3012,15 +3012,18 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .texte-photo-encadre__texte > :first-child { margin-top: 0; }
 @media (max-width: 800px) { .texte-photo-encadre__ligne { grid-template-columns: 1fr; gap: var(--e-5); } }
 /* Étapes avec photos : en ligne, numéro posé sur la photo. */
-.etapes--photos { display: grid; gap: var(--e-5); }
+.etapes--ligne { display: grid; gap: var(--e-5); }
+.etapes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .etapes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .etapes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.etapes--photos li { display: block; position: relative; padding: 0; border-top: 0; }
+.etapes--ligne li { display: block; position: relative; padding: 0; border-top: 0; }
+.etapes--ligne:not(.etapes--photos) li { padding-top: var(--e-4); border-top: 1px solid var(--line-strong); }
+.etapes--ligne:not(.etapes--photos) li::before { margin-bottom: var(--e-3); }
 .etapes--photos li::before { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--surface); }
 .etapes--photos .etapes__photo { margin-bottom: var(--e-4); }
 .etapes--photos h3 { margin-top: 0; }
 @media (max-width: 1000px) { .etapes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--e-6); } }
-@media (max-width: 520px) { .etapes--3, .etapes--4 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .etapes--2, .etapes--3, .etapes--4 { grid-template-columns: 1fr; } }
 /* Photos des étapes et de l'encadré : 4/3, assez hautes pour se lire. */
 .etapes__photo .img, .texte-photo-encadre__photo .img { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
 /* Bloc Chiffres clés seul (hors hero) : les valeurs portent la section. */
@@ -3030,3 +3033,16 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 [data-bloc="chiffres"] .preuves li:first-child { padding-left: 0; }
 @media (max-width: 520px) { [data-bloc="chiffres"] .preuves__valeur { font-size: var(--t-8); } }
 @media (max-width: 520px) { .etapes__photo .img { aspect-ratio: 16 / 9; } }
+/* Téléphone dessiné (bloc Texte et photo, champ telephone). */
+.telephone { width: 190px; margin: 0 auto; aspect-ratio: 9 / 19; border-radius: 36px;
+  background: var(--ink); padding: 10px; box-shadow: var(--ombre-1); }
+.telephone__ecran { position: relative; height: 100%; border-radius: 28px; background: var(--photo-vide);
+  display: flex; align-items: flex-end; justify-content: center; padding: var(--e-4); overflow: hidden; }
+.telephone__ecran::before { content: ''; position: absolute; top: 10px; left: 50%; width: 64px; height: 18px;
+  margin-left: -32px; border-radius: 10px; background: var(--ink); }
+.telephone .img__legende { position: static; text-align: center; }
+@media (max-width: 800px) { .telephone { width: 150px; } }
+/* Avec le téléphone, photo et texte se serrent au centre. */
+@media (min-width: 801px) { .texte-photo-encadre__ligne:has(.telephone) { grid-template-columns: auto minmax(0, 46ch); justify-content: center; gap: var(--e-7); } }
+.texte-photo-encadre__photo .telephone { margin: 0; }
+@media (max-width: 800px) { .texte-photo-encadre__photo .telephone { margin: 0 auto; } }

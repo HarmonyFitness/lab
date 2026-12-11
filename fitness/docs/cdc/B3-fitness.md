@@ -365,13 +365,12 @@ Le message (Hugo, 2026-12-11) : un programme fait pour vous, disponible dans une
 Revue « visiteur » du 2026-12-11 (validée par Hugo) : dire la réalité du service dès le haut (un programme sur mesure, des rendez-vous dans l'année, compris dans l'abonnement), pour ne pas laisser croire à un coach privé à chaque séance.
 
 1. **Hero** (photo à droite) : « Coaching personnel compris dans votre abonnement », « Un programme sur mesure et un coach qui vous suit : un bilan pour commencer, votre programme dans l'application, puis des rendez-vous dans l'année. », ligne « Des séances incluses dès la formule Essential », « Demander une séance d'essai » en principal, « Voir les formules » en secondaire
-2. **Vos rendez-vous avec un coach** (Chiffres clés) : séances par an lues sur les formules (4 Essential, 6 Premium) ; intro « Accompagner ses membres, c'est l'esprit Harmony » ; pied : séances en plus en Extra, pas de coaching dans Gym
-3. **Comment ça marche** (Étapes avec photos) : bilan, programme fait pour vous, entraînement à votre rythme, rendez-vous dans l'année. L'application n'y est pas citée
-4. **Votre programme toujours avec vous** (Texte et photo encadré) : l'application, dite une seule fois sur la page
-5. **Leurs résultats** (Témoignages) : un résultat concret et l'accord écrit du membre ; la preuve remplace les arguments génériques
-6. **Les coachs** : grille sans filtres, « Vous pouvez demander à changer de coach »
-7. **FAQ**, en tête « Je suis déjà membre : comment demander mon bilan ? »
-8. **CTA final** : essai
+2. **Comment ça marche** (Étapes en ligne, sans photo) : intro « Accompagner ses membres, c'est l'esprit Harmony » ; bilan, programme fait pour vous, entraînement à votre rythme, rendez-vous dans l'année, cette dernière étape disant le nombre de séances par an lu sur les formules (4 Essential, 6 Premium). L'application n'y est pas citée. Plus de section Chiffres séparée (vide, trop haute, Hugo 2026-12-11)
+3. **Votre programme toujours avec vous** (Texte et photo encadré, avec un téléphone dessiné qui attend une capture de l'application) : l'application, dite une seule fois sur la page
+4. **Leurs résultats** (Témoignages) : un résultat concret et l'accord écrit du membre ; la preuve remplace les arguments génériques
+5. **Les coachs** : grille sans filtres, « Vous pouvez demander à changer de coach »
+6. **FAQ**, en tête « Je suis déjà membre : comment demander mon bilan ? »
+7. **CTA final** : essai
 
 Retirés : le tableau des programmes par objectif (vide, et « programme » y voulait dire autre chose que le programme sur mesure), le bloc « Pourquoi » en trois colonnes.
 

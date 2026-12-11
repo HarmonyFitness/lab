@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Coach sportif à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zo">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zq">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -25,7 +25,6 @@
          l'application une seule fois, puis la preuve (témoignages) avant
          les coachs. Plus de tableau de programmes vide ni de « pourquoi »
          générique. -->
-    <div x-html="HF.blocs.chiffres(inclus())"></div>
     <div x-html="HF.blocs.etapes(etapes)"></div>
     <div x-html="HF.blocs.textePhoto(appli)"></div>
     <div x-html="HF.blocs.temoignages({ titre: 'Leurs résultats', spec: 'B.3 > Page Coaching personnel > 6', mention: 'Accord écrit du membre avant publication.' })"></div>
@@ -47,9 +46,23 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zo"></script>
-<script src="../../assets/components.js?v=2026-12-11zo"></script>
+<script src="../../data/data.js?v=2026-12-11zq"></script>
+<script src="../../assets/components.js?v=2026-12-11zq"></script>
 <script>
+/* « 4 séances par an avec Essential, 6 avec Premium et Premium
+   Platinum » : lu sur les formules, pour l'étape 4 de Comment ça marche. */
+function rendezVous() {
+  var g = [];
+  HF.data.produits.filter(function (p) { return p.type === 'formule' && p.inclus && p.inclus.coaching; })
+    .sort(function (a, b) { return a.ordre - b.ordre; })
+    .forEach(function (p) {
+      var x = g.filter(function (y) { return y.valeur === p.inclus.coaching; })[0];
+      if (x) x.noms.push(p.nom); else g.push({ valeur: p.inclus.coaching, noms: [p.nom] });
+    });
+  return 'Votre coach corrige et ajuste : ' + g.map(function (x, i) {
+    return (i === 0 ? x.valeur + ' par an' : x.valeur.replace(/ séances?$/, '')) + ' avec ' + x.noms.join(' et ');
+  }).join(', ') + '.';
+}
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
@@ -59,32 +72,20 @@ document.addEventListener('alpine:init', function () {
         texte: "Un programme sur mesure et un coach qui vous suit : un bilan pour commencer, votre programme dans l'application, puis des rendez-vous dans l'année.",
         corps: '<p class="mention">' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + '</p>',
         actions: [{ libelle: "Demander une séance d'essai", href: '../../seance-essai/' }, { libelle: 'Voir les formules', href: '../../tarifs/', secondaire: true }] },
-      etapes: { titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: [
-        { titre: 'Un bilan avec votre coach', texte: 'Vos objectifs, votre niveau, vos disponibilités.', photo: 'Photo : bilan avec un coach' },
-        { titre: 'Un programme fait pour vous', texte: 'Les bons exercices, les bonnes charges, un rythme tenable.', photo: 'Photo : le coach explique le programme' },
-        { titre: 'Vous vous entraînez à votre rythme', texte: 'Quand vous voulez, en suivant votre programme.', photo: 'Photo : un membre s\'entraîne sur le plateau' },
-        { titre: 'Des rendez-vous dans l\'année', texte: 'Votre coach corrige, ajuste et fixe la suite.', photo: 'Photo : un rendez-vous de suivi avec le coach' }
+      /* Le nombre de rendez-vous, dit dans l'étape où il sert (Hugo,
+         2026-12-11 : la section chiffres était vide et trop haute). Lu sur
+         les formules. */
+      etapes: { titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2',
+        intro: "Accompagner ses membres, c'est l'esprit Harmony.", items: [
+        { titre: 'Un bilan avec votre coach', texte: 'Vos objectifs, votre niveau, vos disponibilités.' },
+        { titre: 'Un programme fait pour vous', texte: 'Les bons exercices, les bonnes charges, un rythme tenable.' },
+        { titre: 'Vous vous entraînez à votre rythme', texte: 'Quand vous voulez, en suivant votre programme.' },
+        { titre: 'Des rendez-vous dans l\'année', texte: rendezVous() }
       ] },
       appli: { titre: 'Votre programme toujours avec vous', spec: 'B.3 > Page Coaching personnel > 4', encadre: true,
         texte: "Entre deux rendez-vous, vous n'êtes pas seul : l'application de suivi vous dit quoi faire, et comment.",
         puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos charges et vos progrès, d\'une séance à l\'autre.'],
-        photo: "Illustration : l'application de suivi sur un téléphone" },
-      /* Les séances par an, lues sur les formules, en chiffres clés. */
-      inclus: function () {
-        var g = [];
-        HF.data.produits.filter(function (p) { return p.type === 'formule' && p.inclus && p.inclus.coaching; })
-          .sort(function (a, b) { return a.ordre - b.ordre; })
-          .forEach(function (p) {
-            var x = g.filter(function (y) { return y.valeur === p.inclus.coaching; })[0];
-            if (x) x.noms.push(p.nom); else g.push({ valeur: p.inclus.coaching, noms: [p.nom] });
-          });
-        return { titre: 'Vos rendez-vous avec un coach', spec: 'B.3 > Page Coaching personnel > 2',
-          intro: "Accompagner ses membres, c'est l'esprit Harmony : ces séances sont comprises dans votre formule.",
-          items: g.map(function (x) {
-            return { valeur: x.valeur.replace(/ séances?$/, ''), libelle: 'séances par an avec ' + x.noms.join(' et ') };
-          }),
-          pied: { texte: 'Envie de plus ? Des séances supplémentaires en Extra, sur demande à l\'accueil. La formule Gym ne comprend pas de coaching.' } };
-      },
+        telephone: "Capture de l'application de suivi" },
       /* B.3 > Page Coaching personnel > 7 : combien de séances incluses,
          comment les réserver, changer de coach, séances en plus, formule Gym. */
       faqCoaching: HF.regles.faqTheme('coaching'),
@@ -94,6 +95,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zo"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11zq"></script>
 </body>
 </html>
