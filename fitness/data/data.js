@@ -1564,6 +1564,48 @@ window.DATA = {
 /*   clubRequis : faut-il choisir son club avant d'acheter ? Seulement  */
 /*            si l'offre dépend du club (décision du 2026-11-30).       */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Messages d'info de la barre du haut (Hugo, 2026-12-11) : horaires    */
+/* des fêtes, fermeture, travaux. Ils passent dans la même barre que    */
+/* les promos, avant elles, sur fond bleu pâle pour ne pas être pris    */
+/* pour une offre. Champs : texte (ordinateur), texteCourt (mobile),    */
+/* lien facultatif, dates, clubs (null = tout le site, sinon seulement  */
+/* sur les pages de ces clubs). lien.texteCourt pour mobile.          */
+/* Textes d'exemple, à valider.                                         */
+/* ------------------------------------------------------------------ */
+window.DATA.messagesBarre = [
+  { id: 'horaires-fetes-2026',
+    texte: 'Fêtes de fin d\'année : horaires réduits dans les clubs du 24 décembre au 2 janvier.',
+    texteCourt: 'Horaires réduits du 24 déc. au 2 janv.',
+    lien: { texte: 'Voir les horaires', texteCourt: 'Voir', href: 'clubs/' },
+    dates: { debut: '2026-12-07T00:00:00+01:00', fin: '2027-01-02T23:59:59+01:00' }, clubs: null },
+  { id: 'meyrin-sauna-janvier',
+    texte: 'Harmony Meyrin : sauna fermé pour entretien du 5 au 9 janvier.',
+    texteCourt: 'Sauna fermé du 5 au 9 janvier.',
+    lien: null,
+    dates: { debut: '2026-12-15T00:00:00+01:00', fin: '2027-01-09T23:59:59+01:00' }, clubs: ['meyrin'] }
+];
+
+/* ------------------------------------------------------------------ */
+/* Pop-in (Hugo, 2026-12-11), d'après celle d'harmony.ch : une offre,   */
+/* une photo, un bouton, « Non merci ». Une seule à la fois, la         */
+/* première ouverte. Liée à une campagne, elle en prend les dates, le   */
+/* badge, la couleur, le chiffre, la photo et le lien vers la landing ; */
+/* titre et texte sont écrits pour elle, courts. Affichage après        */
+/* `delai` secondes ou dès `scroll` de la page lue, puis plus pendant   */
+/* `pause` heures une fois fermée. Jamais sur la landing elle-même.     */
+/* ------------------------------------------------------------------ */
+window.DATA.popins = [
+  { id: 'popin-blackfriday-888', campagne: 'blackfriday-888',
+    titre: 'Votre abonnement fitness pour l\'année',
+    texte: '12 mois dans 7 clubs, ou 8 mois dans les 10 clubs. Payable sans frais en plusieurs fois.',
+    cta: 'Je découvre l\'offre', delai: 8, scroll: 0.4, pause: 24 },
+  { id: 'popin-rentree-250', campagne: 'rentree-250',
+    titre: 'sur votre abonnement annuel',
+    texte: 'Essential et Premium, engagement 12 mois. En 12 fois sans frais avec HeyLight, sous réserve d\'acceptation.',
+    cta: 'Je découvre l\'offre', delai: 8, scroll: 0.4, pause: 24 }
+];
+
 window.DATA.campagnesLanding = [
   {
     id: 'blackfriday-888', nom: 'Offre Black Friday 888', type: 'chiffre', badge: 'Black Friday',

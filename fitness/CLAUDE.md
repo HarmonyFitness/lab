@@ -449,3 +449,8 @@ Deux tableurs partent aux équipes Harmony. Ils sont **générés**, jamais sais
 2. Construire les composants partagés avant les pages.
 3. Après chaque page : relire la page contre B.3 et produire une checklist bloc par bloc (conforme / écart / question).
 4. Une page par tâche. Ne pas retoucher une page validée sans le dire.
+
+## Barre du haut et pop-in (Hugo, 2026-12-11)
+- Barre du haut : messages d'info (`DATA.messagesBarre` : horaires des fêtes, fermeture) et promos dans le même slider, infos d'abord. Info = fond bleu pâle + pastille « i », jamais la couleur d'une campagne. `texteCourt` et `lien.texteCourt` pour mobile. `clubs` = seulement sur les pages de ces clubs.
+- Pop-in (`DATA.popins`), d'après harmony.ch : photo plein cadre et voile, badge de campagne + date de fin, chiffre, titre, une phrase, bouton, « Non merci ». Carte centrée sur ordinateur, feuille en bas sur mobile. Liée à une campagne (dates, couleur, chiffre, lien landing avec `&source=popin`). Après 8 s ou 40 % de scroll, puis pause 24 h. Une seule à la fois, jamais sur la landing. Lab : `?popin=voir`.
+

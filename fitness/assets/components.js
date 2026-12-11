@@ -932,16 +932,42 @@ window.HF.vues = (function () {
       '<span class="barre-promo__reste">' + reste + '</span>' +
       '<span class="barre-promo__lien">Voir l\'offre</span></span></a>';
   }
+  /* Messages d'info (Hugo, 2026-12-11) : un changement d'horaires, une
+     fermeture. Même barre que les promos, placés avant elles, fond bleu
+     pâle et pastille « i » pour ne pas être lus comme une offre. Un
+     message ciblé sur des clubs ne s'affiche que sur leurs pages. */
+  function messagesEnCours() {
+    var t = Date.now(), toutes = /[?&]promos=toutes/.test(location.search);
+    var club = (location.search.match(/[?&]club=([^&]+)/) || [])[1];
+    return (D.messagesBarre || []).filter(function (m) {
+      var dates = toutes || ((!m.dates.debut || t >= Date.parse(m.dates.debut)) && t <= Date.parse(m.dates.fin));
+      return dates && (!m.clubs || toutes || m.clubs.indexOf(club) >= 0);
+    }).map(function (m) { return Object.assign({ info: true }, m); });
+  }
+  function slideInfo(m, i) {
+    var tag = m.lien ? 'a' : 'div';
+    return '<' + tag + ' class="barre-promo__slide barre-promo__slide--info' + (i === 0 ? ' barre-promo__slide--actif' : '') + '"' +
+      (m.lien ? ' href="' + (H.racineSite || '') + esc(m.lien.href) + '"' : '') +
+      ' style="--campagne:var(--bleu-pale);--campagne-texte:var(--ink)"' +
+      (i === 0 ? '' : ' aria-hidden="true"' + (m.lien ? ' tabindex="-1"' : '')) + '><span class="barre-promo__inner">' +
+      '<span class="barre-promo__icone" aria-hidden="true">i</span>' +
+      '<span class="barre-promo__long">' + esc(m.texte) + '</span><span class="barre-promo__court">' + esc(m.texteCourt || m.texte) + '</span>' +
+      (m.lien ? '<span class="barre-promo__lien"><span class="barre-promo__long">' + esc(m.lien.texte) + '</span><span class="barre-promo__court">' +
+        esc(m.lien.texteCourt || m.lien.texte) + '</span></span>' : '') + '</span></' + tag + '>';
+  }
+  function slideBarre(x, i) { return x.info ? slideInfo(x, i) : slidePromo(x, i); }
+
   function barrePromo(liste) {
-    var l = liste || campagnesEnCours();
+    var l = liste || messagesEnCours().concat(campagnesEnCours());
     if (!l.length) return '';
+    var c0 = l[0].info ? { couleur: 'var(--bleu-pale)', texteSurCouleur: 'var(--ink)' } : l[0];
     var plusieurs = l.length > 1;
     return '<div class="barre-promo' + (plusieurs ? ' barre-promo--slider' : '') + '" data-spec="Barre promo (campagnes en cours)"' +
-      (plusieurs ? ' role="region" aria-roledescription="carrousel" aria-label="Offres en cours"' : '') +
-      ' style="--campagne:' + esc(l[0].couleur) + ';--campagne-texte:' + esc(l[0].texteSurCouleur) + '">' +
-      l.map(slidePromo).join('') +
-      (plusieurs ? '<button type="button" class="barre-promo__fleche barre-promo__fleche--prec" data-promo="-1" aria-label="Offre précédente">‹</button>' +
-        '<button type="button" class="barre-promo__fleche barre-promo__fleche--suiv" data-promo="1" aria-label="Offre suivante">›</button>' +
+      (plusieurs ? ' role="region" aria-roledescription="carrousel" aria-label="Infos et offres en cours"' : '') +
+      ' style="--campagne:' + esc(c0.couleur) + ';--campagne-texte:' + esc(c0.texteSurCouleur) + '">' +
+      l.map(slideBarre).join('') +
+      (plusieurs ? '<button type="button" class="barre-promo__fleche barre-promo__fleche--prec" data-promo="-1" aria-label="Message précédent">‹</button>' +
+        '<button type="button" class="barre-promo__fleche barre-promo__fleche--suiv" data-promo="1" aria-label="Message suivant">›</button>' +
         '<span class="barre-promo__points" aria-hidden="true">' + l.map(function (c, i) {
           return '<span' + (i === 0 ? ' class="actif"' : '') + '></span>'; }).join('') + '</span>' : '') +
       '</div>';
@@ -971,11 +997,100 @@ window.HF.vues = (function () {
   }
   function t0() { return Date.now(); }
 
+  /* Pop-in (Hugo, 2026-12-11), d'après harmony.ch : photo plein cadre,
+     voile sombre, badge de la campagne, chiffre, une phrase, un bouton et
+     « Non merci ». Ordinateur : carte centrée. Mobile : feuille posée en
+     bas d'écran, à portée de pouce. Fermeture par la croix, « Non merci »,
+     le voile ou Échap ; le focus reste dedans et revient où il était.
+     Dans le lab : ?popin=voir l'ouvre tout de suite. */
+  function popinEnCours() {
+    var t = Date.now(), toutes = /[?&](promos=toutes|popin=voir)/.test(location.search);
+    var p = (D.popins || []).map(function (x) {
+      var c = x.campagne ? (D.campagnesLanding || []).filter(function (k) { return k.id === x.campagne; })[0] : null;
+      return c ? Object.assign({ c: c, dates: c.dates }, x) : x;
+    }).filter(function (x) {
+      return x.dates && (toutes || ((!x.dates.ouverture || t >= Date.parse(x.dates.ouverture)) && t <= Date.parse(x.dates.fin)));
+    });
+    return p[0] || null;
+  }
+  function popin() {
+    var p = popinEnCours();
+    if (!p) return '';
+    var c = p.c || {}, h = c.hero || {};
+    var fin = new Date(p.dates.fin).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' });
+    var lien = c.id ? (H.racineSite || '') + 'offre-du-moment/?campagne=' + esc(c.id) + '&source=popin' : esc(p.lien || '#');
+    return '<div class="popin" data-popin="' + esc(p.id) + '" data-delai="' + (p.delai || 8) + '" data-scroll="' + (p.scroll || 0.4) +
+      '" data-pause="' + (p.pause || 24) + '" data-spec="Pop-in (campagne en cours)" hidden>' +
+      '<div class="popin__voile" data-popin-fermer></div>' +
+      '<div class="popin__carte" role="dialog" aria-modal="true" aria-labelledby="popin-titre" tabindex="-1"' +
+        ' style="--campagne:' + esc(c.couleur || 'var(--accent)') + ';--campagne-texte:' + esc(c.texteSurCouleur || '#fff') + '">' +
+        '<div class="img popin__photo"><span class="img__legende">' + esc(p.photo || h.photo || 'Photo de la campagne') + '</span></div>' +
+        '<button type="button" class="popin__fermer" data-popin-fermer aria-label="Fermer">×</button>' +
+        '<div class="popin__corps">' +
+          (c.badge ? '<p class="popin__badge">' + esc(c.badge) + ' · jusqu\'au ' + fin + '</p>' : '') +
+          '<h2 class="popin__titre" id="popin-titre">' +
+            (h.chiffre ? '<span class="popin__chiffre">' + esc(h.chiffre) + '</span> ' : '') + esc(p.titre) + '</h2>' +
+          '<p class="popin__texte">' + esc(p.texte) + '</p>' +
+          '<a class="btn btn--bloc popin__cta" href="' + lien + '" data-popin-ok>' + esc(p.cta || 'Je découvre l\'offre') + '</a>' +
+          '<button type="button" class="popin__non" data-popin-fermer>Non merci</button>' +
+        '</div></div></div>';
+  }
+  if (!window.__hfPopin) {
+    window.__hfPopin = true;
+    var popRetour = null;
+    var popCle = function (el) { return 'hf-popin-' + el.getAttribute('data-popin'); };
+    var popOuvrir = function (el) {
+      if (!el.hidden || document.body.classList.contains('popin-ouverte')) return;
+      popRetour = document.activeElement;
+      el.hidden = false; document.body.classList.add('popin-ouverte');
+      requestAnimationFrame(function () { el.classList.add('popin--visible'); el.querySelector('.popin__carte').focus(); });
+    };
+    var popFermer = function (el) {
+      try { localStorage.setItem(popCle(el), String(Date.now())); } catch (e) {}
+      el.classList.remove('popin--visible'); document.body.classList.remove('popin-ouverte');
+      setTimeout(function () { el.hidden = true; }, 200);
+      if (popRetour && popRetour.focus) popRetour.focus();
+    };
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('.popin');
+      if (!el) return;
+      if (e.target.closest('[data-popin-fermer]')) popFermer(el);
+      else if (e.target.closest('[data-popin-ok]')) { try { localStorage.setItem(popCle(el), String(Date.now())); } catch (er) {} }
+    });
+    document.addEventListener('keydown', function (e) {
+      var el = document.querySelector('.popin--visible');
+      if (!el) return;
+      if (e.key === 'Escape') { popFermer(el); return; }
+      if (e.key !== 'Tab') return;
+      var f = el.querySelectorAll('a[href], button');
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === a || document.activeElement === el.querySelector('.popin__carte'))) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    });
+    var popArmer = function () {
+      var el = document.querySelector('.popin[data-popin]');
+      if (!el) return false;
+      var voir = /[?&]popin=voir/.test(location.search), deja = 0;
+      try { deja = +localStorage.getItem(popCle(el)) || 0; } catch (e) {}
+      if (!voir && deja && Date.now() - deja < (+el.getAttribute('data-pause')) * 36e5) return true;
+      if (voir) { setTimeout(function () { popOuvrir(el); }, 300); return true; }
+      var ratio = +el.getAttribute('data-scroll');
+      var surScroll = function () {
+        var d = document.documentElement;
+        if ((window.scrollY + window.innerHeight) / d.scrollHeight >= ratio) { window.removeEventListener('scroll', surScroll); popOuvrir(el); }
+      };
+      window.addEventListener('scroll', surScroll, { passive: true });
+      setTimeout(function () { window.removeEventListener('scroll', surScroll); popOuvrir(el); }, (+el.getAttribute('data-delai')) * 1000);
+      return true;
+    };
+    var essais = 0, attente = setInterval(function () { if (popArmer() || ++essais > 20) clearInterval(attente); }, 250);
+  }
+
   function barreGroupe() {
     /* Les univers et le site courant viennent de la fiche site : la barre
        est la même sur les cinq sites, seul l'univers souligné change. */
     var liens = D.site.groupe;
-    return barrePromo() + '<div class="barre-groupe" data-spec="B.3 > Arborescence > Barre groupe">' +
+    return barrePromo() + popin() + '<div class="barre-groupe" data-spec="B.3 > Arborescence > Barre groupe">' +
       '<div class="barre-groupe__inner">' +
       '<nav class="barre-groupe__sites" aria-label="Sites Harmony">' +
       liens.map(function (l) {

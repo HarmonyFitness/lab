@@ -3062,3 +3062,52 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
   .texte-photo-encadre__ligne:has(.telephone) .texte-photo-encadre__texte { padding-bottom: 0; }
 }
 .produit__barre--ligne { display: block; font-size: var(--t-3); font-weight: 400; margin-top: 2px; }
+
+/* Barre du haut : messages d'info (Hugo, 2026-12-11). Fond bleu pâle,  */
+/* pastille « i », avant les promos dans le même slider.                */
+.barre-promo__icone { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; font-style: normal; line-height: 1; flex: none; }
+.barre-promo__slide--info .barre-promo__inner { gap: 4px var(--e-3); }
+.barre-promo__court { display: none; }
+@media (max-width: 760px) {
+  .barre-promo__long { display: none; }
+  .barre-promo__court { display: inline; }
+}
+
+/* Pop-in (Hugo, 2026-12-11), d'après harmony.ch : photo plein cadre et  */
+/* voile, texte blanc en bas. Carte centrée sur ordinateur, feuille en  */
+/* bas d'écran sur mobile.                                              */
+.popin { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: var(--gouttiere); }
+.popin[hidden] { display: none; }
+.popin__voile { position: absolute; inset: 0; background: rgba(28, 28, 27, .6); opacity: 0; transition: opacity .2s ease; }
+.popin__carte { position: relative; width: 100%; max-width: 440px; min-height: 560px; max-height: calc(100vh - 2 * var(--gouttiere));
+  display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border-radius: var(--rayon-grand);
+  background: var(--ink); color: #fff; box-shadow: 0 24px 64px rgba(0, 0, 0, .35); outline: none;
+  opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .2s ease, transform .2s ease; }
+.popin--visible .popin__voile { opacity: 1; }
+.popin--visible .popin__carte { opacity: 1; transform: none; }
+.popin__photo.img { position: absolute; inset: 0; border-radius: 0; min-height: 0; align-items: flex-start; justify-content: flex-start; padding: 16px; }
+.popin__photo.img::before { background: linear-gradient(to top, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .7) 38%, rgba(0, 0, 0, 0) 68%); }
+.popin__fermer { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .55); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.popin__fermer:hover { background: rgba(0, 0, 0, .8); }
+.popin__fermer:focus-visible, .popin__non:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.popin__corps { position: relative; padding: var(--e-5) 28px 20px; }
+.popin__badge { display: inline-block; margin: 0 0 var(--e-3); padding: 3px 10px; border-radius: var(--rayon-pilule);
+  background: var(--campagne); color: var(--campagne-texte); font-size: var(--t-1); font-weight: 600; }
+.popin__titre { margin: 0 0 var(--e-2); color: #fff; font-size: 26px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.popin__chiffre { display: block; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.02em; margin: 0 0 6px; }
+.popin__texte { margin: 0 0 var(--e-4); color: rgba(255, 255, 255, .86); font-size: var(--t-2); line-height: 1.5; }
+.popin__non { display: block; margin: 12px auto 0; padding: 8px 12px; min-height: 40px; border: 0; background: none;
+  color: rgba(255, 255, 255, .86); font: inherit; font-size: var(--t-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.popin__non:hover { color: #fff; }
+body.popin-ouverte { overflow: hidden; }
+@media (max-width: 760px) {
+  .popin { align-items: flex-end; padding: 0; }
+  .popin__carte { max-width: none; min-height: min(520px, 86vh); max-height: 92vh; border-radius: 16px 16px 0 0; transform: translateY(100%); }
+  .popin--visible .popin__carte { transform: none; }
+  .popin__corps { padding: var(--e-4) var(--gouttiere) calc(16px + env(safe-area-inset-bottom)); }
+  .popin__titre { font-size: 22px; }
+  .popin__chiffre { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .popin__voile, .popin__carte { transition: none; } }
