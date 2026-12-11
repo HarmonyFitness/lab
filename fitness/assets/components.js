@@ -1775,9 +1775,9 @@ Object.assign(window.HF.vues, (function () {
            y en a, « Sans frais d'inscription » sinon. Toutes les cartes ont
            la ligne, les prix restent alignés. */
         (p.fraisInscription && typeof p.fraisInscription[etat.engagement] === 'number' && p.fraisInscription[etat.engagement] > 0
-          ? '<p class="mention">+ ' + prixTexte(p.fraisInscription[etat.engagement]) +
+          ? '<p class="mention produit__frais">+ ' + prixTexte(p.fraisInscription[etat.engagement]) +
             ' de frais d\'inscription</p>'
-          : '<p class="mention">Sans frais d\'inscription</p>');
+          : '<p class="mention produit__frais produit__frais--sans">Sans frais d\'inscription</p>');
       /* Sans engagement, « Total sans engagement : CHF 119.90 » répétait
          le prix. La ligne dit à la place ce que coûte le même mois avec
          12 mois (Hugo, 2026-12-11) : même hauteur, et l'économie se lit. */

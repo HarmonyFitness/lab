@@ -135,6 +135,7 @@ Une page, deux états, un gabarit. `/tarifs` : aucun club choisi. `/tarifs/[slug
 - **Premium Platinum** est Premium plus les Extras compris. Sa carte dit « Tout ce qui est inclus dans la formule Premium, plus : » puis les Extras, un par ligne. Elle ne se souscrit que depuis un club Premium. Choisie, elle fait passer les Extras compris en « Inclus avec la formule Premium Platinum » et vide ceux déjà ajoutés, en le disant.
 - Une photo d'illustration en tête de carte (champ du produit), sans cadre vide si elle manque.
 - **Frais d'inscription**, sur toutes les cartes formule, sous la ligne d'accès : « + CHF 49.– de frais d'inscription » quand il y en a (Gym sans engagement), « Sans frais d'inscription » sinon (Hugo, 2026-12-11). Lu dans le champ du produit, par engagement.
+- **La couleur va aux informations qui font choisir** (Hugo, 2026-12-11) : « Sans frais d'inscription » et « Passer à 12 mois » dans la couleur de la verticale, en gras, comme les boutons. Les points d'info et les encarts d'information (« Pas disponible depuis … », « Choisissez d'abord votre club ») restent en noir et blanc.
 
 **Règles**
 

@@ -2898,3 +2898,19 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
   .reglage--engagement { width: 15.5rem; }
   .reglage__aide { contain: none; white-space: nowrap; }
 }
+
+/* ================================================================== */
+/* Hiérarchie de la couleur sur Tarifs (Hugo, 2026-12-11 : « sur des    */
+/* infos pas hyper importantes on met de la couleur, alors que sur des  */
+/* infos clés on ne hiérarchise pas »). Le bleu va à ce qui fait vendre */
+/* ou agir : « Sans frais d'inscription », « Passer à 12 mois », les    */
+/* boutons. Les points d'info et les encarts d'information repassent en */
+/* noir et blanc.                                                       */
+/* ================================================================== */
+.infobulle__point { color: var(--ink-muted); }
+.infobulle__point:hover, .infobulle__point:focus-visible { border-color: var(--ink); background: var(--surface-tint); color: var(--ink); }
+p.indispo:has(.lien-texte) { background: var(--surface-tint); border-color: var(--line-bloc); }
+p.indispo:has(.lien-texte)::before { background: var(--ink); }
+p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
+.produit__frais--sans { color: var(--accent-fonce); font-weight: 600; }
+.produit__vers12, .reglage__aide .lien-bouton { color: var(--accent-fonce); font-weight: 600; }
