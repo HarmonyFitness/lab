@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Notre concept : santé, sport et bien-être | Harmony</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
+</head>
+<body>
+
+<div x-data="pageLibre" x-init="init()">
+
+  <!-- Outillage du wireframe, hors maquette -->
+
+  <div x-html="HF.vues.barreGroupe()"></div>
+  <div x-html="HF.vues.entete('', '../', etat)"></div>
+  <main class="conteneur">
+    <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Notre concept'}])"></div>
+    <!-- Page libre (template 6, Annexe A > A.6) : aucune ligne de HTML
+         propre à la page. Le contenu est une liste de blocs, ce que le CMS
+         enregistrera ; la page ne fait que la rendre. -->
+    <div class="pile-sections" x-html="HF.blocs.rendre(blocs, etat, '../')"></div>
+  </main>
+
+  <div x-html="HF.vues.pied('../')"></div>
+
+</div>
+
+<script src="../data/data.js?v=2026-12-11ze"></script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
+<script>
+document.addEventListener('alpine:init', function () {
+  Alpine.data('pageLibre', function () {
+    return {
+      etat: HF.etatInitial(),
+      /* Ce qu'Harmony saisirait dans le CMS. Faits repris de harmony.ch
+         (Signy, 25 ans, 10 clubs) et des données du lab. */
+      blocs: [
+        { type: 'hero', variante: 'contenu', titre: 'Santé, sport et bien-être : le concept Harmony',
+          texte: 'Depuis plus de 25 ans, Harmony ouvre des clubs où l\'on s\'entraîne au calme, accompagné, et où l\'on prend le temps de récupérer.',
+          photo: 'Photo : un club Harmony, ambiance calme en fin de journée',
+          actions: [{ libelle: 'Trouver mon club', href: '../clubs/' }, { libelle: 'Demander une séance d\'essai', href: '../seance-essai/', secondaire: true }] },
+        { type: 'chiffres', items: [{ valeur: '10', libelle: 'clubs à Genève et dans le canton de Vaud' }, { valeur: '300+', libelle: 'cours collectifs par semaine' }, { valeur: '25 ans', libelle: 'de groupe familial et local' }] },
+        { type: 'texte', titre: 'Une histoire née à Signy',
+          paragraphes: ['Harmony a pris sa source à Signy, au-dessus du lac. Le groupe est resté familial et local : chaque club est pensé pour son quartier ou sa commune.',
+            'Notre idée n\'a pas changé : un club doit donner envie de revenir. Des espaces jamais surpeuplés, des coachs présents, et du temps pour souffler après l\'effort.'] },
+        { type: 'colonnes', titre: 'Trois piliers', items: [
+          { titre: 'La santé', texte: 'Un bilan avec un coach, un programme adapté et des physiothérapeutes dans plusieurs clubs.', photo: 'Photo : un coach et un membre pendant un bilan' },
+          { titre: 'Le sport', texte: 'Plateau fitness, cours collectifs, Small Group Training et coaching personnel.', photo: 'Photo : un cours collectif en salle' },
+          { titre: 'Le bien-être', texte: 'Sauna, hammam, jacuzzi et massages pour récupérer, selon les clubs.', photo: 'Photo : un espace bien-être, lumière douce' }] },
+        { type: 'textePhoto', titre: 'Des coachs à vos côtés',
+          texte: 'Nos coachs vous accueillent dès la séance d\'essai. Ils fixent avec vous un objectif réaliste et vous aident à vous y tenir.',
+          puces: ['un bilan sportif complet', 'un programme fait pour vous', 'un suivi au fil de vos progrès'],
+          action: { libelle: 'Découvrir le coaching personnel', href: '../sport/coaching-personnel/' }, photo: 'Photo : une coach corrige un mouvement' },
+        { type: 'etapes', titre: 'Commencer chez Harmony', items: [
+          { titre: 'Choisissez votre club', texte: 'Près de chez vous ou du travail.' },
+          { titre: 'Venez pour une séance d\'essai', texte: 'Un coach vous accueille et vous fait visiter.' },
+          { titre: 'Choisissez votre formule', texte: 'Gym, Essential ou Premium, avec ou sans engagement.' }] },
+        { type: 'cartes', titre: 'Pour aller plus loin', items: [
+          { titre: 'Le sport', texte: 'Plateau, cours collectifs et coaching.', photo: 'Photo plateau musculation', href: '../sport/', lien: 'Voir le sport' },
+          { titre: 'Le bien-être', texte: 'Espaces wellness, massage et physiothérapie.', photo: 'Photo espace wellness', href: '../bien-etre/', lien: 'Voir le bien-être' },
+          { titre: 'Les tarifs', texte: 'Les formules et ce qu\'elles comprennent.', photo: 'Photo accueil du club', href: '../tarifs/', lien: 'Voir les tarifs' }] },
+        { type: 'temoignages', titre: 'Ce qu\'en disent nos membres' },
+        { type: 'liste', source: 'clubs' },
+        { type: 'faq', titre: 'Questions sur Harmony', items: [
+          { q: 'Puis-je aller dans plusieurs clubs ?', r: 'Oui, selon votre formule. Gym donne accès au club Gym, Essential aux clubs Essential et Gym, Premium à tous nos clubs.' },
+          { q: 'Puis-je essayer avant de m\'abonner ?', r: 'Oui, avec une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.' }] },
+        { type: 'appel', titre: 'Envie de voir par vous-même ?', texte: 'Un coach vous accueille et vous fait visiter le club.',
+          action: { libelle: 'Demander une séance d\'essai', href: '../seance-essai/' }, photo: 'Photo : l\'accueil d\'un club Harmony' }
+      ],
+      init: function () {
+        HF.brancher(this.$el, this.etat);
+        HF.brancherSelecteur(this.$el, this.etat);
+      }
+    };
+  });
+});
+</script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
+
+</body>
+</html>

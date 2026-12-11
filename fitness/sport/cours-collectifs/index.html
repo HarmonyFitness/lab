@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cours collectifs fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -16,13 +16,7 @@
   <main class="conteneur">
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../../'},{nom:'Sport',href:'../'},{nom:'Cours collectifs'}])"></div>
 
-    <section data-spec="B.3 &gt; Titres de la branche Sport">
-      <h1>Cours collectifs</h1>
-      <p><strong>Inclus dès la formule Essential</strong></p>
-      <p>Plus de 300 cours par semaine, encadrés par nos coachs : Les Mills, yoga,
-         pilates, cardio, renforcement et, dans nos clubs avec piscine, cours
-         aquatiques. Choisissez par objectif, par intensité ou par club.</p>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Cours collectifs', spec: 'B.3 > Titres de la branche Sport', texte: 'Plus de 300 cours par semaine, encadrés par nos coachs : Les Mills, yoga, pilates, cardio, renforcement et, dans nos clubs avec piscine, cours aquatiques. Choisissez par objectif, par intensité ou par club.', mention: 'Inclus dès la formule Essential.' })"></div>
 
     <section data-spec="B.3 &gt; Sport &gt; Cours collectifs (hub)">
       <h2>Trouver un cours</h2>
@@ -65,17 +59,14 @@
     <div style="margin-top:20px" x-html="HF.vues.catalogueCours(etat, '../../')"></div>
     <div x-html="HF.vues.planningType(etat, '../../')"></div>
 
-    <section>
-      <h2>Ils y vont</h2>
-      <div x-html="HF.vues.temoignages(3)"></div>
-    </section>
+    <div x-html="HF.blocs.temoignages({ titre: 'Ils y vont', spec: 'B.3 > Sport > Cours collectifs (hub)' })"></div>
 
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 &gt; Sport &gt; Cours collectifs (hub)')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -99,6 +90,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 </body>
 </html>

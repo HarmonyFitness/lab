@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Séance d'essai | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -28,38 +28,13 @@
          qu'il ne connaît pas, et une page sans visage ne donne envie à
          personne (Hugo, 2026-09-16). -->
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Séance d\'essai'}])"></div>
-    <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <div class="hero-club">
-        <div>
-          <h1>Venez voir si c'est fait pour vous</h1>
-          <p>Un coach vous accueille, vous accompagne pendant la séance et fait
-             le point avec vous à la fin. Vous choisissez le club et la date,
-             il vous rappelle pour confirmer.</p>
-          <p class="hero-club__actions">
-            <a class="btn" href="#demande">Demander ma séance d'essai</a>
-          </p>
-        </div>
-        <div x-html="HF.vues.blocImage('Photo accueil en club, un coach et un visiteur', 'large')"></div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Venez voir si c\'est fait pour vous', variante: 'contenu', spec: 'B.3 > Tarifs et offres > Séance d\'essai', texte: 'Un coach vous accueille, vous accompagne pendant la séance et fait le point avec vous à la fin. Vous choisissez le club et la date, il vous rappelle pour confirmer.', photo: 'Photo accueil en club, un coach et un visiteur', actions: [{ libelle: 'Demander ma séance d\'essai', href: '#demande' }] })"></div>
 
     <!-- ====================================================== BLOC 2 -->
     <!-- Le déroulé avant le formulaire : on dit ce qu'on propose avant de
          demander des coordonnées, et à plus forte raison quand c'est payant.
          Déroulé donné par le client le 2026-09-16. -->
-    <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Comment ça se passe</h2>
-      <ol class="etapes" style="margin-top:12px">
-        <template x-for="e in deroule" :key="e.titre">
-          <li>
-            <div>
-              <h3 x-text="e.titre"></h3>
-              <p x-text="e.texte"></p>
-            </div>
-          </li>
-        </template>
-      </ol>
-    </section>
+    <div x-html="HF.blocs.etapes({ titre: 'Comment ça se passe', spec: 'B.3 > Tarifs et offres > Séance d\'essai', items: deroule })"></div>
 
     <!-- ====================================================== BLOC 3 -->
     <!-- Les champs sont écrits en clair dans la page, jamais rendus par
@@ -191,27 +166,10 @@
     </section>
 
     <!-- ====================================================== BLOC 4 -->
-    <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Ils ont commencé comme ça</h2>
-      <div style="margin-top:12px" x-html="HF.vues.temoignages(3)"></div>
-    </section>
+    <div x-html="HF.blocs.temoignages({ titre: 'Ils ont commencé comme ça', spec: 'B.3 > Tarifs et offres > Séance d\'essai' })"></div>
 
     <!-- ====================================================== BLOC 5 -->
-    <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
-        <template x-for="r in reassurance" :key="r.titre">
-          <div class="colonne">
-            <h3 x-text="r.titre"></h3>
-            <p x-text="r.texte"></p>
-          </div>
-        </template>
-      </div>
-      <p class="mention" style="margin-top:14px">
-        Envie de voir les formules avant de venir ?
-        <a class="lien-texte" href="../tarifs/">Voir tous nos tarifs</a>
-      </p>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Bon à savoir', spec: 'B.3 > Tarifs et offres > Séance d\'essai', items: reassurance, pied: { texte: 'Envie de voir les formules avant de venir ?', lien: { libelle: 'Voir tous nos tarifs', href: '../tarifs/' } } })"></div>
 
   </main>
 
@@ -224,8 +182,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zc"></script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEssai', function () {
@@ -303,7 +261,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

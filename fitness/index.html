@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Fitness, cours collectifs et bien-être à Genève et Vaud | Harmony</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -96,11 +96,7 @@
     <!-- ====================================================== BLOC 8 -->
     <!-- Preuve sociale : note et avis en placeholder, ce sont des faits.
          Les témoignages sont le composant partagé. -->
-    <section data-spec="B.3 &gt; Accueil &gt; preuve sociale (témoignages)">
-      <h2>Ce qu'en disent nos membres</h2>
-      <div x-html="HF.vues.noteAvis({ phrase: true })"></div>
-      <div x-html="HF.vues.temoignages(3, { portrait: true })"></div>
-    </section>
+    <div x-html="HF.blocs.temoignages({ titre: 'Ce qu\'en disent nos membres', spec: 'B.3 > Accueil > preuve sociale (témoignages)', note: true, portrait: true })"></div>
 
     <!-- ====================================================== BLOC 10 -->
     <!-- L'essai juste après les témoignages (Hugo, 2026-10-28) : on propose
@@ -118,10 +114,10 @@
 
 </div>
 
-<script src="data/data.js?v=2026-12-11zc"></script>
+<script src="data/data.js?v=2026-12-11ze"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="data/google.js?v=2026-12-11zc&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="assets/components.js?v=2026-12-11zc"></script>
+<script>document.write('<script src="data/google.js?v=2026-12-11ze&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageAccueil', function () {
@@ -136,7 +132,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

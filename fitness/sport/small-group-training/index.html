@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -21,34 +21,9 @@
          liste »). Le prix une fois, dans le hero, avec une seule action ;
          le format expliqué (comment ça marche) avant de montrer les
          trainings ; l'essai pour finir. -->
-    <section class="sgt-hero" data-spec="B.3 &gt; Titres de la branche Sport">
-      <div class="hero-club">
-      <div>
-      <h1>Small Group Training : l'entraînement en petit groupe</h1>
-      <p>Un coach pour quelques personnes, en Extra de votre abonnement.</p>
-      <div class="sgt-prix" data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-        <p class="sgt-prix__ligne">
-          <span class="extra__marque">Extra</span>
-          Un seul Extra pour tous les trainings :
-          <strong x-text="prixAn()"></strong> par an, ou <strong x-text="prixMois()"></strong> par mois sans engagement.
-        </p>
-        <p class="mention">S'ajoute à toutes les formules. Compris dans la formule
-          <span x-html="HF.nomProduitHtml(HF.regles.formuleAvecExtras())"></span>.</p>
-        <p><a class="btn" href="../../tarifs/#extras">Ajouter à mon abonnement</a></p>
-      </div>
-      </div>
-      <div x-html="HF.vues.blocImage('Photo : un coach et un petit groupe en séance', 'large')"></div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero(hero())"></div>
 
-    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-      <h2>Comment ça marche</h2>
-      <div class="grille grille--3">
-        <template x-for="b in principe" :key="b.titre">
-          <div class="colonne"><h3 x-text="b.titre"></h3><p x-text="b.texte"></p></div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Comment ça marche', spec: 'B.3 > Sport > Small Group Training (hub)', items: principe })"></div>
 
     <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
       <div x-html="HF.vues.enteteSection('Nos Small Group Training', { intro: sgt().length + ' trainings, tous compris dans le même Extra.' })"></div>
@@ -74,15 +49,11 @@
       <!-- Une carte par training, sans prix : le prix est celui de l'Extra,
            dit une fois plus haut. Les clubs se lisent sur le planning : un
            training apparaît dans les clubs où une séance est programmée. -->
+      <!-- La carte de cours partagée (A.2), sans la marque Extra : le prix
+           de l'Extra est dit une fois, en haut de la page. -->
       <div class="grille grille--cartes">
         <template x-for="co in liste()" :key="co.id">
-          <div class="produit produit--lien">
-            <h3><a :href="HF.lienCours(co, '../../')" x-text="co.nom"></a></h3>
-            <div x-html="HF.vues.attributsCours(co)"></div>
-            <p x-text="co.description"></p>
-            <p class="mention" x-text="'Proposé à : ' + clubsDe(co)"></p>
-            <div x-html="HF.vues.actionCarte('Voir le training')"></div>
-          </div>
+          <div x-html="HF.vues.carteCours(co, '../../', { titre: 'h3', sansExtra: true, texte: co.description, mention: 'Proposé à : ' + clubsDe(co) })"></div>
         </template>
       </div>
     </section>
@@ -92,13 +63,24 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
+      /* Hero du bloc A.6, le prix de l'Extra dans son corps : la ligne
+         « Extra » est un composant (marque + prix lus dans les données). */
+      hero: function () {
+        return { titre: "Small Group Training : l'entraînement en petit groupe", variante: 'contenu',
+          spec: 'B.3 > Titres de la branche Sport', photo: 'Photo : un coach et un petit groupe en séance',
+          texte: 'Un coach pour quelques personnes, en Extra de votre abonnement.',
+          corps: '<div class="sgt-prix"><p class="sgt-prix__ligne"><span class="extra__marque">Extra</span> Un seul Extra pour tous les trainings : <strong>' +
+            this.prixAn() + '</strong> par an, ou <strong>' + this.prixMois() + '</strong> par mois sans engagement.</p>' +
+            '<p class="mention">S\'ajoute à toutes les formules. Compris dans la formule ' + HF.nomProduitHtml(HF.regles.formuleAvecExtras()) + '.</p></div>',
+          actions: [{ libelle: 'Ajouter à mon abonnement', href: '../../tarifs/#extras' }] };
+      },
       principe: [
         { titre: 'Un coach', texte: 'Il prépare chaque séance, corrige vos mouvements et adapte les charges à votre niveau.' },
         { titre: 'Quelques personnes', texte: 'Un petit groupe : le coach a le temps de s\'occuper de chacun, et le groupe vous motive.' },
@@ -119,6 +101,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 </body>
 </html>

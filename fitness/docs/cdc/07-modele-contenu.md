@@ -53,7 +53,7 @@ Structure classique de billet éditorial. Une collection unique dans le CMS avec
 
 Le template « wildcard » pour toutes les pages singulières : home, hub, page concept, page corpo, pages « Notre école », « L'academy », « Notre concept », etc.
 
-Fonctionne comme un empilement libre de blocs modulaires. La bibliothèque de blocs disponible sera définie en phase de conception avec le UI/UX designer et le développeur.
+Fonctionne comme un empilement libre de blocs modulaires, pris dans la bibliothèque fermée de l'Annexe A (A.6) : Hero, Texte, Texte et photo, Colonnes, Étapes, Chiffres clés, Cartes, Témoignages, Galerie, FAQ, Appel à l'action, Liste dynamique. La page enregistre une liste de blocs et leurs champs ; elle n'a aucune mise en forme propre. Exemple : https://lab.harmony.ch/fitness/notre-concept/ (2026-12-11).
 
 ### Micro-templates utilitaires
 

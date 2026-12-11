@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Coach sportif à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -17,49 +17,11 @@
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../../'},{nom:'Sport',href:'../'},{nom:'Coaching personnel'}])"></div>
 
     <!-- ================================================== BLOC 1 -->
-    <section data-spec="B.3 &gt; Page Coaching personnel &gt; 1">
-      <div class="hero-club">
-        <div>
-          <h1>Coaching personnel : un coach et un programme pour vous</h1>
-          <!-- Le sous-titre de B.3 énumérait les formules. Une énumération
-               devient fausse le jour où une formule s'ajoute, et c'est
-               arrivé : elle disait « Essential et Premium » quand Premium
-               Platinum est née. La formule de départ se déduit des données
-               (Q48). -->
-          <p><span x-html="HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' })"></span>,
-             un suivi dans une application.</p>
-          <div class="hero-club__actions">
-            <a class="btn" href="../../tarifs/">Voir les formules</a>
-            <a class="btn btn--secondaire" href="../../seance-essai/">Demander une séance d'essai</a>
-          </div>
-        </div>
-        <div x-html="HF.vues.blocImage('Photo séance de coaching', 'large')"></div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero(hero)"></div>
 
     <!-- ================================================== BLOC 2 -->
-    <section data-spec="B.3 &gt; Page Coaching personnel &gt; 2">
-      <h2>Comment ça marche</h2>
-      <div class="grille grille--3">
-        <template x-for="e in etapes" :key="e.titre">
-          <div class="colonne"><h3 x-text="e.titre"></h3><p x-text="e.texte"></p></div>
-        </template>
-      </div>
-      <!-- Deux colonnes à lire, pas un bloc gris (revue de cohérence du
-           2026-12-11 : le bloc est réservé à ce qu'on clique). -->
-      <div class="grille grille--2" style="margin-top:32px">
-        <div class="colonne">
-          <h3>Ce qui est inclus</h3>
-          <p x-text="HF.regles.seancesCoachingTexte() + '.'"></p>
-          <p class="mention">Pas de séances de coaching incluses dans la formule Gym.</p>
-        </div>
-        <div class="colonne">
-          <h3>Envie de plus</h3>
-          <p>Séances supplémentaires en <span class="extra__marque">Extra</span>,
-             sur demande en club. Elles ne se vendent pas en ligne.</p>
-        </div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.etapes({ titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: etapes })"></div>
+    <div x-html="HF.blocs.colonnes({ spec: 'B.3 > Page Coaching personnel > 2', items: inclus() })"></div>
 
     <!-- ================================================== BLOC 3 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 3">
@@ -88,18 +50,7 @@
          premier rendez-vous. Pas de captures en série ni de boutons des
          magasins d'applications : un texte à gauche, une illustration à
          droite. -->
-    <section class="texte-photo" data-spec="B.3 &gt; Page Coaching personnel &gt; 4">
-      <div class="texte-photo__texte">
-        <h2>Un suivi dans une application</h2>
-        <p>Votre coach vous installe l'application au premier rendez-vous. Vous y retrouvez :</p>
-        <ul class="puces">
-          <li>votre programme, séance par séance ;</li>
-          <li>les exercices expliqués en vidéo ;</li>
-          <li>vos progrès, d'une séance à l'autre.</li>
-        </ul>
-      </div>
-      <div class="texte-photo__photo" x-html="HF.vues.blocImage('Illustration : l\'application de suivi sur un téléphone', 'paysage')"></div>
-    </section>
+    <div x-html="HF.blocs.textePhoto({ titre: 'Un suivi dans une application', spec: 'B.3 > Page Coaching personnel > 4', texte: 'Votre coach vous installe l\'application au premier rendez-vous. Vous y retrouvez :', puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos progrès, d\'une séance à l\'autre.'], photo: 'Illustration : l\'application de suivi sur un téléphone' })"></div>
 
     <!-- ================================================== BLOC 5 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 5">
@@ -129,30 +80,33 @@
     </section>
 
     <!-- ================================================== BLOC 6 -->
-    <section data-spec="B.3 &gt; Page Coaching personnel &gt; 6">
-      <h2>Leurs résultats</h2>
-      <div x-html="HF.vues.temoignages(3)"></div>
-      <p class="mention">Accord écrit du membre avant publication.</p>
-    </section>
+    <div x-html="HF.blocs.temoignages({ titre: 'Leurs résultats', spec: 'B.3 > Page Coaching personnel > 6', mention: 'Accord écrit du membre avant publication.' })"></div>
 
     <!-- ================================================== BLOC 7 -->
-    <section data-spec="B.3 &gt; Page Coaching personnel &gt; 7">
-      <h2>Questions sur le coaching</h2>
-      <div x-html="HF.vues.faq(faqCoaching, etat)"></div>
-    </section>
+    <div x-html="HF.blocs.faq({ titre: 'Questions sur le coaching', spec: 'B.3 > Page Coaching personnel > 7', items: faqCoaching }, etat)"></div>
 
     <!-- ================================================== BLOC 8 -->
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Page Coaching personnel > 8')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
+      hero: { titre: 'Coaching personnel : un coach et un programme pour vous', variante: 'contenu',
+        spec: 'B.3 > Page Coaching personnel > 1', photo: 'Photo séance de coaching',
+        corps: '<p>' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + ', un suivi dans une application.</p>',
+        actions: [{ libelle: 'Voir les formules', href: '../../tarifs/' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] },
+      inclus: function () {
+        return [
+          { titre: 'Ce qui est inclus', texte: HF.regles.seancesCoachingTexte() + '.', mention: 'Pas de séances de coaching incluses dans la formule Gym.' },
+          { titre: 'Envie de plus', texte: 'Des séances supplémentaires en Extra, sur demande en club. Elles ne se vendent pas en ligne.' }
+        ];
+      },
       filtreClub: '',
       filtreBadge: '',
       etapes: [
@@ -189,6 +143,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Massage et physiothérapie dans nos clubs | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -26,94 +26,26 @@
       {nom:'Accueil',href:'../../'},{nom:'Bien-être',href:'../'},{nom:'Massage et physiothérapie'}])"></div>
 
     <!-- ====================================================== BLOC 1 -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie">
-      <div class="hero-club">
-        <div>
-          <h1>Massage et physiothérapie</h1>
-          <p>Récupérer après l'effort, soulager une douleur, retrouver de la
-             mobilité : des praticiens vous reçoivent dans nos clubs, sur
-             rendez-vous.</p>
-        </div>
-        <!-- Pas de bandeau photo ici (Hugo, 2026-12-11) : la section qui
-             suit s'ouvre déjà sur des photos, un bandeau en plus en faisait
-             trop. Le bandeau n'a de sens que sur une page qui en manque. -->
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Massage et physiothérapie', spec: 'B.3 > Bien-être > Massage & physiothérapie', texte: 'Récupérer après l\'effort, soulager une douleur, retrouver de la mobilité : des praticiens vous reçoivent dans nos clubs, sur rendez-vous.' })"></div>
 
     <!-- ====================================================== BLOC 2 -->
     <!-- Un bloc par soin : ce que c'est, où, avec qui, comment réserver.
          Le massage a un praticien et un lien OneDoc ; « Réserver » sort vers
          sa fiche. -->
-    <section id="massage" data-spec="B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie">
-      <div class="bloc bloc--couche soin">
-        <div x-html="HF.vues.blocImage('Photo massage', 'large')"></div>
-        <div class="bloc--couche__texte">
-          <h2 class="titre-section">Massage</h2>
-          <p>Pour relâcher les tensions après une séance intense et limiter
-             les courbatures, ou simplement pour souffler.</p>
-          <div class="tags">
-            <template x-for="t in soin('massage').types" :key="t"><span class="tag" x-text="t"></span></template>
-          </div>
-          <dl class="soin__infos">
-            <div><dt>Où</dt><dd x-html="liensClubs('massage')"></dd></div>
-            <div><dt>Avec</dt><dd x-text="soin('massage').praticien"></dd></div>
-            <div><dt>Remboursement</dt><dd x-text="soin('massage').remboursement"></dd></div>
-            <div><dt>Tarifs</dt><dd>[Durées et tarifs]</dd></div>
-          </dl>
-          <p class="bloc__action">
-            <a class="btn" :href="soin('massage').reservation.url" target="_blank" rel="noopener"
-               x-text="'Réserver sur ' + soin('massage').reservation.outil"></a>
-          </p>
-          <p class="mention" x-text="'La réservation se fait sur ' + soin('massage').reservation.outil + ', chez le masseur.'"></p>
-        </div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.textePhoto(massage())"></div>
 
     <!-- ====================================================== BLOC 3 -->
     <!-- Physio : le site actuel n'a aucun lien de rendez-vous (son bouton
          mène à l'abonnement fitness). On ne le reprend pas : la façon de
          réserver reste en emplacement (Q56). -->
-    <section id="physiotherapie" data-spec="B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie">
-      <div class="bloc bloc--couche soin">
-        <div x-html="HF.vues.blocImage('Photo physiothérapie', 'large')"></div>
-        <div class="bloc--couche__texte">
-          <h2 class="titre-section">Physiothérapie</h2>
-          <p>Soulager une douleur, retrouver de la mobilité, se rééduquer après
-             une blessure ou une opération, prévenir les blessures : des
-             physiothérapeutes de l'Hôpital de la Tour vous suivent dans nos
-             clubs.</p>
-          <div class="soin__partenaire" x-html="HF.vues.blocImage('Logo Hôpital de la Tour')"></div>
-          <dl class="soin__infos">
-            <div><dt>Où</dt><dd x-html="liensClubs('physiotherapie')"></dd></div>
-            <div><dt>Avec</dt><dd x-text="soin('physiotherapie').praticien"></dd></div>
-            <div><dt>Rendez-vous</dt><dd>[Comment prendre rendez-vous]</dd></div>
-            <div><dt>Tarifs</dt><dd>[Tarifs et remboursement]</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.textePhoto(physio())"></div>
 
     <!-- ====================================================== BLOC 4 -->
     <!-- Conseils repris du site actuel. « Élimination des toxines » n'est
          pas repris : affirmation santé fragile, à côté d'un partenaire
          hospitalier. -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
-        <template x-for="r in pratique" :key="r.titre">
-          <div class="colonne">
-            <h3 x-text="r.titre"></h3>
-            <p x-text="r.texte"></p>
-          </div>
-        </template>
-      </div>
-      <p style="margin-top:14px">
-        <a class="btn btn--tertiaire" href="../espaces/">Voir aussi les espaces wellness</a>
-      </p>
-    </section>
-
-    <div style="margin-top:44px"
-         x-html="HF.vues.ctaEssai('../../', 'B.3 &gt; Bien-être &gt; Massage &amp; physiothérapie')"></div>
+    <div x-html="HF.blocs.colonnes({ titre: 'Bon à savoir', spec: 'B.3 > Bien-être > Massage & physiothérapie', items: pratique, pied: { lien: { libelle: 'Voir aussi les espaces wellness', href: '../espaces/' } } })"></div>
+    <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Bien-être > Massage & physiothérapie')"></div>
 
   </main>
 
@@ -121,13 +53,37 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageSoins', function () {
     return {
       etat: HF.etatInitial(),
+      /* Deux blocs Texte et photo (A.6), photo à gauche. Le corps est la
+         fiche du soin (dl), lue dans les données. */
+      infosSoin: function (id, lignes) {
+        return '<dl class="soin__infos">' + lignes.map(function (l) {
+          return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>';
+      },
+      massage: function () {
+        var s = this.soin('massage');
+        return { id: 'massage', titre: 'Massage', cote: 'gauche', photo: 'Photo massage', spec: 'B.3 > Bien-être > Massage & physiothérapie',
+          texte: 'Pour relâcher les tensions après une séance intense et limiter les courbatures, ou simplement pour souffler.',
+          corps: '<div class="tags">' + s.types.map(function (t) { return '<span class="tag">' + HF.esc(t) + '</span>'; }).join('') + '</div>' +
+            this.infosSoin('massage', [['Où', this.liensClubs('massage')], ['Avec', HF.esc(s.praticien)],
+              ['Remboursement', HF.esc(s.remboursement)], ['Tarifs', '[Durées et tarifs]']]),
+          action: { libelle: 'Réserver sur ' + s.reservation.outil, href: s.reservation.url, principal: true, externe: true },
+          mention: 'La réservation se fait sur ' + s.reservation.outil + ', chez le masseur.' };
+      },
+      physio: function () {
+        var s = this.soin('physiotherapie');
+        return { id: 'physiotherapie', titre: 'Physiothérapie', cote: 'gauche', photo: 'Photo physiothérapie', spec: 'B.3 > Bien-être > Massage & physiothérapie',
+          texte: 'Soulager une douleur, retrouver de la mobilité, se rééduquer après une blessure ou une opération, prévenir les blessures : des physiothérapeutes de l\'Hôpital de la Tour vous suivent dans nos clubs.',
+          corps: '<div class="soin__partenaire">' + HF.vues.blocImage('Logo Hôpital de la Tour') + '</div>' +
+            this.infosSoin('physiotherapie', [['Où', this.liensClubs('physiotherapie')], ['Avec', HF.esc(s.praticien)],
+              ['Rendez-vous', '[Comment prendre rendez-vous]'], ['Tarifs', '[Tarifs et remboursement]']]) };
+      },
       pratique: [
         { titre: 'Avant la physio',
           texte: 'Portez une tenue souple. Apportez vos documents médicaux : radios, IRM, prescriptions.' },
@@ -156,7 +112,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

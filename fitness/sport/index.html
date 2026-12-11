@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Musculation, cours collectifs et coaching | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -19,19 +19,7 @@
          pages Sport (texte puis bandeau photo), mêmes cartes que les façons
          de s'entraîner de l'accueil, planning annoncé par un en-tête de
          section plutôt qu'un bouton bleu isolé. -->
-    <section data-spec="B.3 &gt; Titres de la branche Sport">
-      <div class="hero-club">
-        <div>
-          <h1>Le sport chez Harmony</h1>
-          <p>Musculation, cardio, cours collectifs et coaching : tout pour vous entraîner
-             à votre rythme, dans des clubs calmes et jamais surpeuplés, à Genève et
-             dans le canton de Vaud.</p>
-        </div>
-        <!-- Pas de bandeau photo ici (Hugo, 2026-12-11) : la section qui
-             suit s'ouvre déjà sur des photos, un bandeau en plus en faisait
-             trop. Le bandeau n'a de sens que sur une page qui en manque. -->
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Le sport chez Harmony', spec: 'B.3 > Titres de la branche Sport', texte: 'Musculation, cardio, cours collectifs et coaching : tout pour vous entraîner à votre rythme, dans des clubs calmes et jamais surpeuplés, à Genève et dans le canton de Vaud.' })"></div>
     <section data-spec="B.3 &gt; Sport &gt; Sport (hub)">
       <div x-html="HF.vues.cartesPiliers('../')"></div>
     </section>
@@ -43,8 +31,8 @@
 
   <div x-html="HF.vues.pied('../')"></div>
 </div>
-<script src="../data/data.js?v=2026-12-11zc"></script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -57,6 +45,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 </body>
 </html>

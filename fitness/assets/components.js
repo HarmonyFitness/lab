@@ -1235,10 +1235,7 @@ window.HF.vues = (function () {
          déduisent des données ; ceux qu'on n'a pas restent en placeholder,
          une note ne s'invente pas. */
       (opt.preuves && opt.preuves.length
-        ? '<ul class="preuves">' + opt.preuves.map(function (pv) {
-            return '<li><span class="preuves__valeur">' + esc(pv.valeur) + '</span>' +
-              '<span class="preuves__libelle">' + esc(pv.libelle) + '</span></li>';
-          }).join('') + '</ul>'
+        ? H.blocs.chiffresListe(opt.preuves)
         : '') +
       '</div></section>';
   }
@@ -2914,14 +2911,11 @@ Object.assign(window.HF.vues, (function () {
      photo en tête, titre, texte, ligne d'inclusion, carte cliquable avec
      son bouton. Le hub n'avait pas le même dessin pour la même idée. */
   function cartesPiliers(base) {
-    return '<div class="grille grille--cartes defile-mobile defile-mobile--egal piliers">' +
-      piliersSport((base || '') + 'sport/').map(function (x) {
-        return '<div class="produit produit--lien">' +
-          '<div class="produit__photo">' + V.blocImage(x.photo, 'large') + '</div>' +
-          '<h2 class="titre-carte"><a href="' + x.href + '">' + esc(x.titre) + '</a></h2>' +
-          '<p>' + esc(x.texte) + '</p><p class="mention">' + x.inclus + '</p>' +
-          V.actionCarte(x.lien) + '</div>';
-      }).join('') + '</div>';
+    /* Bloc Cartes de la bibliothèque (A.6), titres en h2 : la section
+       du hub n'a pas d'autre titre. */
+    return H.blocs.cartesListe(piliersSport((base || '') + 'sport/').map(function (x) {
+      return { titre: x.titre, texte: x.texte, photo: x.photo, href: x.href, lien: x.lien, corps: '<p class="mention">' + x.inclus + '</p>' };
+    }), 'h2');
   }
 
   /* Fusionné avec le manifeste le 2026-10-28 (Hugo) : les trois
@@ -3016,14 +3010,13 @@ Object.assign(window.HF.vues, (function () {
     /* Bandeau au bleu d'action, photo à droite sur ordinateur (2026-11-30) :
        le moment de conversion de la page, et la seule photo qui montre
        l'accueil en club. Masquée sur mobile, le bandeau reste court. */
-    return '<section class="cta-essai" data-spec="' +
-      esc(spec || 'B.3 > Page Tarifs > Trame > 6') + '"><div class="cta-essai__texte">' +
-      '<h2>Envie d\'essayer avant de vous décider ?</h2>' +
-      '<p>Laissez-nous vos coordonnées, le ' + H.lieu() + ' vous rappelle pour fixer votre séance d\'essai.</p>' +
-      '<a class="btn" href="' + (base || '') + 'seance-essai/' +
-      (idClub ? '?club=' + encodeURIComponent(idClub) + '&amp;source=page-club' : '') +
-      '">Demander une séance d\'essai</a></div>' +
-      '<div class="cta-essai__photo">' + V.blocImage('Photo : un coach accueille un nouveau membre à l\'accueil du ' + H.lieu(), 'large') + '</div></section>';
+    /* Le bloc Appel à l'action de la bibliothèque (A.6), rempli pour l'essai. */
+    return H.blocs.appel({ spec: spec || 'B.3 > Page Tarifs > Trame > 6',
+      titre: 'Envie d\'essayer avant de vous décider ?',
+      texte: 'Laissez-nous vos coordonnées, le ' + H.lieu() + ' vous rappelle pour fixer votre séance d\'essai.',
+      action: { libelle: 'Demander une séance d\'essai', href: (base || '') + 'seance-essai/' +
+        (idClub ? '?club=' + encodeURIComponent(idClub) + '&source=page-club' : '') },
+      photo: 'Photo : un coach accueille un nouveau membre à l\'accueil du ' + H.lieu() });
   }
 
   /* Galerie de la page club en stories, à la façon d'Instagram (Hugo,
@@ -4344,7 +4337,10 @@ Object.assign(window.HF.vues, (function () {
        phrase, parce que c'est un autre produit. Extra dans certains clubs
        seulement : une phrase, sans liseré ni marqueur, sinon on ferait fuir
        d'un cours qui est inclus presque partout. */
-    var forme = R.formeExtra(co.id, { club: o.club, categorie: o.categorie });
+    /* o.sansExtra : sur la page Small Group Training, tout est Extra et le
+       prix est dit une fois en haut ; la carte ne le répète pas. o.texte et
+       o.mention : la description et une ligne (clubs), même carte. */
+    var forme = o.sansExtra ? null : R.formeExtra(co.id, { club: o.club, categorie: o.categorie });
     return '<div class="produit produit--lien' +
       (forme === 'toujours' ? ' produit--extra' : '') + '">' +
       (o.photo ? '<div class="produit__photo">' + V.blocImage('Photo cours ' + co.nom, 'large') + '</div>' : '') +
@@ -4363,9 +4359,10 @@ Object.assign(window.HF.vues, (function () {
          pages de famille se trouvent, depuis chaque cours qui en fait
          partie, et non par une liste qui se ferait passer pour l'inventaire
          des disciplines (Hugo, 2026-09-16, Q46). */
+      (o.texte ? '<p>' + esc(o.texte) + '</p>' : '') + (o.mention ? '<p class="mention">' + esc(o.mention) + '</p>' : '') +
       (fam ? '<p class="mention">Famille <a class="lien-texte" href="' +
         H.lienFamille(fam, base) + '">' + esc(fam.nom) + '</a></p>' : '') +
-      V.actionCarte(forme === 'toujours' ? 'Voir le training' : 'Voir le cours') +
+      V.actionCarte(forme === 'toujours' || co.type === 'sgt' || o.sansExtra ? 'Voir le training' : 'Voir le cours') +
       '</div>';
   }
 
@@ -5133,4 +5130,190 @@ window.HF.defiler = function (bouton, sens) {
     return { q: RB.faq.q, r: RB.faq.r.replace('{min}', prixTexte(RB.min)).replace('{max}', prixTexte(RB.max)),
       etapes: RB.faq.etapes, id: 'faq-remboursement' };
   };
+})();
+
+/* ------------------------------------------------------------------ */
+/* Bibliothèque de blocs (Annexe A > A.6, Hugo, 2026-12-11)             */
+/*                                                                      */
+/* Une liste fermée de blocs, une fonction par bloc. Les pages du lab,  */
+/* la page /components/ et la page libre (template 6) appellent ces     */
+/* mêmes fonctions : un bloc FAQ, une colonne ou un hero ne peut pas    */
+/* exister en deux dessins. Pas de style en ligne dans les pages, pas   */
+/* de variante hors de celles listées ici. Un besoin nouveau = un champ */
+/* ou une variante ajoutée ici, documentée dans l'annexe A, jamais un   */
+/* morceau de HTML écrit dans une page.                                 */
+/*                                                                      */
+/* Champs communs à tous les blocs (section) : titre, intro, action     */
+/* { libelle, href } à droite du titre, mention (une ligne en pied),    */
+/* id (ancre), spec (data-spec).                                        */
+/* ------------------------------------------------------------------ */
+window.HF.blocs = (function () {
+  'use strict';
+  var H = window.HF, V = H.vues;
+  /* Typographie française : espace insécable avant « : ; ? ! » et dans les
+     guillemets, pour qu'un titre ne commence jamais une ligne par « : ». */
+  var esc = function (t) {
+    return H.esc(t).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  };
+
+  var CATALOGUE = [
+    { type: 'hero', nom: 'Hero', champs: 'titre, texte, mention, actions (2 au plus), photo, variante (outil, contenu, lieu)', role: "Haut de page : H1, une phrase, une ou deux actions. Variantes outil (texte seul), contenu (bandeau photo sous le texte), lieu (photo à droite). La variante immersive reste réservée à l'accueil et aux landings." },
+    { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (1 à 3), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
+    { type: 'textePhoto', nom: 'Texte et photo', champs: 'titre, texte, puces, action, mention, photo, cote (droite, gauche)', role: 'Titre, texte, puces et une action à gauche, une photo à droite (ou l\'inverse).' },
+    { type: 'colonnes', nom: 'Colonnes', champs: 'titre, intro, action, items (2 à 6 : titre, texte, photo, mention, lien du titre), nb (2, 3 ou 4), pied', role: 'Deux à quatre contenus de même rang à lire, avec ou sans photo. Pas cliquables : pour des liens, voir Cartes.' },
+    { type: 'etapes', nom: 'Étapes', champs: 'titre, intro, items (3 à 6 : titre, texte)', role: 'Une suite numérotée, dans l\'ordre où les choses se passent. Seulement pour une vraie séquence.' },
+    { type: 'chiffres', nom: 'Chiffres clés', champs: 'titre, items (2 à 4 : valeur, libellé)', role: 'Deux à quatre valeurs avec leur libellé.' },
+    { type: 'cartes', nom: 'Cartes', champs: 'titre, intro, action, items (2 à 4 : titre, texte, photo, lien, libellé du bouton)', role: 'Des liens vers d\'autres pages : photo, titre, phrase, bouton. Toute la carte est cliquable.' },
+    { type: 'temoignages', nom: 'Témoignages', champs: 'titre, nombre, note (note Google au-dessus), portrait (variante accueil), avisDe (les avis Google d\'un lieu)', role: 'Des avis de membres, publiés avec leur accord écrit.' },
+    { type: 'galerie', nom: 'Galerie', champs: 'titre, médias (photos et vidéos verticales)', role: 'Photos et vidéos en stories verticales, avec visionneuse.' },
+    { type: 'faq', nom: 'FAQ', champs: 'titre, items (question, réponse), id', role: 'Questions en accordéon, une ouverte à la fois.' },
+    { type: 'appel', nom: 'Appel à l\'action', champs: 'titre, texte, action, photo', role: 'Le bandeau anthracite de fin de page. Un seul par page.' },
+    { type: 'liste', nom: 'Liste dynamique', champs: 'titre de la source, source (formules, cours, clubs, actualites), nombre', role: 'Formules, cours, clubs ou actualités, lus dans les données. Sources : formules, cours, clubs, actualites.' }
+  ];
+
+  function lien(a, classe) {
+    return '<a class="btn' + (classe ? ' ' + classe : '') + '" href="' + esc(a.href) + '"' +
+      (a.externe ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.libelle) + '</a>';
+  }
+  function section(type, c, corps) {
+    c = c || {};
+    return '<section class="bloc-' + type + '" data-bloc="' + type + '"' + (c.id ? ' id="' + esc(c.id) + '"' : '') +
+      ' data-spec="' + esc(c.spec || 'Annexe A > A.6 > ' + nomDe(type)) + '">' +
+      (c.titre ? V.enteteSection(esc(c.titre), { intro: c.intro ? esc(c.intro) : '', action: c.action }) : '') +
+      corps +
+      (c.mention ? '<p class="mention bloc__pied">' + esc(c.mention) + '</p>' : '') +
+      (c.pied ? '<p class="bloc__pied">' + (c.pied.texte ? esc(c.pied.texte) + ' ' : '') +
+        (c.pied.lien ? '<a class="btn btn--tertiaire" href="' + esc(c.pied.lien.href) + '">' + esc(c.pied.lien.libelle) + '</a>' : '') + '</p>' : '') +
+      '</section>';
+  }
+  function nomDe(type) { return (CATALOGUE.filter(function (b) { return b.type === type; })[0] || { nom: type }).nom; }
+  function paragraphes(t) { return [].concat(t || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+
+  /* Hero. c.texte : une phrase (texte brut) ; c.mention : une ligne
+     discrète sous la phrase ; c.corps : HTML déjà rendu
+     par un composant (badge, note, prix), jamais du texte libre ;
+     c.actions : [{ libelle, href, secondaire, mention }]. */
+  function hero(c) {
+    var v = c.variante || 'outil';
+    var actions = (c.actions || []);
+    var acts = actions.length ? '<div class="hero-club__actions">' + actions.map(function (a) {
+      var b = lien(a, a.secondaire ? 'btn--secondaire' : '');
+      return a.mention ? '<div class="hero-club__abonner">' + b + '<span class="mention">' + a.mention + '</span></div>' : b;
+    }).join('') + '</div>' : '';
+    var texte = '<h1>' + esc(c.titre) + '</h1>' + (c.texte ? '<p>' + esc(c.texte) + '</p>' : '') + (c.corps || '') +
+      (c.mention ? '<p class="mention">' + esc(c.mention) + '</p>' : '') + acts;
+    var spec = ' data-bloc="hero" data-spec="' + esc(c.spec || 'Annexe A > A.6 > Hero') + '"';
+    if (v === 'outil' || !c.photo) return '<section class="bloc-hero bloc-hero--outil"' + spec + '><div class="hero-club"><div>' + texte + '</div></div></section>';
+    return '<section class="bloc-hero bloc-hero--' + v + '"' + spec + '><div class="hero-club' + (v === 'lieu' ? ' hero-club--photo-cote' : '') + '">' +
+      '<div>' + texte + '</div>' +
+      '<div' + (v === 'lieu' ? ' class="hero-club__media"' : '') + '>' + V.blocImage(c.photo, 'large') + '</div></div></section>';
+  }
+
+  function texte(c) {
+    return section('texte', Object.assign({}, c, { titre: null, action: null }),
+      (c.titre ? '<h2>' + esc(c.titre) + '</h2>' : '') + '<div class="bloc-texte__corps">' + paragraphes(c.paragraphes) + '</div>' +
+      (c.action ? '<p>' + lien(c.action, 'btn--secondaire') + '</p>' : ''));
+  }
+
+  function textePhoto(c) {
+    return '<section class="texte-photo' + (c.cote === 'gauche' ? ' texte-photo--gauche' : '') + '" data-bloc="textePhoto"' +
+      (c.id ? ' id="' + esc(c.id) + '"' : '') + ' data-spec="' + esc(c.spec || 'Annexe A > A.6 > Texte et photo') + '">' +
+      '<div class="texte-photo__texte"><h2>' + esc(c.titre) + '</h2>' + paragraphes(c.texte) +
+      (c.puces && c.puces.length ? '<ul class="puces">' + c.puces.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      (c.corps || '') +
+      (c.action ? '<p class="bloc__action">' + lien(c.action, c.action.principal ? '' : 'btn--secondaire') + '</p>' : '') +
+      (c.mention ? '<p class="mention">' + esc(c.mention) + '</p>' : '') + '</div>' +
+      '<div class="texte-photo__photo">' + V.blocImage(c.photo, 'paysage') + '</div></section>';
+  }
+
+  /* Colonnes. items : [{ titre, texte, photo, mention, corps, href }].
+     href : le titre devient un lien (la colonne ne l'est pas). corps =
+     HTML d'un composant (ligne d'inclusion, prix), pas du texte libre. */
+  function colonnesListe(items, nb) {
+    /* 2 ou 3 par ligne selon le nombre ; 4 contenus se rangent en 2 x 2. */
+    nb = nb || (items.length === 4 ? 2 : Math.min(Math.max(items.length, 2), 3));
+    return '<div class="grille grille--' + nb + '">' + items.map(function (it) {
+      return '<div class="colonne' + (it.photo ? ' colonne--photo' : '') + '">' +
+        (it.photo ? '<div>' + V.blocImage(it.photo, 'large') + '</div>' : '') +
+        '<h3>' + (it.href ? '<a href="' + esc(it.href) + '">' + esc(it.titre) + '</a>' : esc(it.titre)) + '</h3>' +
+        paragraphes(it.texte) + (it.corps || '') +
+        (it.mention ? '<p class="mention">' + esc(it.mention) + '</p>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function colonnes(c) { return section('colonnes', c, colonnesListe(c.items || [], c.nb)); }
+
+  function etapes(c) {
+    return section('etapes', c, '<ol class="etapes">' + (c.items || []).map(function (e) {
+      return '<li><div><h3>' + esc(e.titre) + '</h3>' + paragraphes(e.texte) + '</div></li>';
+    }).join('') + '</ol>');
+  }
+
+  function chiffresListe(items, surPhoto) {
+    return '<ul class="preuves' + (surPhoto ? ' preuves--photo' : '') + '">' + (items || []).map(function (pv) {
+      return '<li><span class="preuves__valeur">' + esc(pv.valeur) + '</span>' +
+        '<span class="preuves__libelle">' + esc(pv.libelle) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function chiffres(c) { return section('chiffres', c, chiffresListe(c.items)); }
+
+  /* Cartes : items [{ titre, texte, photo, href, lien, mention, corps }]. */
+  function cartesListe(items, titre) {
+    var h = titre || 'h3';
+    /* Autant de cartes par ligne que de cartes, quatre au plus. */
+    var n = Math.min(Math.max(items.length, 2), 4);
+    return '<div class="grille grille--cartes defile-mobile defile-mobile--egal piliers piliers--' + n + '">' + items.map(function (x) {
+      return '<div class="produit produit--lien">' +
+        '<div class="produit__photo">' + V.blocImage(x.photo, 'large') + '</div>' +
+        '<' + h + ' class="titre-carte"><a href="' + esc(x.href) + '">' + esc(x.titre) + '</a></' + h + '>' +
+        '<p>' + esc(x.texte) + '</p>' + (x.corps || '') + (x.mention ? '<p class="mention">' + esc(x.mention) + '</p>' : '') +
+        V.actionCarte(x.lien || 'Voir la page') + '</div>';
+    }).join('') + '</div>';
+  }
+  function cartes(c) { return section('cartes', c, cartesListe(c.items || [])); }
+
+  /* note : la note Google du site au-dessus des avis (accueil).
+     avisDe : un lieu ; ses avis Google remplacent les témoignages. */
+  function temoignages(c) {
+    return section('temoignages', c, c.avisDe ? V.avisGoogle(c.avisDe) :
+      (c.note ? V.noteAvis({ phrase: true }) : '') + V.temoignages(c.nombre || 3, { portrait: c.portrait }));
+  }
+  function galerie(c, etat) { return section('galerie', c, V.storiesClub(c.lieu || { label: c.label || '' }, etat || {}, c.medias)); }
+  function faq(c, etat) { return section('faq', c, V.faq(c.items || [], etat || {})); }
+
+  /* Appel à l'action : le bandeau de fin de page. Sans champs, c'est
+     l'appel à la séance d'essai (V.ctaEssai). */
+  function appel(c) {
+    return '<section class="cta-essai" data-bloc="appel" data-spec="' + esc(c.spec || 'Annexe A > A.6 > Appel à l\'action') + '">' +
+      '<div class="cta-essai__texte"><h2>' + esc(c.titre) + '</h2>' + (c.texte ? '<p>' + esc(c.texte) + '</p>' : '') +
+      lien(c.action) + '</div>' +
+      '<div class="cta-essai__photo">' + V.blocImage(c.photo || 'Photo d\'ambiance en club', 'large') + '</div></section>';
+  }
+
+  function liste(c, etat, base) {
+    var b = base || '';
+    switch (c.source) {
+      case 'formules': return V.teaserTarifs(etat || H.etatInitial(), b);
+      case 'cours': return V.coursEnAvant(c.nombre || 4, b);
+      case 'clubs': return V.apercuClubs(etat || H.etatInitial(), b);
+      case 'actualites': return V.teaserActualites(c.nombre || 3, b);
+      default: return '';
+    }
+  }
+
+  var RENDUS = { hero: hero, texte: texte, textePhoto: textePhoto, colonnes: colonnes, etapes: etapes,
+    chiffres: chiffres, cartes: cartes, temoignages: temoignages, galerie: galerie, faq: faq, appel: appel, liste: liste };
+
+  /* Une page libre = une liste de blocs { type, ...champs }. Un type
+     inconnu ne s'affiche pas : il se signale dans la console du lab. */
+  function rendre(blocs, etat, base) {
+    return (blocs || []).map(function (bl) {
+      var f = RENDUS[bl.type];
+      if (!f) { if (window.console) console.warn('Bloc inconnu :', bl.type); return ''; }
+      return f(bl, etat, base);
+    }).join('');
+  }
+
+  return { catalogue: CATALOGUE, rendre: rendre, hero: hero, texte: texte, textePhoto: textePhoto,
+    colonnes: colonnes, colonnesListe: colonnesListe, etapes: etapes, chiffres: chiffres, chiffresListe: chiffresListe,
+    cartes: cartes, cartesListe: cartesListe, temoignages: temoignages, galerie: galerie, faq: faq, appel: appel, liste: liste };
 })();

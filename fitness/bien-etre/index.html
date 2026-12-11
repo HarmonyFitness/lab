@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Bien-être : sauna, hammam et soins | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -22,87 +22,23 @@
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Bien-être'}])"></div>
 
     <!-- ====================================================== BLOC 1 -->
-    <section data-spec="B.3 &gt; Bien-être &gt; hub">
-      <div class="hero-club">
-        <div>
-          <h1>Le bien-être fait partie de l'entraînement</h1>
-          <p>Récupérer compte autant que s'entraîner. Sauna, hammam, jacuzzi
-             et jets massants selon les clubs, et des soins avec des
-             praticiens, sur rendez-vous.
-</p>
-        </div>
-        <div x-html="HF.vues.blocImage('Photo espace wellness, ambiance calme', 'large')"></div>
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Le bien-être fait partie de l\'entraînement', variante: 'contenu', spec: 'B.3 > Bien-être > hub', texte: 'Récupérer compte autant que s\'entraîner. Sauna, hammam, jacuzzi et jets massants selon les clubs, et des soins avec des praticiens, sur rendez-vous.', photo: 'Photo espace wellness, ambiance calme' })"></div>
 
     <!-- ====================================================== BLOC 2 -->
     <!-- Storytelling. B.3 demande d'incarner la signature « Espaces de sport
          et de bien-être » : trois idées, pas une tartine. -->
-    <section data-spec="B.3 &gt; Bien-être &gt; hub">
-      <h2 class="sr-only">Notre vision du bien-être</h2>
-      <div class="grille grille--3">
-        <template x-for="b in vision" :key="b.titre">
-          <div class="colonne">
-            <h3 class="titre-carte" x-text="b.titre"></h3>
-            <p x-text="b.texte"></p>
-          </div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ spec: 'B.3 > Bien-être > hub', items: vision })"></div>
 
     <!-- ====================================================== BLOC 3 -->
     <!-- Les deux portes de la branche. Cartes cliquables en entier, comme
          les cartes de cours : elles mènent quelque part, elles ne déclenchent
          pas d'action. -->
-    <section data-spec="B.3 &gt; Bien-être &gt; hub">
-      <h2>Deux façons de souffler</h2>
-      <div class="grille grille--2" style="margin-top:12px">
-
-        <div class="produit produit--lien">
-          <div x-html="HF.vues.blocImage('Photo sauna', 'large')"></div>
-          <h3 style="margin-top:12px"><a href="espaces/">Espaces wellness</a></h3>
-          <p>Sauna, hammam, jacuzzi et jets massants, compris dans votre
-             abonnement là où le club en dispose.</p>
-          <p class="mention" x-text="resumeEspaces()"></p>
-          <div x-html="HF.vues.actionCarte('Voir les espaces')"></div>
-        </div>
-
-        <div class="produit produit--lien">
-          <div x-html="HF.vues.blocImage('Photo cabine de soin', 'large')"></div>
-          <h3 style="margin-top:12px"><a href="soins/">Massage et physiothérapie</a>
-</h3>
-          <p>Des praticiens, sur rendez-vous. La réservation se fait chez eux,
-             pas ici.</p>
-          <!-- Où, déduit du champ soins des fiches club. -->
-          <p class="mention" x-text="DATA.soins.map(function (s) {
-            var n = DATA.clubs.filter(function (c) { return (c.soins || []).indexOf(s.id) !== -1; });
-            return s.nom + (n.length === 1 ? ' à ' + n[0].nom : ' dans ' + n.length + ' clubs');
-          }).join(' · ')"></p>
-          <div x-html="HF.vues.actionCarte('Voir les soins')"></div>
-        </div>
-
-      </div>
-    </section>
+    <div x-html="HF.blocs.cartes({ titre: 'Deux façons de souffler', spec: 'B.3 > Bien-être > hub', items: portes() })"></div>
 
     <!-- ====================================================== BLOC 4 -->
     <!-- Clubs concernés. B.3 dit « surtout Premium » : on ne l'écrit pas,
          on le montre. La liste vient des équipements de chaque club. -->
-    <section data-spec="B.3 &gt; Bien-être &gt; hub">
-      <div class="entete-section"><div class="entete-section__texte"><h2>Où en profiter</h2>
-        <p class="entete-section__intro" x-text="lignePremium()"></p></div>
-        <a class="btn btn--tertiaire btn--petit entete-section__action" href="espaces/">Voir la répartition club par club</a></div>
-      <div class="grille grille--3" style="margin-top:12px">
-        <template x-for="c in clubs()" :key="c.id">
-          <div class="colonne colonne--serree">
-            <h3 class="titre-carte">
-              <a :href="'../clubs/club/?club=' + c.id" x-text="c.nom"></a>
-              <span class="mention" x-text="' · ' + HF.categorie(c.categorie).nom"></span>
-            </h3>
-            <p class="mention" x-text="espacesDe(c)"></p>
-          </div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Où en profiter', intro: lignePremium(), action: { libelle: 'Voir la répartition club par club', href: 'espaces/' }, spec: 'B.3 > Bien-être > hub', items: clubs().map(function (c) { return { titre: c.nom, href: '../clubs/club/?club=' + c.id, mention: HF.categorie(c.categorie).nom + ' · ' + espacesDe(c) }; }) })"></div>
 
     <!-- ====================================================== BLOC 5 -->
     <div x-html="HF.vues.ctaEssai('../', 'B.3 &gt; Bien-être &gt; hub')"></div>
@@ -113,13 +49,25 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zc"></script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageBienEtre', function () {
     return {
       etat: HF.etatInitial(),
+      portes: function () {
+        return [
+          { titre: 'Espaces wellness', href: 'espaces/', lien: 'Voir les espaces', photo: 'Photo sauna',
+            texte: 'Sauna, hammam, jacuzzi et jets massants, compris dans votre abonnement là où le club en dispose.', mention: this.resumeEspaces() },
+          { titre: 'Massage et physiothérapie', href: 'soins/', lien: 'Voir les soins', photo: 'Photo cabine de soin',
+            texte: 'Des praticiens, sur rendez-vous. La réservation se fait chez eux, pas ici.',
+            mention: DATA.soins.map(function (s) {
+              var n = DATA.clubs.filter(function (c) { return (c.soins || []).indexOf(s.id) !== -1; });
+              return s.nom + (n.length === 1 ? ' à ' + n[0].nom : ' dans ' + n.length + ' clubs');
+            }).join(' · ') }
+        ];
+      },
       vision: [
         { titre: 'Après une séance intense', texte: "Un passage au sauna ou au hammam aide les muscles à se relâcher. Buvez de l'eau avant et après." },
         { titre: 'Pour couper avec la journée', texte: 'Vingt minutes au jacuzzi ou au hammam suffisent pour faire une vraie pause en semaine.' },
@@ -163,7 +111,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

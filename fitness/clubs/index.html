@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Nos clubs de fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -19,11 +19,7 @@
   <main class="conteneur">
 
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Clubs'}])"></div>
-    <section data-spec="B.3 &gt; Clubs &gt; Clubs (hub)">
-      <h1>Nos clubs</h1>
-      <p>Dix clubs dans les cantons de Genève et de Vaud. Trouvez le vôtre et
-         voyez avec quelle formule y aller.</p>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Nos clubs', spec: 'B.3 > Clubs > Clubs (hub)', texte: 'Dix clubs dans les cantons de Genève et de Vaud. Trouvez le vôtre et voyez avec quelle formule y aller.' })"></div>
 
     <section data-spec="B.3 &gt; Clubs &gt; Clubs (hub) &gt; Filtres">
       <div class="filtres">
@@ -88,10 +84,7 @@
 
     <div x-html="HF.vues.moduleCategories({})"></div>
 
-    <section data-spec="B.3 &gt; Clubs &gt; Clubs (hub) &gt; FAQ courte">
-      <h2>Questions sur nos clubs</h2>
-      <div x-html="HF.vues.faq(faqClubs, etat)"></div>
-    </section>
+    <div x-html="HF.blocs.faq({ titre: 'Questions sur nos clubs', spec: 'B.3 > Clubs > Clubs (hub) > FAQ courte', items: faqClubs }, etat)"></div>
 
     <div x-html="HF.vues.ctaEssai('../', 'B.3 > Clubs > Clubs (hub)')"></div>
 
@@ -105,10 +98,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
 <!-- Copie Google relevée chaque mois : adresses des clubs (2026-11-30, le hub affichait [adresse]). -->
-<script>document.write('<script src="../data/google.js?v=2026-12-11zc&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script>document.write('<script src="../data/google.js?v=2026-12-11ze&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClubs', function () {
@@ -133,7 +126,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

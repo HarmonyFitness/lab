@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de sport | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -34,38 +34,7 @@
           { nom: club.nom }
         ])"></div>
 
-        <!-- ================================================== BLOC 1 -->
-        <section data-spec="B.3 &gt; Trame de la page club &gt; 1">
-          <div class="hero-club hero-club--photo-cote">
-            <div>
-              <h1 x-text="'Harmony ' + club.nom.replace(' · ', '\u00a0· ')"></h1>
-              <p x-text="sousTitre()"></p>
-              <!-- Catégorie en version longue (2026-11-30) : ce que le club ouvre. -->
-              <p class="hero-club__cat" x-html="HF.vues.badgeCategorie(club.categorie, { sansLigne: true, long: true, cle: 'hero', ouvert: etat.catOuverte === club.categorie + '@hero' })"></p>
-              <p class="hero-club__labels">
-                <!-- La note Google du club, lien vers sa fiche (Hugo, 2026-11-10). -->
-                <span x-html="HF.vues.noteClub(club)"></span>
-                <!-- État d'ouverture calculé sur la fiche Google (Hugo, 2026-11-30). -->
-                <span x-html="HF.vues.statutOuverture(club)"></span></p>
-              <p class="mention" x-show="club.categorie === 'gym'">
-                Ouvert 7 jours sur 7, de 6h à 23h.
-              </p>
-              <!-- Le prix sous le bouton qu'il concerne (Hugo, 2026-10-28). -->
-              <div class="hero-club__actions">
-                <div class="hero-club__abonner">
-                  <a class="btn" :href="'../../tarifs/?club=' + club.id + '&source=page-club'">S'abonner</a>
-                  <span class="mention" x-html="HF.vues.desParMoisTexte(club.id, etat)"></span>
-                </div>
-                <a class="btn btn--secondaire" :href="'../../seance-essai/?club=' + club.id + '&source=page-club'">Demander une séance d'essai</a>
-              </div>
-            </div>
-            <!-- La photo du club revient dans le hero, en colonne de droite
-                 (Hugo, 2026-11-30) : à la hauteur du texte, elle ne repousse
-                 plus horaires ni planning. Sur mobile, bandeau 2 / 1 après
-                 les actions : H1, statut et S'abonner restent en tête. -->
-            <div class="hero-club__media" x-html="HF.vues.blocImage('Photo du club ' + club.nom, 'large')"></div>
-          </div>
-        </section>
+        <div x-html="HF.blocs.hero(hero())"></div>
 
         <!-- Onglets (Hugo, 2026-10-28) : le hero ne donnait que S'abonner et
              l'essai ; on va en un geste au planning ou à l'équipe. Posés
@@ -113,14 +82,10 @@
         <div x-html="HF.vues.passerelleNatation(club)"></div>
 
         <!-- ================================================= BLOC 11 -->
-        <section id="images" data-spec="B.3 &gt; Trame de la page club &gt; 11">
-          <h2>En images</h2>
-          <div x-html="HF.vues.storiesClub(club, etat)"></div>
-          <!-- Les avis Google du club à la place des témoignages de
-               remplissage, quand Google a répondu (Hugo, 2026-11-10). -->
-          <h2 class="h-bloc">Ce qu'en disent nos membres</h2>
-          <div x-html="HF.vues.avisGoogle(club)"></div>
-        </section>
+        <div x-html="HF.blocs.galerie({ id: 'images', titre: 'En images', spec: 'B.3 > Trame de la page club > 11', lieu: club }, etat)"></div>
+        <!-- Les avis Google du club à la place des témoignages de
+             remplissage, quand Google a répondu (Hugo, 2026-11-10). -->
+        <div x-html="HF.blocs.temoignages({ titre: 'Ce qu\'en disent nos membres', spec: 'B.3 > Trame de la page club > 11', avisDe: club })"></div>
 
         <!-- Les articles qui citent le club (maillage interne, Hugo, 2026-10-28). -->
         <div x-html="HF.vues.articlesQuiCitent('club', club.id, '../../', 'Dans l\'actualité de ' + club.nom)"></div>
@@ -134,10 +99,7 @@
              des infos pratiques, il repoussait horaires et planning de
              300 px, alors que B.3 veut les trouver sans défiler (Q77). -->
         <div x-html="HF.vues.presentationClub(club)"></div>
-
-        <section id="questions" data-spec="B.3 &gt; Trame de la page club &gt; 13">
-          <h2>Questions sur ce club</h2>
-          <div x-html="HF.vues.faq(faqLocale(), etat)"></div>
+        <div x-html="HF.blocs.faq({ id: 'questions', titre: 'Questions sur ce club', spec: 'B.3 > Trame de la page club > 13', items: faqLocale() }, etat)"></div>
         </section>
 
         <!-- ================================================= BLOC 14 -->
@@ -154,15 +116,28 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../../data/google.js?v=2026-12-11zc&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script>document.write('<script src="../../data/google.js?v=2026-12-11ze&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClub', function () {
     return {
       etat: HF.etatInitial(),
+      /* Hero du bloc A.6, variante lieu (photo à droite). Le corps porte
+         les composants propres au lieu : catégorie, note, état d'ouverture. */
+      hero: function () {
+        var club = this.club, etat = this.etat;
+        return { titre: 'Harmony ' + club.nom.replace(' · ', '\u00a0· '), variante: 'lieu',
+          spec: 'B.3 > Trame de la page club > 1', photo: 'Photo du club ' + club.nom, texte: this.sousTitre(),
+          corps: '<p class="hero-club__cat">' + HF.vues.badgeCategorie(club.categorie, { sansLigne: true, long: true, cle: 'hero', ouvert: etat.catOuverte === club.categorie + '@hero' }) + '</p>' +
+            '<p class="hero-club__labels">' + HF.vues.noteClub(club) + ' ' + HF.vues.statutOuverture(club) + '</p>',
+          mention: club.categorie === 'gym' ? 'Ouvert 7 jours sur 7, de 6h à 23h.' : '',
+          actions: [
+            { libelle: "S'abonner", href: '../../tarifs/?club=' + club.id + '&source=page-club', mention: HF.vues.desParMoisTexte(club.id, etat) },
+            { libelle: "Demander une séance d'essai", href: '../../seance-essai/?club=' + club.id + '&source=page-club', secondaire: true }] };
+      },
       get club() { return this.etat.club ? HF.club(this.etat.club) : null; },
       init: function () {
         /* Ce gabarit se lit toujours pour un club : sans paramètre, on ouvre
@@ -222,7 +197,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sauna, hammam et jacuzzi à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -23,38 +23,12 @@
       {nom:'Accueil',href:'../../'},{nom:'Bien-être',href:'../'},{nom:'Espaces wellness'}])"></div>
 
     <!-- ====================================================== BLOC 1 -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <div class="hero-club">
-        <div>
-          <h1>Espaces wellness</h1>
-          <p>Récupérer après l'effort, ou venir juste pour ça. Compris dans
-             votre abonnement, dans les clubs qui en disposent.
-</p>
-        </div>
-        <!-- Pas de bandeau photo ici (Hugo, 2026-12-11) : la section qui
-             suit s'ouvre déjà sur des photos, un bandeau en plus en faisait
-             trop. Le bandeau n'a de sens que sur une page qui en manque. -->
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: 'Espaces wellness', spec: 'B.3 > Bien-être > Espaces wellness', texte: 'Récupérer après l\'effort, ou venir juste pour ça. Compris dans votre abonnement, dans les clubs qui en disposent.' })"></div>
 
     <!-- ====================================================== BLOC 2 -->
     <!-- Un bloc par espace, avec le nombre de clubs qui l'ont : c'est
          l'information qu'on cherche ici, autant la donner sur la carte. -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>Nos espaces</h2>
-      <div class="grille grille--cartes" style="margin-top:12px">
-        <template x-for="e in espaces()" :key="e.id">
-          <!-- Une colonne : on lit, on ne clique pas (revue de cohérence
-               du 2026-12-11). -->
-          <div class="colonne colonne--photo">
-            <div x-html="HF.vues.blocImage('Photo ' + e.nom.toLowerCase(), 'large')"></div>
-            <h3 x-text="e.nom"></h3>
-            <p x-text="description(e)"></p>
-            <p class="mention" x-text="combienDeClubs(e)"></p>
-          </div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Nos espaces', spec: 'B.3 > Bien-être > Espaces wellness', items: espaces().map(function (e) { return { titre: e.nom, photo: 'Photo ' + e.nom.toLowerCase(), texte: description(e), mention: combienDeClubs(e) }; }) })"></div>
 
     <!-- ====================================================== BLOC 3 -->
     <!-- Tableau de disponibilité. Une croix par case, le nom du club
@@ -91,32 +65,11 @@
     </section>
 
     <!-- ====================================================== BLOC 4 -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>En images</h2>
-      <!-- La galerie de la page club, en stories verticales (revue de
-           cohérence du 2026-12-11) : un seul dessin de galerie sur le site. -->
-      <div x-html="HF.vues.storiesClub({ label: 'Harmony Espaces wellness' }, etat, medias)"></div>
-    </section>
+    <div x-html="HF.blocs.galerie({ titre: 'En images', spec: 'B.3 > Bien-être > Espaces wellness', label: 'Harmony Espaces wellness', medias: medias }, etat)"></div>
 
     <!-- ====================================================== BLOC 5 -->
-    <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
-      <h2>Bon à savoir</h2>
-      <div class="grille grille--3" style="margin-top:12px">
-        <template x-for="r in pratique" :key="r.titre">
-          <div class="colonne">
-            <h3 x-text="r.titre"></h3>
-            <p x-text="r.texte"></p>
-          </div>
-        </template>
-      </div>
-      <p class="mention" style="margin-top:14px">
-        Les horaires d'accès et les règles d'usage se lisent sur chaque page
-        club : ils varient d'un club à l'autre.
-      </p>
-    </section>
-
-    <div style="margin-top:44px"
-         x-html="HF.vues.ctaEssai('../../', 'B.3 &gt; Bien-être &gt; Espaces wellness')"></div>
+    <div x-html="HF.blocs.colonnes({ titre: 'Bon à savoir', spec: 'B.3 > Bien-être > Espaces wellness', items: pratique, mention: 'Les horaires d\'accès et les règles d\'usage se lisent sur chaque page club : ils varient d\'un club à l\'autre.' })"></div>
+    <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Bien-être > Espaces wellness')"></div>
 
   </main>
 
@@ -124,8 +77,8 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEspaces', function () {
@@ -171,7 +124,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

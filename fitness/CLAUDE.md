@@ -397,6 +397,16 @@ Contact
 - Les champs d'un formulaire sont écrits en clair dans la page, jamais rendus par `x-html` : un composant re-rendu à chaque frappe ferait perdre le curseur. Seules la liste des motifs et la règle de routage sont partagées.
 - Un `<select>` dont les options viennent d'un `x-for` se présélectionne avec `:selected` sur l'option, pas avec `x-model` : `x-model` s'applique avant que les options existent, et le menu reste vide alors que l'état est bon.
 
+## Bibliothèque de blocs (Hugo, 2026-12-11, Annexe A > A.6)
+
+- Toute section de contenu passe par `HF.blocs` (fin de `components.js`) : hero, texte, textePhoto, colonnes, etapes, chiffres, cartes, temoignages, galerie, faq, appel, liste. Liste fermée : « limiter les composants et standardiser, je ne veux pas retrouver un bloc FAQ différent de la liste des composants ».
+- Jamais de HTML de bloc écrit dans une page (colonne, hero-club, texte-photo, etapes, preuves, cta-essai, FAQ, témoignages, galerie), jamais de style en ligne sur un bloc. Un besoin nouveau = un champ ou une variante dans `HF.blocs`, ajouté au catalogue (`HF.blocs.catalogue`) et à l'annexe A (Notion et miroir).
+- Champs texte en texte brut (échappés, espaces insécables ajoutés par le bloc). `corps` = HTML d'un composant existant (ligne d'inclusion, badge, prix), jamais du texte libre.
+- Numérotation = bloc Étapes, réservé à une vraie séquence. Un seul Appel à l'action par page.
+- Hors bibliothèque, assumés : outils de page (tarifs, formulaire d'essai, planning, catalogue, carte des clubs, tableau de disponibilité), hero immersif de l'accueil et des landings, manifeste de l'accueil.
+- Page libre d'exemple : `notre-concept/` (template 6), contenu = une liste de blocs. Catalogue rendu dans `/components/#blocs`.
+- Contrôle avant commit : `python3 fitness/docs/outils/verif-blocs.py` (sortie 1 si une page écrit un bloc à la main).
+
 ## Règles de copy
 
 - Vouvoiement. Boutons à la première personne ("Choisir mon club").

@@ -2965,4 +2965,24 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .piliers h2.titre-carte { font-size: var(--t-5); line-height: 30px; font-weight: 600; margin-bottom: var(--e-1); }
 .piliers .produit .carte__action { margin-top: auto; padding-top: var(--e-5); }
 .piliers .produit--lien:hover { border-color: var(--line-bloc-survol); }
-@media (min-width: 1100px) { .piliers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .piliers--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 801px) { .piliers--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piliers--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Bibliothèque de blocs (Annexe A > A.6, 2026-12-11). Les blocs reprennent
+   les classes existantes (colonne, texte-photo, etapes, preuves, piliers,
+   cta-essai) ; ces règles ne font que régler l'écart entre le titre, le
+   contenu et le pied, pour qu'aucune page n'ait à le faire en ligne. */
+[data-bloc] > .entete-section + *, [data-bloc] > h2 + * { margin-top: var(--e-5); }
+.bloc__pied { margin: var(--e-5) 0 0; }
+.bloc-texte__corps { max-width: 68ch; }
+.bloc-texte__corps p:first-child { font-size: var(--t-4); line-height: 28px; }
+.texte-photo--gauche .texte-photo__photo { order: -1; }
+.texte-photo .bloc__action { margin-top: var(--e-5); }
+@media (max-width: 800px) { .texte-photo--gauche .texte-photo__photo { order: 0; } }
+/* Colonne dont le titre est un lien : le titre reste noir, souligné au
+   survol ; la colonne, elle, ne se clique pas. */
+.colonne h3 a { color: var(--ink); text-decoration: none; }
+.colonne h3 a:hover { text-decoration: underline; }
+/* Page /components/, section Blocs : chaque bloc dans son cadre. */
+.demo-bloc { margin-top: var(--e-8); }
+.demo-bloc__rendu { border: 1px dashed var(--line-strong); border-radius: var(--rayon); padding: var(--e-6) var(--e-5); }

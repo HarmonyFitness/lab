@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de musculation à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -16,41 +16,9 @@
   <main class="conteneur">
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../../'},{nom:'Sport',href:'../'},{nom:'Plateau fitness'}])"></div>
 
-    <section data-spec="B.3 &gt; Titres de la branche Sport">
-      <div class="hero-club">
-        <div>
-          <h1>Plateau fitness : musculation, cardio et fonctionnel</h1>
-          <p>Musculation, cardio, fonctionnel et cross training : le plateau réunit
-             le matériel pour vous entraîner librement, à votre rythme. Du matériel
-             récent, de l'espace, et pas de file d'attente aux machines.</p>
-          <p class="mention"><strong>Inclus dans toutes les formules, Gym comprise.</strong></p>
-          <div class="hero-club__actions">
-            <a class="btn" href="../../tarifs/">Voir les formules</a>
-            <a class="btn btn--secondaire" href="../../seance-essai/">Demander une séance d'essai</a>
-          </div>
-        </div>
-        <!-- Pas de bandeau photo ici (Hugo, 2026-12-11) : la section qui
-             suit s'ouvre déjà sur des photos, un bandeau en plus en faisait
-             trop. Le bandeau n'a de sens que sur une page qui en manque. -->
-      </div>
-    </section>
+    <div x-html="HF.blocs.hero(hero)"></div>
 
-    <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
-      <h2>Les zones du plateau</h2>
-      <div class="grille grille--2">
-        <template x-for="z in zones" :key="z.nom">
-          <!-- Contenu à lire, pas à cliquer : une colonne, pas une carte
-               grise (revue de cohérence du 2026-12-11). -->
-          <div class="colonne colonne--photo">
-            <div x-html="HF.vues.blocImage(z.photo, 'large')"></div>
-            <h3 x-text="z.nom"></h3>
-            <p x-text="z.texte"></p>
-            <h4>Matériel</h4>
-            <p class="mention" x-text="z.materiel"></p>
-          </div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Les zones du plateau', spec: 'B.3 > Sport > Plateau fitness', items: zones.map(function (z) { return { titre: z.nom, photo: z.photo, texte: z.texte, mention: 'Matériel : ' + z.materiel }; }) })"></div>
 
     <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
       <div x-html="HF.vues.enteteSection('Le plateau dans chaque club', { intro: 'Le détail du matériel se lit sur la page de chaque club, dans le bloc Équipements.', action: { href: '../../clubs/', libelle: 'Voir les 10 clubs' } })"></div>
@@ -66,13 +34,17 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11zc"></script>
-<script src="../../assets/components.js?v=2026-12-11zc"></script>
+<script src="../../data/data.js?v=2026-12-11ze"></script>
+<script src="../../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
+      hero: { titre: 'Plateau fitness : musculation, cardio et fonctionnel', spec: 'B.3 > Titres de la branche Sport',
+        texte: "Musculation, cardio, fonctionnel et cross training : le plateau réunit le matériel pour vous entraîner librement, à votre rythme. Du matériel récent, de l'espace, et pas de file d'attente aux machines.",
+        mention: 'Inclus dans toutes les formules, Gym comprise.',
+        actions: [{ libelle: 'Voir les formules', href: '../../tarifs/' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] },
       zones: [
         { nom: 'Musculation', photo: 'Photo plateau musculation', materiel: '[liste du matériel]',
           texte: 'Charges libres, bancs, racks et machines guidées pour travailler chaque groupe musculaire, que vous débutiez ou non.' },
@@ -88,6 +60,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11ze"></script>
 </body>
 </html>

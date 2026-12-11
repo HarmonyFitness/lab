@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -28,10 +28,7 @@
 
     <!-- ====================================================== BLOC 1 -->
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Tarifs'}])"></div>
-    <section data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 1">
-      <h1 x-text="etat.club ? 'Tarifs à ' + HF.club(etat.club).nom : 'Tarifs Harmony Fitness'"></h1>
-      <p>Le prix dépend des clubs que vous voulez fréquenter.</p>
-    </section>
+    <div x-html="HF.blocs.hero({ titre: etat.club ? 'Tarifs à ' + HF.club(etat.club).nom : 'Tarifs Harmony Fitness', spec: 'B.3 > Page Tarifs > Trame > 1', texte: 'Le prix dépend des clubs que vous voulez fréquenter.' })"></div>
 
     <!-- ====================================================== BLOC 2 -->
     <section id="bloc-club">
@@ -137,22 +134,9 @@
 
     <div x-html="HF.vues.moduleCategories({ court: true })"></div>
 
-    <section data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 6">
-      <h2>Nos engagements</h2>
-      <div class="grille grille--3">
-        <template x-for="r in reassurance" :key="r.titre">
-          <div class="colonne">
-            <h3 x-text="r.titre"></h3>
-            <p x-text="r.texte"></p>
-          </div>
-        </template>
-      </div>
-    </section>
+    <div x-html="HF.blocs.colonnes({ titre: 'Nos engagements', spec: 'B.3 > Page Tarifs > Trame > 6', items: reassurance })"></div>
 
-    <section data-spec="B.3 &gt; Page Tarifs &gt; Trame &gt; 6">
-      <h2>Questions sur les tarifs</h2>
-      <div x-html="HF.vues.faq(faqTarifs, etat)"></div>
-    </section>
+    <div x-html="HF.blocs.faq({ titre: 'Questions sur les tarifs', spec: 'B.3 > Page Tarifs > Trame > 6', items: faqTarifs }, etat)"></div>
 
     <div x-html="HF.vues.ctaEssai('../')"></div>
 
@@ -170,8 +154,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zc"></script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -226,7 +210,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>

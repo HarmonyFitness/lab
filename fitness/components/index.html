@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Composants partagés · Lab Harmony Fitness</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zc">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
       <a href="#club">Club et catégories</a> ·
       <a href="#tarifs">Tarifs</a> ·
       <a href="#contenu">Contenu</a> ·
+      <a href="#blocs">Blocs de page</a> ·
       <a href="#outillage">Outillage</a>
     </nav>
 
@@ -417,6 +418,23 @@
     <div x-html="HF.vues.piedLanding('../')"></div>
 
     <!-- ============================================================ -->
+    <h2 id="blocs" class="h-bloc">6. Blocs de page (bibliothèque fermée)</h2>
+    <p class="mention">
+      Douze blocs, rendus par <code>HF.blocs</code>. Les pages du site et la
+      page libre (<a href="../notre-concept/">exemple : Notre concept</a>)
+      appellent ces mêmes fonctions : ce qui s'affiche ici est exactement ce
+      qui s'affiche sur le site. Un besoin nouveau devient un champ ou une
+      variante d'un bloc existant, jamais du HTML écrit dans une page.
+    </p>
+    <template x-for="b in HF.blocs.catalogue" :key="b.type">
+      <div class="demo-bloc">
+        <h3 class="h-bloc" x-text="b.nom"></h3>
+        <p class="mention"><span x-text="b.role"></span><br>Champs : <span x-text="b.champs"></span></p>
+        <div class="demo-bloc__rendu pile-sections" x-html="HF.blocs.rendre(exemplesBlocs[b.type] || [], etat, '../')"></div>
+      </div>
+    </template>
+
+    <!-- ============================================================ -->
     <h2 id="outillage" class="h-bloc">5. Outillage du wireframe</h2>
     <p class="mention">
       En vert et en pointillés : tout ce qui appartient à la maquette et pas
@@ -433,10 +451,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zc"></script>
+<script src="../data/data.js?v=2026-12-11ze"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../data/google.js?v=2026-12-11zc&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-12-11zc"></script>
+<script>document.write('<script src="../data/google.js?v=2026-12-11ze&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-12-11ze"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('galerie', function () {
@@ -451,6 +469,25 @@ document.addEventListener('alpine:init', function () {
           pr: { valeur: HF.regles.prixRemise(base, promo), valeurCatalogue: base, promo: promo }
         };
       }),
+      /* Un exemple par bloc de la bibliothèque (section 6). */
+      exemplesBlocs: {
+        hero: [
+          { type: 'hero', titre: 'Hero, variante outil', texte: 'Texte seul : l\'outil de la page suit (tarifs, clubs, contact).' },
+          { type: 'hero', variante: 'contenu', titre: 'Hero, variante contenu', texte: 'Texte puis bandeau photo, quand la page manque de photos.', photo: 'Photo d\'ambiance', actions: [{ libelle: 'Action principale', href: '#' }, { libelle: 'Action secondaire', href: '#', secondaire: true }] },
+          { type: 'hero', variante: 'lieu', titre: 'Hero, variante lieu', texte: 'Photo à droite : page club, bassin, dojo.', photo: 'Photo du lieu', actions: [{ libelle: 'S\'abonner', href: '#', mention: 'Tarif adulte dès CHF XX.– / mois' }] }],
+        texte: [{ type: 'texte', titre: 'Une histoire née à Signy', paragraphes: ['Harmony a pris sa source à Signy, au-dessus du lac.', 'Le groupe est resté familial et local.'] }],
+        textePhoto: [{ type: 'textePhoto', titre: 'Des coachs à vos côtés', texte: 'Un objectif réaliste, et de l\'aide pour vous y tenir.', puces: ['un bilan sportif complet', 'un programme fait pour vous'], action: { libelle: 'Découvrir le coaching', href: '#' }, photo: 'Photo : une coach corrige un mouvement' }],
+        colonnes: [{ type: 'colonnes', titre: 'Colonnes sans photo', items: [{ titre: 'Sans engagement', texte: 'La séance d\'essai ne vous engage à rien.' }, { titre: 'Un coach avec vous', texte: 'Il vous accompagne au début de la séance.' }, { titre: 'Déduite', texte: 'Déduite si vous vous abonnez avec engagement.' }] },
+          { type: 'colonnes', titre: 'Colonnes avec photo', items: [{ titre: 'Musculation', texte: 'Charges libres et machines guidées.', photo: 'Photo plateau', mention: 'Matériel : [liste]' }, { titre: 'Cardio', texte: 'Tapis, vélos, rameurs.', photo: 'Photo zone cardio' }] }],
+        etapes: [{ type: 'etapes', titre: 'Comment ça se passe', items: [{ titre: 'Accueil', texte: 'On vous fait visiter le club.' }, { titre: 'Entretien', texte: 'Un coach parle de vos objectifs.' }, { titre: 'Séance', texte: 'Vous vous entraînez à votre rythme.' }] }],
+        chiffres: [{ type: 'chiffres', items: [{ valeur: '10', libelle: 'clubs' }, { valeur: '300+', libelle: 'cours par semaine' }, { valeur: '25 ans', libelle: 'de groupe familial' }] }],
+        cartes: [{ type: 'cartes', titre: 'Cartes', items: [{ titre: 'Le sport', texte: 'Plateau, cours et coaching.', photo: 'Photo plateau', href: '#', lien: 'Voir le sport' }, { titre: 'Le bien-être', texte: 'Espaces wellness et soins.', photo: 'Photo sauna', href: '#', lien: 'Voir le bien-être' }, { titre: 'Les tarifs', texte: 'Les formules.', photo: 'Photo accueil', href: '#', lien: 'Voir les tarifs' }] }],
+        temoignages: [{ type: 'temoignages', titre: 'Ce qu\'en disent nos membres' }],
+        galerie: [{ type: 'galerie', titre: 'En images', label: 'Harmony' }],
+        faq: [{ type: 'faq', titre: 'Questions fréquentes', items: [{ q: 'Puis-je essayer avant ?', r: 'Oui, avec une séance d\'essai à CHF 20.–.' }, { q: 'Puis-je aller dans plusieurs clubs ?', r: 'Oui, selon votre formule.' }] }],
+        appel: [{ type: 'appel', titre: 'Envie de voir par vous-même ?', texte: 'Un coach vous accueille et vous fait visiter.', action: { libelle: 'Demander une séance d\'essai', href: '#' } }],
+        liste: [{ type: 'liste', source: 'actualites' }]
+      },
       faqExemple: [
         { q: "Y a-t-il un engagement ?", r: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor." },
         { q: "Y a-t-il des frais d'inscription ?", r: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi." },
@@ -478,7 +515,7 @@ document.addEventListener('alpine:init', function () {
 });
 </script>
 <!-- Alpine 3.14.1, copie locale : les wireframes s'ouvrent sans serveur et sans réseau. -->
-<script defer src="../assets/alpine.min.js?v=2026-12-11zc"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
 
 </body>
 </html>
