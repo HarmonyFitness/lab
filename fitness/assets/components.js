@@ -671,10 +671,13 @@ window.HF = (function () {
     return majuscule ? m.charAt(0).toUpperCase() + m.slice(1) : m;
   }
 
+  /* Échappe le texte et pose la typographie française : espace insécable
+     avant « : ; ? ! » et dans les guillemets, pour qu'aucune ligne ne
+     commence par « : » (Hugo, 2026-12-11). Tout le texte rendu passe ici. */
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
+    }).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   }
   function spec(ref) { return '<span class="wf-spec">' + esc(ref) + '</span>'; }
   /* Les marqueurs « à valider » ont été retirés des maquettes (Hugo,
@@ -1281,27 +1284,40 @@ window.HF.vues = (function () {
      (ancre #categories), sur /tarifs, en version courte sur l'accueil. */
   function moduleCategories(opts) {
     var o = opts || {};
+    var T = D.textesCategories || {};
+    /* La ligne des étoiles : le classement et ce qu'il permet côté assurance,
+       sur chaque catégorie (Hugo, 2026-12-11). Une information, pas une
+       promesse : « peut », « selon votre contrat ». */
+    function etoiles(cat) {
+      if (!T.etoiles) return '';
+      return '<p class="cat-etoiles">' + (cat.etoiles
+        ? '<span class="cat-etoiles__note" aria-label="' + cat.etoiles + ' étoiles sur 5">' +
+            new Array(cat.etoiles + 1).join('★') + '</span> ' + esc(T.etoiles.oui.replace('{n}', cat.etoiles))
+        : esc(T.etoiles.non)) + '</p>';
+    }
+    var lienFaq = o.lienFaq || (o.base ? o.base + 'tarifs/#faq-remboursement' : '#faq-remboursement');
     return '<section id="categories" data-spec="B.3 > Module « Catégories de clubs »">' +
-      '<h2>Nos catégories de clubs</h2>' +
+      H.vues.enteteSection('Nos catégories de clubs', { intro: T.intro ? esc(T.intro) : '' }) +
       /* Une catégorie de club n'est pas un produit : elle suit la grille de
          la section (3 colonnes sur toute la largeur), pas la largeur des
          cartes produit. */
-      '<div class="grille grille--3">' + D.categories.map(function (cat) {
+      '<div class="grille grille--3 categories">' + D.categories.map(function (cat) {
         return '<div class="colonne">' +
           '<h3>' + labelCat(cat, 'Club ' + cat.nom) + '</h3>' +
           '<p>' + esc(cat.promesse) + aValider(cat.promesseAValider) + '</p>' +
-          (o.court ? '' : '<ul>' + cat.socle.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>') +
+          (o.court ? '' : '<ul class="puces">' + cat.socle.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>') +
+          etoiles(cat) +
           '<p class="ligne-acces">' + esc(cat.ligneAcces) + '</p>' +
           '<p class="mention">' + esc(R.ligneAcces(cat.id)) +
           /* H.vues est lu à l'appel, pas à la définition : ce module est le
              premier chargé, infoClubs arrive avec le suivant. */
           H.vues.infoClubs(cat.id) + '</p></div>';
       }).join('') + '</div>' +
-      (o.court ? '' :
-        '<details><summary class="lien-texte">Comment on classe Essential et Premium</summary>' +
-        '<p class="mention">Essential : club 4 étoiles fitness-guide.ch. Premium : club 5 étoiles ' +
-        'fitness-guide.ch et cours aquatiques en piscine. ' +
-        '<a href="https://www.fitness-guide.ch" rel="noopener">fitness-guide.ch</a></p></details>') +
+      (T.pourquoi && !o.court ?
+        '<div class="categories__pourquoi"><h3>' + esc(T.pourquoi.titre) + '</h3><p>' +
+        esc(T.pourquoi.texte).replace('fitness-guide.ch', '<a class="lien-texte" href="https://www.fitness-guide.ch" rel="noopener">fitness-guide.ch</a>') + '</p>' +
+        '<p><a class="btn btn--tertiaire" href="' + esc(lienFaq) + '"' + (lienFaq.charAt(0) === '#' ? ' data-act="faq-ouvrir" data-id="0"' : '') +
+        '>Comment se faire rembourser</a></p></div>' : '') +
       '</section>';
   }
 
@@ -5150,11 +5166,7 @@ window.HF.defiler = function (bouton, sens) {
 window.HF.blocs = (function () {
   'use strict';
   var H = window.HF, V = H.vues;
-  /* Typographie française : espace insécable avant « : ; ? ! » et dans les
-     guillemets, pour qu'un titre ne commence jamais une ligne par « : ». */
-  var esc = function (t) {
-    return H.esc(t).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
-  };
+  var esc = H.esc;  /* typographie française comprise */
 
   var CATALOGUE = [
     { type: 'hero', nom: 'Hero', champs: 'titre, texte, mention, actions (2 au plus), photo, variante (outil, contenu, lieu)', role: "Haut de page : H1, une phrase, une ou deux actions. Variantes outil (texte seul), contenu (bandeau photo sous le texte), lieu (photo à droite). La variante immersive reste réservée à l'accueil et aux landings." },

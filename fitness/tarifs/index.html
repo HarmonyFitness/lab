@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11ze">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zg">
 </head>
 <body>
 
@@ -154,8 +154,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11ze"></script>
-<script src="../assets/components.js?v=2026-12-11ze"></script>
+<script src="../data/data.js?v=2026-12-11zg"></script>
+<script src="../assets/components.js?v=2026-12-11zg"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -184,6 +184,9 @@ document.addEventListener('alpine:init', function () {
       init: function () {
         HF.brancher(this.$el, this.etat);
         HF.brancherSelecteur(this.$el, this.etat);
+        /* Arrivée depuis « Comment se faire rembourser » (module Catégories
+           de /clubs) : la question s'ouvre. */
+        if (location.hash === '#faq-remboursement') this.etat.faqOuverte = 0;
       },
       tous: function (type) {
         return HF.data.produits.filter(function (p) { return p.type === type; });
@@ -210,7 +213,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11ze"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zg"></script>
 
 </body>
 </html>

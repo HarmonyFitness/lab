@@ -202,7 +202,7 @@ window.DATA = {
       nom: 'Gym',
       lettre: 'G',
       forme: 'triangle',
-      promesse: 'Un plateau fitness complet, accessible sur une plage horaire plus large',
+      promesse: 'Un plateau fitness complet, accessible sur une plage horaire plus large.',
       promesseAValider: false,
       socle: [
         'Plateau fitness complet, horaires élargis',
@@ -223,7 +223,6 @@ window.DATA = {
       promesse: "Un club complet pour s'entraîner : plateau fitness et cours collectifs en salle.",
       promesseAValider: false,
       socle: [
-        'Club 4 étoiles fitness-guide.ch',
         'Cours collectifs en salle'
       ],
       ligneAcces: 'Accessible dès la formule Essential',
@@ -241,7 +240,6 @@ window.DATA = {
       promesse: "Tout pour s'entraîner, piscine comprise : plateau fitness, cours collectifs et cours aquatiques.",
       promesseAValider: false,
       socle: [
-        'Club 5 étoiles fitness-guide.ch',
         'Cours aquatiques en piscine',
         'Cours collectifs en salle'
       ],
@@ -372,6 +370,23 @@ window.DATA = {
   /* part directement (à confirmer). La version active se choisit dans le */
   /* CMS. {min} et {max} sont remplacés à l'affichage, en CHF.            */
   /* ------------------------------------------------------------------ */
+  /* Module « Catégories de clubs » : intro et explication du classement
+     (Hugo, 2026-12-11). Les étoiles fitness-guide.ch comptent pour les
+     assurances complémentaires, qui reconnaissent en général les centres
+     classés dès 3 étoiles (CSS, Helsana). On donne l'information sans
+     s'engager : « peut », « selon votre contrat ». */
+  textesCategories: {
+    intro: 'Chaque club a une catégorie. Votre formule ouvre les clubs de sa catégorie et ceux des catégories en dessous.',
+    etoiles: {
+      oui: 'Classé {n} étoiles par fitness-guide.ch : votre abonnement peut être remboursé en partie par votre assurance complémentaire.',
+      non: 'Sans classement fitness-guide.ch : pas de remboursement par l\'assurance.'
+    },
+    pourquoi: {
+      titre: 'Pourquoi les étoiles comptent',
+      texte: 'fitness-guide.ch classe les centres de fitness suisses de 1 à 5 étoiles, selon l\'encadrement, la qualité et la sécurité. La plupart des assurances complémentaires ne participent à un abonnement que si le centre est classé. Nos clubs Essential ont 4 étoiles, nos clubs Premium 5 étoiles. Le montant dépend de votre contrat : renseignez-vous auprès de votre assurance avant de vous abonner.'
+    }
+  },
+
   remboursement: {
     actif: true,
     versionActive: '2026',
