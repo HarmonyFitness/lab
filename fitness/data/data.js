@@ -70,9 +70,11 @@ window.DATA = {
        présélectionné : c'est l'offre que Harmony met en avant, et celle que
        les promotions d'abonnement remisent. Le défaut se lit ici, jamais
        en dur dans un composant. */
+    /* 12 mois en premier : c'est le choix par défaut et celui qu'on
+       conseille (Hugo, 2026-12-11). */
     engagements: [
-      { id: 'sans',   nom: 'Sans engagement' },
-      { id: '12mois', nom: '12 mois', defaut: true }
+      { id: '12mois', nom: '12 mois', defaut: true },
+      { id: 'sans',   nom: 'Sans engagement' }
     ],
 
     /* B.3 > Page Tarifs > trame > 4 : "plateau fitness, cours collectifs,

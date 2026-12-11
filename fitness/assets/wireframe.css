@@ -2874,3 +2874,10 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
   font-size: var(--t-1); font-weight: 600; line-height: 1.4; vertical-align: 1px;
   background: var(--ink); color: #fff; }
 .segments button[aria-pressed="true"] .segments__gain { background: #fff; color: var(--ink); }
+/* Pastille en contour quand le segment n'est pas choisi : pleine, elle
+   pesait autant que le segment choisi voisin (2026-12-11). */
+.segments button[aria-pressed="false"] .segments__gain { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+/* « Passer à 12 mois » : la ligne sous le prix devient un lien. */
+.produit__vers12 { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px; text-align: left; }
+.produit__vers12:hover { text-decoration-thickness: 2px; }

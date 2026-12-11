@@ -1776,7 +1776,10 @@ Object.assign(window.HF.vues, (function () {
          12 mois (Hugo, 2026-12-11) : même hauteur, et l'économie se lit. */
       var pr12 = etat.engagement === 'sans' ? R.prix(p, etat.tarif, '12mois', etat) : null;
       var ligneTotal = (pr12 && typeof pr12.valeur === 'number' && pr12.valeur < pr.valeur)
-        ? 'Avec 12 mois : ' + prixTexte(pr12.valeur) + ' / mois'
+        /* Un lien qui passe la page en 12 mois : le moment où l'on compare
+           est celui où l'on bascule (Hugo, 2026-12-11). */
+        ? '<button type="button" class="produit__vers12" data-act="engagement" data-id="12mois">' +
+          'Passer à 12 mois : ' + prixTexte(pr12.valeur) + ' / mois</button>'
         : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total);
       bas =
         blocPrix(pr, '/ mois') +
