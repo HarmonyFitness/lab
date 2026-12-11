@@ -3111,3 +3111,18 @@ body.popin-ouverte { overflow: hidden; }
   .popin__chiffre { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .popin__voile, .popin__carte { transition: none; } }
+/* Pop-in mobile compacte (Hugo, 2026-12-11) : environ 40 % de l'écran,  */
+/* une bande photo fine puis le texte sur fond sombre. Une fenêtre qui  */
+/* masque la page dès l'arrivée est pénalisée par Google sur mobile.    */
+@media (max-width: 760px) {
+  .popin__carte { min-height: 0; max-height: 60vh; justify-content: flex-start; overflow-y: auto; }
+  .popin__photo.img { position: relative; inset: auto; height: 96px; flex: none; padding: 10px 56px 10px 12px; }
+  .popin__photo.img::before { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, var(--ink) 100%); }
+  .popin__photo .img__legende { font-size: 11px; line-height: 15px; }
+  .popin__corps { padding-top: 4px; }
+  .popin__badge { margin-bottom: var(--e-2); }
+  .popin__chiffre { font-size: 40px; margin-bottom: 4px; }
+  .popin__titre { font-size: 20px; }
+  .popin__texte { margin-bottom: var(--e-3); font-size: var(--t-1); }
+  .popin__non { margin-top: 4px; }
+}

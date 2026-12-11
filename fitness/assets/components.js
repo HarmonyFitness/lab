@@ -919,9 +919,14 @@ window.HF.vues = (function () {
       return toutes || ((!c.dates.ouverture || t >= Date.parse(c.dates.ouverture)) && t <= Date.parse(c.dates.fin));
     });
   }
+  /* Date en toutes lettres, « 1er » pour le premier du mois. */
+  function dateLongue(iso) {
+    var d = new Date(iso), m = d.toLocaleDateString('fr-CH', { month: 'long' });
+    return (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + m;
+  }
   function slidePromo(c, i) {
     var ms = Date.parse(c.dates.fin) - Date.now(), j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-    var reste = ms <= 0 ? 'jusqu\'au ' + new Date(c.dates.fin).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' })
+    var reste = ms <= 0 ? 'jusqu\'au ' + dateLongue(c.dates.fin)
       : j >= 1 ? 'plus que ' + j + ' j ' + h + ' h' : 'plus que ' + h + ' h';
     return '<a class="barre-promo__slide' + (i === 0 ? ' barre-promo__slide--actif' : '') + '" href="' + (H.racineSite || '') +
       'offre-du-moment/?campagne=' + esc(c.id) + '" style="--campagne:' + esc(c.couleur) + ';--campagne-texte:' + esc(c.texteSurCouleur) + '"' +
@@ -979,6 +984,7 @@ window.HF.vues = (function () {
     sl[i].classList.remove('barre-promo__slide--actif'); sl[i].setAttribute('aria-hidden', 'true'); sl[i].setAttribute('tabindex', '-1');
     sl[n].classList.add('barre-promo__slide--actif'); sl[n].removeAttribute('aria-hidden'); sl[n].removeAttribute('tabindex');
     if (pts.length) { pts[i].classList.remove('actif'); pts[n].classList.add('actif'); }
+    barre._depuis = Date.now();
     barre.style.setProperty('--campagne', sl[n].style.getPropertyValue('--campagne'));
     barre.style.setProperty('--campagne-texte', sl[n].style.getPropertyValue('--campagne-texte'));
   }
@@ -988,12 +994,17 @@ window.HF.vues = (function () {
       var b = e.target.closest && e.target.closest('[data-promo]');
       if (b) promoAller(b.closest('.barre-promo'), +b.getAttribute('data-promo'));
     });
+    /* Une info reste 10 s, une promo 6 s (Hugo, 2026-12-11) : les
+       horaires des fêtes ne doivent pas filer avant d'être lus. */
     setInterval(function () {
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.querySelectorAll('.barre-promo--slider').forEach(function (b) {
-        if (!b.matches(':hover') && !b.matches(':focus-within')) promoAller(b, 1);
+        if (b.matches(':hover') || b.matches(':focus-within')) { b._depuis = Date.now(); return; }
+        if (!b._depuis) { b._depuis = Date.now(); return; }
+        var info = b.querySelector('.barre-promo__slide--actif.barre-promo__slide--info');
+        if (Date.now() - b._depuis >= (info ? 10000 : 6000)) promoAller(b, 1);
       });
-    }, 6000);
+    }, 500);
   }
   function t0() { return Date.now(); }
 
@@ -1017,7 +1028,7 @@ window.HF.vues = (function () {
     var p = popinEnCours();
     if (!p) return '';
     var c = p.c || {}, h = c.hero || {};
-    var fin = new Date(p.dates.fin).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' });
+    var fin = dateLongue(p.dates.fin);
     var lien = c.id ? (H.racineSite || '') + 'offre-du-moment/?campagne=' + esc(c.id) + '&source=popin' : esc(p.lien || '#');
     return '<div class="popin" data-popin="' + esc(p.id) + '" data-delai="' + (p.delai || 8) + '" data-scroll="' + (p.scroll || 0.4) +
       '" data-pause="' + (p.pause || 24) + '" data-spec="Pop-in (campagne en cours)" hidden>' +
@@ -1027,7 +1038,7 @@ window.HF.vues = (function () {
         '<div class="img popin__photo"><span class="img__legende">' + esc(p.photo || h.photo || 'Photo de la campagne') + '</span></div>' +
         '<button type="button" class="popin__fermer" data-popin-fermer aria-label="Fermer">×</button>' +
         '<div class="popin__corps">' +
-          (c.badge ? '<p class="popin__badge">' + esc(c.badge) + ' · jusqu\'au ' + fin + '</p>' : '') +
+          (c.badge ? '<p class="popin__badge">' + esc(c.badge) + ', jusqu\'au ' + fin + '</p>' : '') +
           '<h2 class="popin__titre" id="popin-titre">' +
             (h.chiffre ? '<span class="popin__chiffre">' + esc(h.chiffre) + '</span> ' : '') + esc(p.titre) + '</h2>' +
           '<p class="popin__texte">' + esc(p.texte) + '</p>' +
@@ -1067,20 +1078,34 @@ window.HF.vues = (function () {
       if (e.shiftKey && (document.activeElement === a || document.activeElement === el.querySelector('.popin__carte'))) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     });
+    /* Règles d'affichage (Hugo, 2026-12-11) : pas sur Tarifs, Séance
+       d'essai ni Nous contacter (l'offre y est déjà, ou le visiteur fait
+       autre chose) ; une fois par visite ; jamais tant que le bandeau
+       cookies est ouvert, elle attend qu'il soit fermé. */
+    var popExclue = /\/(tarifs|seance-essai|nous-contacter)\//.test(location.pathname);
+    var cookiesOuverts = function () {
+      return !!document.querySelector('[data-bandeau-cookies]:not([hidden]), #axeptio_overlay .axeptio_mount');
+    };
+    var popTenter = function (el) {
+      if (cookiesOuverts()) { setTimeout(function () { popTenter(el); }, 1000); return; }
+      try { sessionStorage.setItem('hf-popin-vue', '1'); } catch (e) {}
+      popOuvrir(el);
+    };
     var popArmer = function () {
       var el = document.querySelector('.popin[data-popin]');
       if (!el) return false;
-      var voir = /[?&]popin=voir/.test(location.search), deja = 0;
-      try { deja = +localStorage.getItem(popCle(el)) || 0; } catch (e) {}
+      var voir = /[?&]popin=voir/.test(location.search), deja = 0, vue = false;
+      try { deja = +localStorage.getItem(popCle(el)) || 0; vue = !!sessionStorage.getItem('hf-popin-vue'); } catch (e) {}
+      if (!voir && (popExclue || vue)) return true;
       if (!voir && deja && Date.now() - deja < (+el.getAttribute('data-pause')) * 36e5) return true;
       if (voir) { setTimeout(function () { popOuvrir(el); }, 300); return true; }
       var ratio = +el.getAttribute('data-scroll');
       var surScroll = function () {
         var d = document.documentElement;
-        if ((window.scrollY + window.innerHeight) / d.scrollHeight >= ratio) { window.removeEventListener('scroll', surScroll); popOuvrir(el); }
+        if ((window.scrollY + window.innerHeight) / d.scrollHeight >= ratio) { window.removeEventListener('scroll', surScroll); popTenter(el); }
       };
       window.addEventListener('scroll', surScroll, { passive: true });
-      setTimeout(function () { window.removeEventListener('scroll', surScroll); popOuvrir(el); }, (+el.getAttribute('data-delai')) * 1000);
+      setTimeout(function () { window.removeEventListener('scroll', surScroll); popTenter(el); }, (+el.getAttribute('data-delai')) * 1000);
       return true;
     };
     var essais = 0, attente = setInterval(function () { if (popArmer() || ++essais > 20) clearInterval(attente); }, 250);

@@ -1597,7 +1597,7 @@ window.DATA.messagesBarre = [
 /* ------------------------------------------------------------------ */
 window.DATA.popins = [
   { id: 'popin-blackfriday-888', campagne: 'blackfriday-888',
-    titre: 'Votre abonnement fitness pour l\'année',
+    titre: 'Votre abonnement fitness, un seul prix',
     texte: '12 mois dans 7 clubs, ou 8 mois dans les 10 clubs. Payable sans frais en plusieurs fois.',
     cta: 'Je découvre l\'offre', delai: 8, scroll: 0.4, pause: 24 },
   { id: 'popin-rentree-250', campagne: 'rentree-250',

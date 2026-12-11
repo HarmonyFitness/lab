@@ -188,5 +188,5 @@ Le CMS doit conserver un historique des modifications (qui a modifié quoi et qu
 Pas de système de notification complexe requis au lancement. À raffiner selon les besoins des équipes en phase de conception.
 
 - **Message de barre** (FIT, 2026-12-11) : texte, texte court (mobile), lien facultatif (texte, texte court, URL), dates de début et de fin, clubs ciblés (vide = tout le site). Affiché dans la barre du haut avant les promos, sur fond bleu pâle.
-- **Pop-in** (FIT, 2026-12-11) : campagne liée (dates, badge, couleur, chiffre, photo, lien), titre, texte, libellé du bouton, délai (s), seuil de scroll (%), pause après fermeture (h). Une seule active à la fois.
+- **Pop-in** (FIT, 2026-12-11) : campagne liée (dates, badge, couleur, chiffre, photo, lien), titre, texte, libellé du bouton, délai (s), seuil de scroll (%), pause après fermeture (h). Une seule active à la fois. Règles d'affichage : une fois par visite ; jamais sur la landing, Tarifs, Séance d'essai, Nous contacter ; attend la fermeture du bandeau cookies. Dans la barre, une info reste 10 s, une promo 6 s.
 
