@@ -3061,3 +3061,4 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
   .texte-photo-encadre__photo .telephone { width: 220px; }
   .texte-photo-encadre__ligne:has(.telephone) .texte-photo-encadre__texte { padding-bottom: 0; }
 }
+.produit__barre--ligne { display: block; font-size: var(--t-3); font-weight: 400; margin-top: 2px; }

@@ -874,8 +874,9 @@ window.HF.vues = (function () {
   /* La racine du site, déduite de la même adresse : un composant qui
      renvoie vers une page sans recevoir de base (panneau coach) ne devine
      plus la profondeur de la page qui l'appelle. */
+  /* « - CHF 250 » (Hugo, 2026-12-11 : « -250 » se lit mal) ou « -15% ». */
   H.texteRemise = function (promo) {
-    return promo.remise.type === 'montant' ? '-CHF ' + promo.remise.valeur + '.–' : '-' + promo.remise.valeur + '%';
+    return promo.remise.type === 'montant' ? '- CHF ' + promo.remise.valeur : '-' + promo.remise.valeur + '%';
   };
   H.racineSite = (function () {
     var racine = new URL('../', new URL(dossierAssets, window.location.href)).pathname;
@@ -1709,7 +1710,7 @@ Object.assign(window.HF.vues, (function () {
 
   /* « -15% » ou « -CHF 250.– » : le montant suit l'écriture des prix. */
   function texteRemise(promo) {
-    return promo.remise.type === 'montant' ? '-CHF ' + promo.remise.valeur + '.–' : '-' + promo.remise.valeur + '%';
+    return window.HF.texteRemise(promo);
   }
 
   /* Photo d'illustration en tête de carte : elle humanise le produit.
@@ -1763,13 +1764,13 @@ Object.assign(window.HF.vues, (function () {
       '</span></span>';
   }
 
+  /* Prix remisé et son unité, puis le prix barré sur sa propre ligne
+     (Hugo, 2026-12-11 : collé au prix, il se coupait). */
   function blocPrix(pr, unite) {
+    var u = unite ? ' <span class="produit__prix-unite">' + unite + '</span>' : '';
     var barre = pr.promo
-      ? ' <span class="produit__barre">' + prixTexte(pr.valeurCatalogue) + '</span>' : '';
-    /* Prix remisé, prix barré, puis l'unité : "CHF 76.- CHF 89.- / mois".
-       L'unité en dernier porte sur les deux. */
-    return '<div class="produit__prix">' + prixTexte(pr.valeur) + barre +
-      (unite ? ' <span class="produit__prix-unite">' + unite + '</span>' : '') + '</div>';
+      ? '<span class="produit__barre produit__barre--ligne">' + prixTexte(pr.valeurCatalogue) + (unite ? ' ' + unite : '') + '</span>' : '';
+    return '<div class="produit__prix">' + prixTexte(pr.valeur) + u + barre + '</div>';
   }
 
   /* Une seule phrase pour dire la campagne, partout : son nom, la condition
@@ -1780,10 +1781,9 @@ Object.assign(window.HF.vues, (function () {
       ', jusqu\'au ' + esc(dateTexte(promo.validite ? promo.validite.fin : null));
   }
 
-  function ligneRemise(pr) {
-    if (!pr.promo) return '';
-    return '<p class="mention produit__promo">' + phrasePromo(pr.promo) + '</p>';
-  }
+  /* Plus de phrase de campagne sur la carte (Hugo, 2026-12-11 : inutile) :
+     la pastille, le prix barré et l'annonce en tête de section suffisent. */
+  function ligneRemise(pr) { return ''; }
 
   /* La campagne porte sur ce produit mais pas sur l'engagement affiché : on
      le dit, sans pastille ni prix barré, puisque ce prix-là n'est pas remisé.
