@@ -42,7 +42,7 @@
              Le bloc sort aussi sur une fiche partagée, dont l'entrée
              principale est un cours collectif : c'est là qu'il faut dire que
              dans certains clubs, la même pratique est un Extra. -->
-        <div x-show="aUnExtra()"
+        <div x-show="aUnExtra() && !estTraining()"
              x-html="cours ? HF.vues.blocExtraDuCours(cours, '../../') : ''"></div>
 
         <div id="creneaux" x-html="creneaux()"></div>
@@ -56,7 +56,7 @@
         <div x-html="cours ? HF.vues.articlesQuiCitent('cours', cours.id, '../../') : ''"></div>
 
         <div x-html="cours ? HF.vues.coursMemeObjectif(cours, '../../') : ''"></div>
-        <div x-html="HF.blocs.faq({ titre: 'Questions sur ' + (estFamille ? 'cette discipline' : 'ce cours'), spec: 'B.3 > Sport > Fiches cours', items: faq() }, etat)"></div>
+        <div x-html="HF.blocs.faq({ titre: 'Questions sur ' + (estFamille ? 'cette discipline' : estTraining() ? 'ce training' : 'ce cours'), spec: 'B.3 > Sport > Fiches cours', items: faq() }, etat)"></div>
 
         <div x-html="HF.vues.ctaEssai('../../', 'B.3 &gt; Sport &gt; Fiches cours')"></div>
       </main>
@@ -96,17 +96,30 @@ document.addEventListener('alpine:init', function () {
         /* « Intensité douce / modérée / intense » : le libellé du référentiel est au masculin. */
         if (co && V.nomIntensite(co.intensite)) faits.push('Intensité ' + V.nomIntensite(co.intensite).toLowerCase().replace(/^doux$/, 'douce').replace(/é$/, 'ée'));
         if (co && V.nomFormat(co.format)) faits.push(V.nomFormat(co.format));
-        var acces = !co ? '' : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
+        var training = this.estTraining();
+        var acces = !co ? '' : training ? this.ligneExtraTraining() : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
         return { titre: this.titre(), variante: 'lieu', spec: 'B.3 > Cours collectifs > H1 et title des pages cours',
-          photo: 'Photo ou vidéo du cours ' + this.titre(), texte: t.accroche,
+          photo: 'Photo ou vidéo du ' + (training ? 'training ' : 'cours ') + this.titre(), texte: t.accroche,
           corps: (faits.length ? '<p class="faits-cours">' + faits.map(HF.esc).join(' · ') + '</p>' : '') +
-            (acces ? '<p class="mention">' + acces + '</p>' : '') +
+            (acces ? (training ? acces : '<p class="mention">' + acces + '</p>') : '') +
             (this.estFamille ? '<p class="mention">Plusieurs façons de la pratiquer, présentées plus bas.</p>' : ''),
           actions: [{ libelle: 'Voir les créneaux', href: '#creneaux' },
-            { libelle: 'Essayer ce cours', href: '../../seance-essai/' + (co ? '?cours=' + co.id : ''), secondaire: true }] };
+            training ? { libelle: 'Ajouter à mon abonnement', href: '../../tarifs/#extras', secondaire: true }
+              : { libelle: 'Essayer ce cours', href: '../../seance-essai/' + (co ? '?cours=' + co.id : ''), secondaire: true }] };
+      },
+      /* Le prix de l'Extra, dit une fois, comme sur la page Small Group
+         Training : lu sur l'Extra, jamais écrit ici. */
+      ligneExtraTraining: function () {
+        var e = HF.regles.extraDesSgt(), f = HF.regles.formuleAvecExtras();
+        if (!e) return '';
+        return '<div class="sgt-prix"><p class="sgt-prix__ligne"><span class="extra__marque">Extra</span> <strong>' +
+          HF.prixTexte(HF.regles.prixExtra(e, '12mois').total) + '</strong> par an, ou <strong>' +
+          HF.prixTexte(HF.regles.prixExtra(e, 'sans').valeur) + '</strong> par mois sans engagement.</p>' +
+          '<p class="mention">Un seul Extra pour tous les Small Group Training. S\'ajoute à toutes les formules' +
+          (f ? ', compris dans la formule ' + HF.nomProduitHtml(f) : '') + '.</p></div>';
       },
       presentation: function () {
-        var t = this.texte(), quoi = this.estFamille ? 'cette discipline' : 'ce cours';
+        var t = this.texte(), quoi = this.estFamille ? 'cette discipline' : this.estTraining() ? 'ce training' : 'ce cours';
         var b = [];
         if (t.description.length) b.push({ type: 'texte', titre: 'En quoi consiste ' + quoi + ' ?', paragraphes: t.description });
         b.push({ type: 'texte', titre: 'Pour qui ?', paragraphes: [t.pourQui] });
@@ -142,6 +155,14 @@ document.addEventListener('alpine:init', function () {
       },
       /* Vrai dès qu'une des entrées de la fiche est un Extra, pas seulement
          l'entrée principale : une fiche partagée porte les deux formes. */
+      /* Un Small Group Training seul : toutes les entrées de la fiche sont
+         l'Extra. La page parle alors de « training », met le prix de
+         l'Extra dans le haut de page et propose de l'ajouter à
+         l'abonnement (Hugo, 2026-12-11). */
+      estTraining: function () {
+        var c = this.cours;
+        return !!c && !this.estFamille && HF.regles.coursDeLaFiche(c.id).every(function (x) { return x.estExtra && x.extra; });
+      },
       aUnExtra: function () {
         var c = this.cours;
         if (!c) return false;
@@ -201,8 +222,10 @@ document.addEventListener('alpine:init', function () {
             r: "Regardez l'objectif et l'intensité de chaque variante. En cas de doute, commencez par la plus douce ou demandez conseil au coach." });
         }
         if (this.cours && this.cours.estExtra) {
-          q.unshift({ q: 'Ce cours est-il inclus dans mon abonnement ?',
-            r: "Non : c'est un Extra, à ajouter à votre abonnement depuis la page Tarifs, dans les clubs qui le proposent." });
+          var f = HF.regles.formuleAvecExtras(), tr = this.estTraining();
+          q.unshift({ q: (tr ? 'Ce training est-il' : 'Ce cours est-il') + ' inclus dans mon abonnement ?',
+            r: "C'est un Extra : il s'ajoute à votre abonnement depuis la page Tarifs, dans les clubs qui le proposent" +
+              (f ? ', et il est compris dans la formule ' + f.nom : '') + '.' });
         }
         return q;
       }
