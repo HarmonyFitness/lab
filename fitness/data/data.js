@@ -260,7 +260,7 @@ window.DATA = {
   /*               où il apparaît (B.3 > Fiche coach dans le CMS)             */
   /* ------------------------------------------------------------------ */
   clubs: [
-    { id: 'blandonnet', nom: 'Blandonnet', ville: 'Blandonnet', quartier: 'Blandonnet', commune: 'Vernier', presentation: ['Harmony Blandonnet vous accueille à Vernier, route de Pré-Bois, dans un club au design moderne pensé pour s\'entraîner efficacement. C\'est un club Essential : plateau fitness et cours collectifs, avec un départ accompagné pour bien commencer.', 'Le plateau compte 87 machines réparties sur trois zones : musculation, cardio et entraînement fonctionnel. Côté cours collectifs, le planning mise sur des formats courts et efficaces : Les Mills Shapes, HIIT, Total Sculpt, Indoor Cycling, Cross Training, Pilates ou Hybrid Training by Harmony. Des physiothérapeutes reçoivent aussi au club, en cabinet comme en salle d\'entraînement, pour la rééducation et la prévention.', 'Le club est ouvert du lundi au vendredi, idéal pour une séance avant le travail ou à la pause de midi. Votre coach fixe avec vous vos objectifs, fait un bilan sportif et suit vos progrès. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'blandonnet', nom: 'Blandonnet', ville: 'Blandonnet', quartier: 'Blandonnet', commune: 'Vernier', presentation: ['Harmony Blandonnet vous accueille à Vernier, dans un club au design moderne. 87 machines sur trois zones : musculation, cardio et fonctionnel.', 'Au planning : Les Mills Shapes, HIIT, Indoor Cycling, Pilates ou Hybrid Training by Harmony. Des physiothérapeutes reçoivent aussi sur place.'],
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJq2rv7J1kjEcRplEJLkZ90Z0',
       gps: { lat: 46.2180, lng: 6.0850 },
@@ -268,7 +268,7 @@ window.DATA = {
       atouts: ['87 machines réparties sur 3 zones', 'Physiothérapeutes sur place'],
       proximite: ['meyrin', 'geneve-paquis'] },
 
-    { id: 'geneve-eaux-vives', nom: 'Genève · Eaux-Vives', ville: 'Genève', quartier: 'Eaux-Vives', commune: 'Genève', presentation: ['Harmony Eaux-Vives est un loft sportif baigné de lumière naturelle, rue du Nant, à deux minutes du Jet d\'eau. Un club Essential en plein centre de Genève, pour s\'entraîner avant le bureau, à midi ou le soir.', 'Le plateau réunit 67 machines, une zone cardio et un espace bien-être pour récupérer après l\'effort. Le planning propose une trentaine de cours collectifs par semaine : Les Mills Body Pump, Body Attack, Body Combat et RPM, HIIT, Abdo Flash, Pilates, Yoga, Gym douce ou Hybrid Training by Harmony.', 'Le club est ouvert 7 jours sur 7, tôt le matin en semaine et le week-end jusqu\'à 18h. Nos coachs vous accompagnent du bilan de départ jusqu\'à vos premiers résultats, et le coaching personnel est possible sur place. Venez tester le club avec une séance d\'essai à CHF 20.–, déduits de votre abonnement avec engagement.'],
+    { id: 'geneve-eaux-vives', nom: 'Genève · Eaux-Vives', ville: 'Genève', quartier: 'Eaux-Vives', commune: 'Genève', presentation: ['Harmony Eaux-Vives est un loft sportif lumineux, à deux minutes du Jet d\'eau. Ouvert 7 jours sur 7, en plein centre de Genève.', '67 machines, un espace bien-être et une trentaine de cours par semaine, dont Les Mills Body Pump, Body Combat et RPM, Yoga et Pilates.'],
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJj5QgYzZljEcR0KlGgBRvmt8',
       gps: { lat: 46.2040, lng: 6.1620 },
@@ -276,7 +276,7 @@ window.DATA = {
       atouts: ['À 2 minutes du Jet d\'eau', 'Un loft lumineux'],
       proximite: ['geneve-paquis', 'veyrier'] },
 
-    { id: 'geneve-la-praille', nom: 'Genève · La Praille', ville: 'Genève', quartier: 'La Praille', commune: 'Carouge', presentation: ['Harmony La Praille réunit le meilleur du fitness, de l\'aqua et du bien-être dans le centre commercial de La Praille, à Grand-Lancy. C\'est un club Premium : plateau fitness, cours collectifs, piscine et espace bien-être au même endroit.', 'Le plateau compte 67 machines. Le planning est l\'un des plus complets du groupe, avec plus de 70 cours collectifs par semaine : Aqua Bike, Aqua Jogger et Aqua Gym dans le bassin, Les Mills Body Pump, Body Attack, RPM, Sprint et Ceremony en salle, mais aussi Yoga, Pilates, TRX Pilates, HIIT Boxing ou Flow. Après l\'effort, l\'espace bien-être vous attend avec son sauna.', 'Les physiothérapeutes de Lifenergy consultent sur place, et des masseurs complètent l\'offre de soins. Votre coach vous aide à fixer vos objectifs, fait un bilan sportif complet et suit vos résultats. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'geneve-la-praille', nom: 'Genève · La Praille', ville: 'Genève', quartier: 'La Praille', commune: 'Carouge', presentation: ['Harmony La Praille réunit fitness, aqua et bien-être dans le centre commercial de La Praille, à Grand-Lancy.', '67 machines, une piscine, un sauna et plus de 70 cours par semaine, de l\'Aqua Bike au Body Pump. Physiothérapeutes et masseurs sur place.'],
       canton: 'Genève', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ9c-VdiJ7jEcRzngWR515s6g',
       gps: { lat: 46.1830, lng: 6.1280 },
@@ -284,7 +284,7 @@ window.DATA = {
       atouts: ['Piscine et espace bien-être', 'Plus de 70 cours par semaine'],
       proximite: ['veyrier', 'geneve-eaux-vives'] },
 
-    { id: 'geneve-paquis', nom: 'Genève · Pâquis', ville: 'Genève', quartier: 'Pâquis', commune: 'Genève', presentation: ['Gym by Harmony est notre club au cœur des Pâquis, rue Jean-Charles-Amat, à quelques minutes de la gare Cornavin. Une offre fitness simple et efficace, ouverte tous les jours de 6h à 23h, pour vous entraîner quand ça vous arrange.', 'Le club rassemble tout ce qu\'il faut pour un entraînement libre : musculation, cardio, cross training et un espace street workout pour le poids du corps. Le matériel est récent, le nettoyage est renforcé et une équipe qualifiée est présente sur place pour vous conseiller. Des événements ponctuels animent la vie du club.', 'Envie d\'un cadre ? Le coaching personnel commence par un bilan sportif, puis votre coach vous aide à fixer vos objectifs et votre rythme. Le club est tout proche de la Martial Arts Academy. Pour le découvrir, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'geneve-paquis', nom: 'Genève · Pâquis', ville: 'Genève', quartier: 'Pâquis', commune: 'Genève', presentation: ['Gym by Harmony, c\'est le fitness simple et efficace au cœur des Pâquis, ouvert tous les jours de 6h à 23h.', 'Musculation, cardio, cross training et street workout, avec du matériel récent et une équipe présente pour vous conseiller.'],
       canton: 'Genève', categorie: 'gym', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ02aj305ljEcRvmuY4sButrc',
       gps: { lat: 46.2120, lng: 6.1480 },
@@ -292,7 +292,7 @@ window.DATA = {
       atouts: ['Ouvert 7 jours sur 7, de 6h à 23h', 'Street workout et cross training'],
       proximite: ['geneve-eaux-vives', 'blandonnet'] },
 
-    { id: 'meyrin', nom: 'Meyrin', ville: 'Meyrin', quartier: null, commune: 'Meyrin', presentation: ['Harmony Meyrin est l\'un de nos clubs les plus récents : 1 000 m² rue de la Bergère, avec des machines connectées de dernière génération. Un club Essential pour s\'entraîner dans un cadre neuf et bien équipé.', 'Le plateau compte 45 machines connectées pour suivre vos séances et vos progrès. Près de 30 cours collectifs par semaine complètent le plateau : Les Mills Body Pump, Body Attack, Body Balance, RPM et Ceremony, Cardio Sculpt, Circuit Training, Indoor Cycling, Yoga, Pilates ou Zumba. Deux espaces bien-être, avec sauna, permettent de récupérer après l\'effort.', 'Le club dispose aussi de quatre espaces de physiothérapie, où les physiothérapeutes de l\'Hôpital de la Tour assurent rééducation et prévention. Le coaching personnel est possible sur place. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'meyrin', nom: 'Meyrin', ville: 'Meyrin', quartier: null, commune: 'Meyrin', presentation: ['Harmony Meyrin, c\'est 1 000 m² neufs et 45 machines connectées pour suivre vos séances et vos progrès.', 'Près de 30 cours par semaine, deux espaces bien-être avec sauna et des physiothérapeutes de l\'Hôpital de la Tour sur place.'],
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJ1Zw1QU9jjEcRr5svqVIEeGc',
       gps: { lat: 46.2330, lng: 6.0800 },
@@ -301,7 +301,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['blandonnet', 'versoix'] },
 
-    { id: 'versoix', nom: 'Versoix', ville: 'Versoix', quartier: null, commune: 'Versoix', presentation: ['Harmony Versoix est un club nouvelle génération, dans un loft lumineux au chemin de la Scie. Ouvert 7 jours sur 7 de 6h à 23h, c\'est le club Essential qui s\'adapte le mieux à votre emploi du temps.', 'Le plateau compte 81 machines connectées, une zone cardio et un espace bien-être. Le planning propose une vingtaine de cours collectifs par semaine, avec quelques formats qu\'on ne trouve pas partout : Muay Thaï, boxe anglaise, salsa et Les Mills Grit, en plus des classiques Body Pump, RPM, Ceremony, Pilates, Yoga, Zumba ou Total Sculpt.', 'Les physiothérapeutes de l\'Hôpital de la Tour consultent au club, et le coaching personnel est possible sur place pour un programme fait pour vous. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'versoix', nom: 'Versoix', ville: 'Versoix', quartier: null, commune: 'Versoix', presentation: ['Harmony Versoix est un club nouvelle génération dans un loft lumineux, ouvert tous les jours de 6h à 23h.', '81 machines connectées, un espace bien-être et des cours qu\'on ne trouve pas partout : Muay Thaï, boxe anglaise, salsa et Les Mills Grit.'],
       canton: 'Genève', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJycmIAHtmjEcR5_Um4vZnBjU',
       gps: { lat: 46.2830, lng: 6.1620 },
@@ -310,7 +310,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['meyrin', 'gland'] },
 
-    { id: 'veyrier', nom: 'Veyrier', ville: 'Veyrier', quartier: null, commune: 'Veyrier', presentation: ['Harmony Veyrier est un club familial au pied du Salève, avenue du Grand-Salève. C\'est un club Premium : plateau fitness, cours collectifs, piscine, école de natation et espace bien-être, pour que chacun trouve son activité.', 'Le plateau compte 89 machines. Le planning mêle cours en salle et cours aquatiques : Aqua Bike, Aqua Palmes, Aqua Gym, Aqua Jogger ou Aqua Zumba dans le bassin, Les Mills Body Pump et Body Combat, Indoor Cycling, Training Boxing, Hatha Yoga, Air Yoga, Yoga Dos ou Pilates en salle. L\'école de natation accueille les enfants comme les adultes, avec de nombreuses activités pour les plus jeunes.', 'Après l\'effort, profitez de l\'espace bien-être et du sauna. Les physiothérapeutes de Lifenergy consultent sur place, et le coaching personnel commence par un bilan sportif complet. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'veyrier', nom: 'Veyrier', ville: 'Veyrier', quartier: null, commune: 'Veyrier', presentation: ['Harmony Veyrier est un club familial au pied du Salève, avec piscine, école de natation et espace bien-être.', '89 machines et un planning qui mêle cours aquatiques et cours en salle, de l\'Aqua Palmes au Body Combat. Physiothérapeutes sur place.'],
       canton: 'Genève', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJj3JCZ3dwjEcRT2bplDewJ8A',
       gps: { lat: 46.1650, lng: 6.1840 },
@@ -319,7 +319,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['geneve-la-praille', 'geneve-eaux-vives'] },
 
-    { id: 'denges', nom: 'Denges', ville: 'Denges', quartier: null, commune: 'Denges', presentation: ['Harmony Denges vous accueille dans un cadre de verdure, à La Crosette, près de Morges. C\'est un club Premium : plateau fitness, cours collectifs, piscine, école de natation et espace bien-être.', 'La piscine offre deux ambiances, pour les cours aquatiques comme pour la nage : Aqua Bike, Aqua Fitness, Aqua Power et Aqua Gym. En salle, le planning va du cardio au bien-être : Les Mills Body Pump et Body Attack, HIIT Force, Indoor Cycling, Cross Training, TRX, mais aussi Yoga, Yoga thérapeutique, Pilates, Pilates privilège en petit groupe de 6 à 8 personnes, Stretching et Gym douce dos. L\'école de natation accueille bébés, enfants et adultes.', 'Le club est ouvert dès 6h en semaine et le week-end. Massages et physiothérapie complètent l\'offre bien-être, et le coaching personnel commence par un bilan sportif complet. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'denges', nom: 'Denges', ville: 'Denges', quartier: null, commune: 'Denges', presentation: ['Harmony Denges vous accueille dans un cadre de verdure, près de Morges, avec une piscine aux deux ambiances.', 'Cours aquatiques, Body Pump, Yoga thérapeutique ou Pilates en petit groupe, école de natation, massages et physiothérapie.'],
       canton: 'Vaud', categorie: 'premium', bassin: true,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJjfDX1SUxjEcRK9e_-tE6LRU',
       gps: { lat: 46.5320, lng: 6.5350 },
@@ -328,7 +328,7 @@ window.DATA = {
       soins: ['massage', 'physiotherapie'],
       proximite: ['gland', 'signy'] },
 
-    { id: 'gland', nom: 'Gland', ville: 'Gland', quartier: null, commune: 'Gland', presentation: ['Harmony Gland est un loft sportif plein de lumière, route Suisse, à deux minutes du lac et de la plage de Gland. Un club Essential pour vous entraîner dans un cadre agréable, entre Nyon et Rolle.', 'Le plateau compte 58 machines, une zone d\'entraînement libre et un espace bien-être avec sauna. Le planning propose près de 30 cours collectifs par semaine : Les Mills RPM, Body Pump, Body Balance, Sprint et Core, Cardio Sculpt, Zumba, Pilates, Yoga ou Stretching.', 'Les physiothérapeutes de Mon Physio consultent sur place, et le coaching personnel est possible pour un programme fait pour vous. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'gland', nom: 'Gland', ville: 'Gland', quartier: null, commune: 'Gland', presentation: ['Harmony Gland est un loft sportif plein de lumière, à deux minutes du lac et de la plage.', '58 machines, un espace bien-être avec sauna et près de 30 cours par semaine, dont RPM, Body Pump et Yoga. Physiothérapeutes sur place.'],
       canton: 'Vaud', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJL49DL4JDjEcROHsTxqQ3D0o',
       gps: { lat: 46.4200, lng: 6.2680 },
@@ -337,7 +337,7 @@ window.DATA = {
       soins: ['physiotherapie'],
       proximite: ['signy', 'versoix'] },
 
-    { id: 'signy', nom: 'Signy', ville: 'Signy', quartier: null, commune: 'Signy-Avenex', presentation: ['Harmony Signy, rue des Fléchères, est le club où Harmony a pris sa source. Vous vous entraînez ici avec vue sur le lac et les Alpes. C\'est un club Essential : plateau fitness, cours collectifs et bien-être.', 'Avec 93 machines, c\'est l\'un des plateaux les mieux équipés du groupe, avec une zone cardio dédiée. Trois espaces bien-être, dont le sauna, permettent de récupérer après l\'effort. Le planning propose environ 25 cours collectifs par semaine : Les Mills Body Pump, Body Combat, Body Balance, RPM et Ceremony, Cardio Sculpt, Total Sculpt, Pilates, Yoga Vinyasa, Zumba ou Move & Mind.', 'Nos coachs vous accompagnent du bilan de départ jusqu\'à vos résultats, et le coaching personnel est possible sur place. Pour découvrir le club, réservez une séance d\'essai à CHF 20.–, déduits si vous vous abonnez avec engagement.'],
+    { id: 'signy', nom: 'Signy', ville: 'Signy', quartier: null, commune: 'Signy-Avenex', presentation: ['Harmony Signy est le club où Harmony a pris sa source, avec vue sur le lac et les Alpes.', '93 machines, trois espaces bien-être et environ 25 cours par semaine, de Body Combat à Yoga Vinyasa.'],
       canton: 'Vaud', categorie: 'essential', bassin: false,
       adresse: null, horaires: null, tel: null, email: null, whatsapp: null, googlePlaceId: 'ChIJUTdbmMJcjEcRj6MjKnJQoPM',
       gps: { lat: 46.3900, lng: 6.2260 },

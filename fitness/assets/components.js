@@ -3643,7 +3643,7 @@ Object.assign(window.HF.vues, (function () {
       (quand ? ' · ' + quand : '') + '</span>';
   }
 
-  /* B.3 > SEO des pages clubs : 200 à 300 mots écrits pour chaque club,
+  /* B.3 > SEO des pages clubs : un texte propre à chaque club, court (Hugo, 2026-12-11 : 200 à 300 mots trop long, deux phrases suffisent),
      « pas le même texte avec le nom changé ». Champ presentation de la
      fiche club (section 7) ; tant qu'il est vide, un lorem ipsum à la
      longueur attendue tient la place (Q77 : qui l'écrit, où il va). */
@@ -3653,7 +3653,7 @@ Object.assign(window.HF.vues, (function () {
       'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
       'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.'
     ];
-    return '<section class="presentation-club" data-spec="B.3 > SEO des pages clubs (200 à 300 mots)">' +
+    return '<section class="presentation-club" data-spec="B.3 > SEO des pages clubs (texte court propre au club)">' +
       '<h2>Harmony ' + esc(c.nom) + ' en quelques mots</h2>' +
       paragraphes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
   }
