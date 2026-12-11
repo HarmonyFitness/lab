@@ -83,7 +83,7 @@ window.DATA = {
     paiementFractionne: {
       partenaire: 'HeyLight',
       fois: 12,
-      mention: "Payable en une fois, ou en 12 fois sans frais avec HeyLight, sous réserve d'acceptation."
+      mention: "Ou en 12 fois sans frais avec HeyLight, sous réserve d'acceptation."
     },
 
     /* B.3 > Page Tarifs > trame > 4 : "plateau fitness, cours collectifs,
@@ -380,21 +380,21 @@ window.DATA = {
       '2026': {
         nom: 'Remboursement après paiement',
         infobulle: 'Votre assurance complémentaire peut rembourser une partie de votre abonnement, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle.',
-        note: 'Essential et Premium peuvent être remboursés en partie par votre assurance complémentaire, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
+        note: 'Essential, Premium et Premium Platinum peuvent être remboursés en partie par votre assurance complémentaire, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
       },
       '2027': {
         nom: 'Paiement direct par l\'assurance',
         infobulle: 'Votre assurance complémentaire peut payer directement une partie de votre abonnement, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle.',
-        note: 'Avec certaines assurances complémentaires, une partie d\'Essential et de Premium est payée directement par l\'assurance, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
+        note: 'Avec certaines assurances complémentaires, une partie d\'Essential, de Premium et de Premium Platinum est payée directement par l\'assurance, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
       }
     },
     lienNote: 'Comment faire',
     faq: {
       q: 'Mon abonnement est-il remboursé par mon assurance ?',
-      r: "Les formules Essential et Premium peuvent l'être, pas la formule Gym. Selon votre contrat d'assurance complémentaire, le remboursement va de {min} à {max} par an. Le montant dépend de votre assurance : vérifiez auprès d'elle. Pour en profiter :",
+      r: "Les formules Essential, Premium et Premium Platinum peuvent l'être, pas la formule Gym. Selon votre contrat d'assurance complémentaire, le remboursement va de {min} à {max} par an. Le montant dépend de votre assurance : vérifiez auprès d'elle. Pour en profiter :",
       etapes: [
         "Vérifiez dans votre contrat d'assurance complémentaire la prise en charge des abonnements de fitness.",
-        'Choisissez une formule Essential ou Premium et souscrivez en ligne.',
+        'Choisissez une formule Essential, Premium ou Premium Platinum et souscrivez en ligne.',
         "Téléchargez votre attestation d'abonnement dans votre espace membre. [Point à confirmer]",
         "Envoyez-la à votre assurance, avec votre facture. Elle vous rembourse sa part."
       ]

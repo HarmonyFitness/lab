@@ -2914,3 +2914,8 @@ p.indispo:has(.lien-texte)::before { background: var(--ink); }
 p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .produit__frais--sans { color: var(--accent-fonce); font-weight: 600; }
 .produit__vers12, .reglage__aide .lien-bouton { color: var(--accent-fonce); font-weight: 600; }
+/* HeyLight sous le total 12 mois, en clair (2026-12-11). */
+.produit__fractionne { display: block; margin-top: 2px; }
+/* « 12 mois : CHF X / mois » : un lien simple, sans gras, pour laisser le
+   bouton seule action forte de la carte. */
+.produit__vers12 { font-weight: 400; }

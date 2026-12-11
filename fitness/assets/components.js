@@ -1786,14 +1786,14 @@ Object.assign(window.HF.vues, (function () {
         /* Un lien qui passe la page en 12 mois : le moment où l'on compare
            est celui où l'on bascule (Hugo, 2026-12-11). */
         ? '<button type="button" class="produit__vers12" data-act="engagement" data-id="12mois">' +
-          'Passer à 12 mois : ' + prixTexte(pr12.valeur) + ' / mois</button>'
+          '12 mois : ' + prixTexte(pr12.valeur) + ' / mois</button>'
         : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) +
           /* 12 fois sans frais par HeyLight, sous réserve d'acceptation
-             (Hugo, 2026-12-11) : dit dans un point d'info, la carte ne
-             grandit pas. */
+             (Hugo, 2026-12-11) : en clair sous le total, pas dans un point
+             d'info. C'est une condition sur le prix par mois affiché en
+             gros, elle doit se lire sans chercher. */
           (etat.engagement === '12mois' && D.referentiels.paiementFractionne
-            ? '<span class="infobulle"><button type="button" class="infobulle__point" aria-label="Modes de paiement">i</button>' +
-              '<span class="infobulle__contenu" role="note">' + esc(D.referentiels.paiementFractionne.mention) + '</span></span>'
+            ? '<span class="produit__fractionne">' + esc(D.referentiels.paiementFractionne.mention) + '</span>'
             : '');
       bas =
         blocPrix(pr, '/ mois') +
