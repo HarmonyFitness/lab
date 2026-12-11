@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11r">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11s">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -19,8 +19,8 @@
     <!-- Ordre revu le 2026-12-11 (Hugo : « la liste des SGT arrive trop
          tard, on a à la fois une section prix et un CTA prix après la
          liste »). Le prix une fois, dans le hero, avec une seule action ;
-         la liste juste après ; le principe ensuite, pour qui veut en savoir
-         plus ; l'essai pour finir. -->
+         le format expliqué (comment ça marche) avant de montrer les
+         trainings ; l'essai pour finir. -->
     <section class="sgt-hero" data-spec="B.3 &gt; Titres de la branche Sport">
       <h1>Small Group Training : l'entraînement en petit groupe</h1>
       <p class="sgt-hero__sous-titre">Un coach pour quelques personnes, en Extra de votre abonnement.</p>
@@ -33,6 +33,15 @@
         <p class="mention">S'ajoute à toutes les formules. Compris dans la formule
           <span x-html="HF.nomProduitHtml(HF.regles.formuleAvecExtras())"></span>.</p>
         <p><a class="btn" href="../../tarifs/#extras">Ajouter à mon abonnement</a></p>
+      </div>
+    </section>
+
+    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
+      <h2>Comment ça marche</h2>
+      <div class="grille grille--3">
+        <template x-for="b in principe" :key="b.titre">
+          <div class="colonne"><h3 x-text="b.titre"></h3><p x-text="b.texte"></p></div>
+        </template>
       </div>
     </section>
 
@@ -54,21 +63,13 @@
       </div>
     </section>
 
-    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-      <h2>Comment ça marche</h2>
-      <div class="grille grille--3">
-        <template x-for="b in principe" :key="b.titre">
-          <div class="colonne"><h3 x-text="b.titre"></h3><p x-text="b.texte"></p></div>
-        </template>
-      </div>
-    </section>
 
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Sport > Small Group Training (hub)')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11r"></script>
-<script src="../../assets/components.js?v=2026-12-11r"></script>
+<script src="../../data/data.js?v=2026-12-11s"></script>
+<script src="../../assets/components.js?v=2026-12-11s"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -92,6 +93,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11r"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11s"></script>
 </body>
 </html>
