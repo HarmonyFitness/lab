@@ -1490,8 +1490,8 @@ window.HF.vues = (function () {
          propose de basculer. Un fait sur le prix, jamais « offert ». */
       (!mo ? '' : etat.engagement === '12mois'
         ? '<p class="mention reglage__aide">12 mois au prix de ' + mo.payes + ' mensualités.</p>'
-        : '<p class="mention reglage__aide">Avec 12 mois : ' + mo.payes +
-          ' mensualités au lieu de 12. <button type="button" class="lien-bouton" data-act="engagement" data-id="12mois">Passer à 12 mois</button></p>');
+        : '<p class="mention reglage__aide">12 mois au prix de ' + mo.payes +
+          '. <button type="button" class="lien-bouton" data-act="engagement" data-id="12mois">Passer à 12 mois</button></p>');
   }
   /* Le bouton d'une carte cliquable (Hugo, 2026-10-23) : une surface
      cliquable sans bouton ne se devine pas. Toute la carte reste le lien

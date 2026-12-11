@@ -2895,6 +2895,6 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
 .reglage__aide { contain: inline-size; }
 @media (max-width: 899px) { .reglage--engagement { width: 100%; } }
 @media (min-width: 900px) {
-  .reglage--engagement { width: 27rem; }
+  .reglage--engagement { width: 15.5rem; }
   .reglage__aide { contain: none; white-space: nowrap; }
 }
