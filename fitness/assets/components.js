@@ -5053,7 +5053,8 @@ window.HF.defiler = function (bouton, sens) {
     return 'ouverte';
   }
   function dateLongue(iso) {
-    return new Date(iso).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' });
+    var d = new Date(iso);
+    return (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + d.toLocaleDateString('fr-CH', { month: 'long' });
   }
   /* Le temps qui reste, en clair. Passée la date (exemple rejoué hors de
      sa période), on dit la date de fin plutôt qu'un décompte négatif. */

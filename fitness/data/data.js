@@ -575,24 +575,24 @@ window.DATA = {
        "duree" est le même champ que sur les offres : une durée en toutes
        lettres, affichée telle quelle. */
     { id: 'carnet-gym-5', photo: 'Photo entrée du club', type: 'carnet', nom: 'Carnet de 5 entrées Gym', categorie: 'gym', ordre: 1,
-      nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 5, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans le club Gym.', idMetier: null },
     { id: 'carnet-gym-10', photo: 'Photo entrée du club', type: 'carnet', nom: 'Carnet de 10 entrées Gym', categorie: 'gym', ordre: 2,
-      nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 10, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans le club Gym.', idMetier: null },
 
     { id: 'carnet-essential-5', photo: 'Photo cours collectif en salle', type: 'carnet', nom: 'Carnet de 5 entrées Essential', categorie: 'essential', ordre: 3,
-      nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 5, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans les clubs Essential et Gym.', idMetier: null },
     { id: 'carnet-essential-10', photo: 'Photo cours collectif en salle', type: 'carnet', nom: 'Carnet de 10 entrées Essential', categorie: 'essential', ordre: 4,
-      nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 10, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans les clubs Essential et Gym.', idMetier: null },
 
     { id: 'carnet-premium-5', photo: 'Photo cours aquatique', type: 'carnet', nom: 'Carnet de 5 entrées Premium', categorie: 'premium', ordre: 5,
-      nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 5, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans tous les clubs.', idMetier: null },
     { id: 'carnet-premium-10', photo: 'Photo cours aquatique', type: 'carnet', nom: 'Carnet de 10 entrées Premium', categorie: 'premium', ordre: 6,
-      nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
+      nbEntrees: 10, duree: '3 mois', prix: { adulte: { unique: null } },
       conditions: 'Valables 3 mois dans tous les clubs.', idMetier: null }
   ],
 

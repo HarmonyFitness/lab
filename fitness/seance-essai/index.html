@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Séance d'essai | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zx">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zy">
 </head>
 <body>
 
@@ -182,8 +182,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zx"></script>
-<script src="../assets/components.js?v=2026-12-11zx"></script>
+<script src="../data/data.js?v=2026-12-11zy"></script>
+<script src="../assets/components.js?v=2026-12-11zy"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEssai', function () {
@@ -223,7 +223,7 @@ document.addEventListener('alpine:init', function () {
       dateLisible: function () {
         if (!this.etat.essaiDate) return '';
         var d = new Date(this.etat.essaiDate + 'T12:00:00');
-        return 'du ' + d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' });
+        return 'du ' + d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/(^|\s)1(\s)/, '$11er$2');
       },
       /* Chaque erreur nomme le problème et la façon d'en sortir. Le focus va
          au premier champ en faute, pour le clavier comme pour le lecteur
@@ -261,7 +261,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zx"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zy"></script>
 
 </body>
 </html>
