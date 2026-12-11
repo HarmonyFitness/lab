@@ -198,14 +198,17 @@ window.DATA = {
       referent: false,
       /* Ce que la catégorie ouvre, en version courte : pastille longue
          (hero de la page club, choix du club). À valider par Harmony. */
-      ouvre: 'plateau fitness, horaires élargis',
+      ouvre: 'plateau fitness en autonomie, 7 jours sur 7',
       nom: 'Gym',
       lettre: 'G',
       forme: 'triangle',
-      promesse: 'Un plateau fitness complet, accessible sur une plage horaire plus large.',
+      /* Ce qui distingue Gym (Hugo, 2026-12-11) : les horaires, le 7/7,
+         l'autonomie, pas de coaching, et donc le prix. « Horaires élargis »
+         seul ne suffisait plus : Versoix (Essential) ouvre aussi 6h-23h. */
+      promesse: "Un plateau fitness en autonomie, ouvert 7 jours sur 7 de 6h à 23h. Sans cours ni coaching, d'où un prix plus doux.",
       promesseAValider: false,
       socle: [
-        'Plateau fitness complet, horaires élargis',
+        'Plateau fitness en autonomie, 7 jours sur 7 de 6h à 23h',
         'Pas de cours collectifs : des Small Group Training y sont proposés en Extra'
       ],
       ligneAcces: 'Accessible avec toutes nos formules',
@@ -378,8 +381,8 @@ window.DATA = {
   textesCategories: {
     intro: 'Chaque club a une catégorie. Votre formule ouvre les clubs de sa catégorie et ceux des catégories en dessous.',
     etoiles: {
-      oui: 'Club référencé et labellisé fitness-guide.ch, {n} étoiles : votre abonnement peut être remboursé en partie par votre assurance complémentaire.',
-      non: 'Club non labellisé fitness-guide.ch : pas de remboursement par l\'assurance.'
+      oui: 'Label fitness-guide.ch : remboursable en partie par votre assurance complémentaire',
+      non: 'Sans label fitness-guide.ch : pas de remboursement par l\'assurance'
     },
     pourquoi: {
       titre: 'Des clubs référencés et labellisés',

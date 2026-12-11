@@ -2990,5 +2990,5 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .categories .cat-etoiles { font-size: var(--t-2); line-height: 20px; color: var(--ink); margin: var(--e-3) 0; }
 .cat-etoiles__note { color: var(--niveau); letter-spacing: 1px; margin-right: 4px; }
 .categories__pourquoi { margin-top: var(--e-6); padding-top: var(--e-5); border-top: 1px solid var(--line); max-width: 72ch; }
-.categories__pourquoi h3 { font-size: var(--t-4); margin-bottom: var(--e-2); }
+.categories__pourquoi h3 { margin-bottom: var(--e-2); }
 .categories__pourquoi p { color: var(--ink-muted); }

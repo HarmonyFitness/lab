@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Nos clubs de fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zh">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zj">
 </head>
 <body>
 
@@ -52,7 +52,10 @@
                 @click="filtres = { formule: '', equipement: '', cours: '' }"
                 x-show="filtres.formule || filtres.equipement || filtres.cours">Tout afficher</button>
       </div>
-      <p class="mention" x-text="resultats().length + ' club' + (resultats().length > 1 ? 's' : '')"></p>
+      <!-- Le filtre « Ma formule » parle de catégories que la page explique
+           plus bas : le lien y mène tout de suite (critique du 2026-12-11). -->
+      <p class="mention"><span x-text="resultats().length + ' club' + (resultats().length > 1 ? 's' : '')"></span> ·
+        <a class="lien-texte" href="#categories">Ce qui change d'une catégorie à l'autre</a></p>
       <!-- Mobile : le bouton de la carte vient avant la liste, pas après les
            dix cartes (B.3 : « bouton Voir sur la carte sur mobile »). -->
       <div class="mobile-seulement" style="margin-top:8px">
@@ -98,10 +101,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zh"></script>
+<script src="../data/data.js?v=2026-12-11zj"></script>
 <!-- Copie Google relevée chaque mois : adresses des clubs (2026-11-30, le hub affichait [adresse]). -->
-<script>document.write('<script src="../data/google.js?v=2026-12-11zh&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-12-11zh"></script>
+<script>document.write('<script src="../data/google.js?v=2026-12-11zj&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-12-11zj"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClubs', function () {
@@ -126,7 +129,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zh"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zj"></script>
 
 </body>
 </html>

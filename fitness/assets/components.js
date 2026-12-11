@@ -1305,10 +1305,12 @@ window.HF.vues = (function () {
         return '<div class="colonne">' +
           '<h3>' + labelCat(cat, 'Club ' + cat.nom) + '</h3>' +
           '<p>' + esc(cat.promesse) + aValider(cat.promesseAValider) + '</p>' +
-          (o.court ? '' : '<ul class="puces">' + cat.socle.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>') +
+          /* Plus de puces (critique du 2026-12-11) : elles redisaient la
+             promesse. Une ligne d'accès au lieu de deux : la formule et le
+             nombre de clubs, détail au point d'info. */
           etoiles(cat) +
-          '<p class="ligne-acces">' + esc(cat.ligneAcces) + '</p>' +
-          '<p class="mention">' + esc(R.ligneAcces(cat.id)) +
+          '<p class="ligne-acces">' + esc(cat.ligneAcces.replace('Accessible ', '').replace(/^./, function (x) { return x.toUpperCase(); })) +
+          ' · ' + esc(R.ligneAcces(cat.id)) +
           /* H.vues est lu à l'appel, pas à la définition : ce module est le
              premier chargé, infoClubs arrive avec le suivant. */
           H.vues.infoClubs(cat.id) + '</p></div>';
