@@ -2868,3 +2868,9 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
 /* Premium Platinum : la ligne du remboursement après les Extras, séparée
    d'eux par un peu d'air. */
 .produit__inclus--base .produit__inclus-assurance { margin-top: var(--e-2); }
+/* « 2 mois offerts » dans le segment 12 mois (Hugo, 2026-12-11) : une
+   pastille en noir et blanc, qui s'inverse quand le segment est choisi. */
+.segments__gain { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+  font-size: var(--t-1); font-weight: 600; line-height: 1.4; vertical-align: 1px;
+  background: var(--ink); color: #fff; }
+.segments button[aria-pressed="true"] .segments__gain { background: #fff; color: var(--ink); }

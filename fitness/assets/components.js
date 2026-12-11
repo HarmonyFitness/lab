@@ -1457,12 +1457,35 @@ window.HF.vues = (function () {
       '<p class="mention" style="margin-top:6px">Justificatif d\'âge demandé en club.</p></div>';
   }
 
+  /* Mois offerts par l'engagement 12 mois, déduits des prix (Hugo,
+     2026-12-11 : « 12 mois au prix de 10 mensualités »). Pour chaque
+     formule, le total 12 mois divisé par le prix sans engagement donne le
+     nombre de mensualités payées. Toutes les formules doivent tomber
+     d'accord, sinon on ne dit rien : une phrase fausse sur une formule
+     serait pire que pas de phrase. */
+  function moisOfferts() {
+    var n = null, ok = true;
+    D.produits.forEach(function (p) {
+      if (p.type !== 'formule' || !p.prix) return;
+      Object.keys(p.prix).forEach(function (t) {
+        var x = p.prix[t];
+        if (typeof x.sans !== 'number' || typeof x['12mois'] !== 'number') return;
+        var payes = Math.round(x['12mois'] * 12 / x.sans);
+        if (n === null) n = payes; else if (n !== payes) ok = false;
+      });
+    });
+    return ok && n !== null && n < 12 ? { payes: n, offerts: 12 - n } : null;
+  }
   function selecteurEngagement(etat) {
+    var mo = moisOfferts();
     return '<div class="segments" data-spec="B.3 > Page Tarifs > Trame > 4">' +
       D.referentiels.engagements.map(function (e) {
         return '<button type="button" data-act="engagement" data-id="' + e.id + '" aria-pressed="' +
-          (etat.engagement === e.id) + '">' + esc(e.nom) + '</button>';
-      }).join('') + '</div>';
+          (etat.engagement === e.id) + '">' + esc(e.nom) +
+          (e.id === '12mois' && mo ? ' <span class="segments__gain">' + mo.offerts + ' mois offerts</span>' : '') +
+          '</button>';
+      }).join('') + '</div>' +
+      (mo ? '<p class="mention" style="margin-top:6px">12 mois au prix de ' + mo.payes + ' mensualités.</p>' : '');
   }
   /* Le bouton d'une carte cliquable (Hugo, 2026-10-23) : une surface
      cliquable sans bouton ne se devine pas. Toute la carte reste le lien
@@ -1745,10 +1768,16 @@ Object.assign(window.HF.vues, (function () {
         (p.fraisInscription && typeof p.fraisInscription[etat.engagement] === 'number'
           ? '<p class="mention">+ ' + prixTexte(p.fraisInscription[etat.engagement]) +
             ' de frais d\'inscription</p>' : '');
+      /* Sans engagement, « Total sans engagement : CHF 119.90 » répétait
+         le prix. La ligne dit à la place ce que coûte le même mois avec
+         12 mois (Hugo, 2026-12-11) : même hauteur, et l'économie se lit. */
+      var pr12 = etat.engagement === 'sans' ? R.prix(p, etat.tarif, '12mois', etat) : null;
+      var ligneTotal = (pr12 && typeof pr12.valeur === 'number' && pr12.valeur < pr.valeur)
+        ? 'Avec 12 mois : ' + prixTexte(pr12.valeur) + ' / mois'
+        : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total);
       bas =
         blocPrix(pr, '/ mois') +
-        '<div class="produit__total">Total ' +
-        esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) + '</div>' ;
+        '<div class="produit__total">' + ligneTotal + '</div>';
       pied = etat.club
         ? '<button type="button" class="btn btn--bloc" data-act="choisir-produit" data-id="' +
           p.id + '">Choisir ' + esc(p.nom) + '</button>'
