@@ -550,7 +550,7 @@ window.DATA = {
        dureeMois sert au calcul de "soit env. CHF X.– par mois", qui est
        toujours calculé, jamais saisi (B.3 > Page Tarifs > trame > 3). */
     {
-      id: 'bf-premium', photo: 'Photo ambiance club, visuel de campagne', type: 'offre', nom: 'Black Friday Premium', categorie: 'premium', ordre: 1,
+      id: 'bf-premium', campagne: 'blackfriday-888', photo: 'Photo ambiance club, visuel de campagne', type: 'offre', nom: 'Black Friday Premium', categorie: 'premium', ordre: 1,
       duree: '7 mois', dureeMois: 7,
       inclus: { plateau: true, cours: true, aqua: true, coaching: '[X] séances' },
       prix: { adulte: { unique: 777 } },
@@ -559,7 +559,7 @@ window.DATA = {
       idMetier: null
     },
     {
-      id: 'bf-essential', photo: 'Photo ambiance club, visuel de campagne', type: 'offre', nom: 'Black Friday Essential', categorie: 'essential', ordre: 2,
+      id: 'bf-essential', campagne: 'blackfriday-888', photo: 'Photo ambiance club, visuel de campagne', type: 'offre', nom: 'Black Friday Essential', categorie: 'essential', ordre: 2,
       duree: '7 mois et 7 semaines', dureeMois: 8.61,
       inclus: { plateau: true, cours: true, aqua: false, coaching: '[X] séances' },
       prix: { adulte: { unique: 777 } },
@@ -663,15 +663,19 @@ window.DATA = {
     },
     {
       id: 'abos-essential-premium',
-      nom: 'Essential et Premium à -15%',
-      remise: { type: 'pourcentage', valeur: 15 },
+      /* La remise de rentrée réelle (Hugo, 2026-12-11 : « remplace le -15%
+         par -250 CHF ») : CHF 250.– de moins sur le total du 12 mois. Elle
+         renvoie à sa landing (campagne). */
+      nom: 'CHF 250.– de moins sur Essential et Premium',
+      remise: { type: 'montant', valeur: 250 },
+      campagne: 'rentree-250',
       produits: ['formule-essential', 'formule-premium'],
       /* Tranché par Hugo le 2026-09-14, et c'est la règle pour toute promo
          d'abonnement : la remise porte sur le 12 mois, jamais sur le sans
          engagement. null vaudrait "les deux", on ne s'en sert pas ici.
          Le libellé de l'engagement se lit dans le référentiel, jamais ici. */
       engagements: ['12mois'],
-      validite: { debut: '2026-09-01', fin: '2026-09-30' },
+      validite: { debut: '2026-08-17', fin: '2026-09-30' },
       conditions: 'Remise valable sur les nouveaux abonnements souscrits pendant la période de l\'offre. Non cumulable.'
     }
   ],

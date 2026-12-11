@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zr">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zs">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
       </div>
       <div x-html="etat.offreActive ? HF.vues.ligneIndisponible(tous('offre'), etat) : ''"></div>
       <p style="margin-top:12px">
-        <a class="lien-texte" href="../offre-du-moment/">Voir le détail de l'offre</a>
+        <a class="lien-texte" :href="HF.regles.lienCampagne(etat)">Voir le détail de l'offre</a>
       </p>
     </section>
 
@@ -154,8 +154,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zr"></script>
-<script src="../assets/components.js?v=2026-12-11zr"></script>
+<script src="../data/data.js?v=2026-12-11zs"></script>
+<script src="../assets/components.js?v=2026-12-11zs"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -202,7 +202,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zr"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zs"></script>
 
 </body>
 </html>

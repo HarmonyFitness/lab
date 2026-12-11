@@ -482,6 +482,17 @@ window.HF = (function () {
 
     /* Les produits promo dédiés réellement affichés : accessibles depuis le
        club, et seulement si une campagne tourne (case "Offre active"). */
+    /* La landing de la campagne en cours, quand l'offre en a une : la
+       remise sur les abonnements ou les offres dédiées y renvoient. */
+    lienCampagne: function (etat) {
+      var promo = regles.promoVisible(etat);
+      var id = promo && promo.campagne;
+      if (!id) {
+        var o = regles.offresVisibles(etat).filter(function (p) { return p.campagne; })[0];
+        id = o ? o.campagne : null;
+      }
+      return (window.HF.racineSite || '') + 'offre-du-moment/' + (id ? '?campagne=' + encodeURIComponent(id) : '');
+    },
     offresVisibles: function (etat) {
       if (!etat || etat.offreActive === false) return [];
       return regles.produitsVisibles('offre', etat.club);
@@ -509,9 +520,14 @@ window.HF = (function () {
 
     /* Le prix remisé est calculé depuis le prix catalogue, jamais saisi.
        Prix catalogue inconnu : la remise l'est aussi, on ne l'invente pas. */
-    prixRemise: function (valeur, promo) {
+    /* Un montant porte sur le total du 12 mois : le prix du 12 mois est
+       saisi par mois, la remise se répartit sur les 12 mensualités. */
+    prixRemise: function (valeur, promo, idEngagement) {
       if (typeof valeur !== 'number' || !promo) return null;
-      if (promo.remise.type === 'montant') return valeur - promo.remise.valeur;
+      if (promo.remise.type === 'montant') {
+        /* Pas d'arrondi ici : le total du 12 mois doit retomber juste (949.–). */
+        return valeur - promo.remise.valeur / (idEngagement === '12mois' ? 12 : 1);
+      }
       /* Arrondi au centime : les prix ont des centimes. */
       return Math.round(valeur * (1 - promo.remise.valeur / 100) * 100) / 100;
     },
@@ -526,7 +542,7 @@ window.HF = (function () {
       if (bloc) valeur = (idEngagement in bloc) ? bloc[idEngagement] : bloc.unique;
       if (valeur === undefined) valeur = null;
       var promo = regles.promoDuProduit(p, etat);
-      var remise = promo ? regles.prixRemise(valeur, promo) : null;
+      var remise = promo ? regles.prixRemise(valeur, promo, idEngagement) : null;
       return {
         valeur: (remise === null) ? valeur : remise,
         valeurCatalogue: valeur,
@@ -858,6 +874,9 @@ window.HF.vues = (function () {
   /* La racine du site, déduite de la même adresse : un composant qui
      renvoie vers une page sans recevoir de base (panneau coach) ne devine
      plus la profondeur de la page qui l'appelle. */
+  H.texteRemise = function (promo) {
+    return promo.remise.type === 'montant' ? '-CHF ' + promo.remise.valeur + '.–' : '-' + promo.remise.valeur + '%';
+  };
   H.racineSite = (function () {
     var racine = new URL('../', new URL(dossierAssets, window.location.href)).pathname;
     var ici = new URL('.', window.location.href).pathname;
@@ -1004,7 +1023,7 @@ window.HF.vues = (function () {
       { nom: 'Tarifs', href: base + 'tarifs/',
         groupes: [{ liens: [
           { nom: 'Tous les tarifs', href: base + 'tarifs/' },
-          campagne ? { nom: 'Offre du moment', href: base + 'offre-du-moment/', promo: true } : null
+          campagne ? { nom: 'Offre du moment', href: R.lienCampagne(etat), promo: true } : null
           /* L'offre entreprise quitte le menu pour le footer (Hugo,
              2026-10-23, Q71) : dans le déroulant Tarifs, juste avant
              l'achat, elle donnait une raison d'attendre (« mon employeur a
@@ -1688,8 +1707,9 @@ Object.assign(window.HF.vues, (function () {
     return p.validite ? p.validite.fin : null;
   }
 
+  /* « -15% » ou « -CHF 250.– » : le montant suit l'écriture des prix. */
   function texteRemise(promo) {
-    return '- ' + promo.remise.valeur + (promo.remise.type === 'montant' ? ' CHF' : '%');
+    return promo.remise.type === 'montant' ? '-CHF ' + promo.remise.valeur + '.–' : '-' + promo.remise.valeur + '%';
   }
 
   /* Photo d'illustration en tête de carte : elle humanise le produit.
@@ -2023,7 +2043,8 @@ Object.assign(window.HF.vues, (function () {
     var cond = R.libelleEngagementsPromo(promo);
     return '<p class="annonce" data-spec="' + esc(o.spec || 'B.3 > Page Tarifs > Trame > 3') + '">' +
       '<strong>Jusqu\'au ' + esc(dateTexte(promo.validite ? promo.validite.fin : null)) +
-      '</strong> : ' + esc(promo.nom) + (cond ? ', ' + esc(cond) : '') + '. ' + liens + '</p>';
+      '</strong> : ' + esc(promo.nom) + (cond ? ', ' + esc(cond) : '') + '. ' + liens +
+      (promo.campagne ? ' <a class="lien-texte" href="' + esc(R.lienCampagne(etat)) + '">Voir l\'offre</a>' : '') + '</p>';
   }
 
   /* Les produits non disponibles sont regroupés en une ligne en fin de
@@ -2141,8 +2162,8 @@ Object.assign(window.HF.vues, (function () {
   function desParMoisTexte(idClub, etat) {
     var des = R.desParMoisDetail(idClub, etat);
     return 'Tarif adulte dès ' + prixTexte(des.valeur) + ' / mois' +
-      (des.promo ? ' <span class="pastille-remise">- ' + des.promo.remise.valeur +
-        (des.promo.remise.type === 'montant' ? ' CHF' : '%') + '</span>' : '');
+      (des.promo ? ' <span class="pastille-remise">' + window.HF.texteRemise(des.promo) +
+        '</span>' : '');
   }
 
   /* B.3 > Carte club : toute la carte est cliquable, un seul bouton
@@ -2781,7 +2802,7 @@ Object.assign(window.HF.vues, (function () {
       '<div class="bloc bloc--offre">' +
       '<div><h2>Offre du moment</h2>' + corps + '</div>' +
       '<div class="bloc--offre__action">' + V.compteur(R.finOffre(etat)) +
-      '<a class="btn btn--promo" href="' + b + 'offre-du-moment/">Voir l\'offre</a></div>' +
+      '<a class="btn btn--promo" href="' + esc(R.lienCampagne(etat)) + '">Voir l\'offre</a></div>' +
       '</div></section>';
   }
 
@@ -2810,8 +2831,8 @@ Object.assign(window.HF.vues, (function () {
           '<span class="formules__accroche">' + (p.accroche ? esc(p.accroche) : '[Phrase de la formule]') + '</span>' +
           '<span class="formules__acces">' + esc(R.ligneAcces(p.categorie)) + '</span>' +
           '<span class="formules__prix">dès ' + prixTexte(pr.valeur) + ' / mois' +
-          (pr.promo ? ' <span class="pastille-remise">- ' + pr.promo.remise.valeur +
-            (pr.promo.remise.type === 'montant' ? ' CHF' : '%') + '</span>' : '') + '</span>' +
+          (pr.promo ? ' <span class="pastille-remise">' + window.HF.texteRemise(pr.promo) +
+            '</span>' : '') + '</span>' +
           '</div>';
       }).join('') + '</div>' +
       '<p class="mention">Prix adulte, avec l\'engagement le plus avantageux. ' +
@@ -3714,8 +3735,8 @@ Object.assign(window.HF.vues, (function () {
           '<p class="produit__acces">' + esc(R.ligneAcces(p.categorie)) +
         V.infoClubs(p.categorie) + '</p>' +
           '<p class="mention">Tarif adulte dès ' + prixTexte(pr.valeur) + ' / mois' +
-          (pr.promo ? ' <span class="pastille-remise">- ' + pr.promo.remise.valeur +
-            (pr.promo.remise.type === 'montant' ? ' CHF' : '%') + '</span>' : '') +
+          (pr.promo ? ' <span class="pastille-remise">' + window.HF.texteRemise(pr.promo) +
+            '</span>' : '') +
           '</p></div>';
       }).join('') + '</div>' +
       (extras.length
