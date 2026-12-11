@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Composants partagés · Lab Harmony Fitness</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-10a">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11a">
 </head>
 <body>
 
@@ -306,18 +306,15 @@
     <div x-html="HF.vues.heroLanding(HF.data.campagnesLanding[0], { phase: 'ouverte' })"></div>
 
     <h3 class="h-bloc">3.10 Remboursement par l'assurance</h3>
-    <p class="mention">Essential et Premium sont remboursés en partie par les assurances
-      complémentaires (200 à 900 CHF selon le contrat), Gym non. Un bloc près du prix des
-      formules remboursables (une formule non remboursable garde la place vide pour
-      l'alignement des prix), une ligne « Remboursable par l'assurance » dans le comparatif,
-      un tableau sur 12 mois avec le choix de l'assurance, une question de FAQ. La mention
-      « Montant indicatif » suit chaque montant. Textes, montants, assurances et version
-      du message (2026 remboursement, 2027 paiement direct) dans le CMS. Page complète :
-      <a href="../tarifs/">Tarifs</a> (version 2027 dans la barre du wireframe).</p>
-    <p class="apercu__etiquette">Bloc près du prix</p>
-    <div style="max-width:300px" x-html="HF.vues.blocRemboursement(HF.produit('formule-essential'), etat)"></div>
-    <p class="apercu__etiquette">Comparatif et simulateur</p>
-    <div x-html="HF.vues.simulateurRemboursement(etat)"></div>
+    <p class="mention">Une information, pas une promesse : Essential et Premium peuvent
+      être remboursés en partie par une assurance complémentaire (200 à 900 CHF selon le
+      contrat), Gym non, et le visiteur vérifie auprès de son assurance. Trois places
+      courtes : la ligne d'inclusion « Remboursable par l'assurance » avec son point d'info
+      (« Non » sur Gym), une ligne sous les formules avec « Comment faire », la question de
+      FAQ. Rien sous le prix. Textes, montants et version (2026 remboursement, 2027 paiement
+      direct) dans le CMS. Page complète : <a href="../tarifs/">Tarifs</a>.</p>
+    <p class="apercu__etiquette">Ligne sous les formules</p>
+    <div x-html="HF.vues.noteRemboursement(etat)"></div>
 
     <!-- ============================================================ -->
     <h2 id="contenu" class="h-bloc">4. Contenu</h2>
@@ -436,10 +433,10 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-10a"></script>
+<script src="../data/data.js?v=2026-12-11a"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../data/google.js?v=2026-12-10a&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../assets/components.js?v=2026-12-10a"></script>
+<script>document.write('<script src="../data/google.js?v=2026-12-11a&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../assets/components.js?v=2026-12-11a"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('galerie', function () {
@@ -481,7 +478,7 @@ document.addEventListener('alpine:init', function () {
 });
 </script>
 <!-- Alpine 3.14.1, copie locale : les wireframes s'ouvrent sans serveur et sans réseau. -->
-<script defer src="../assets/alpine.min.js?v=2026-12-10a"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11a"></script>
 
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 > Source : Notion, "7. Modèle de contenu et back-office"
 > (Livrables / Cahier des charges : Refonte digitale Harmony Groupe).
-> Miroir du 2026-12-10. **Notion fait foi.** Ce fichier en est une copie,
+> Miroir du 2026-12-11. **Notion fait foi.** Ce fichier en est une copie,
 > tenue à jour en même temps que la page Notion : toute décision se reporte
 > dans les deux, jamais dans un seul.
 
@@ -104,7 +104,7 @@ Les templates définis en 7.1 sont alimentés par les collections suivantes. Cha
 - **Promotion** (FIT, MAA) : une remise appliquée à des produits qui existent déjà, à ne pas confondre avec une offre, qui est un produit (voir 6.2). Champs : nom, dates de validité, remise en pourcentage **ou** en montant, produits visés, engagements concernés. Le prix remisé est calculé, jamais saisi. Sans cette collection, une remise de saison obligerait à dupliquer chaque produit.
 - **Campagne** (FIT, MAA, ajoutée le 2026-11-30 avec le gabarit de landing d'offre) : une offre de l'année telle qu'on la vend (222, 888, -250). Champs : nom, type (promo chiffre ou remise), badge, couleur et couleur du texte, dates d'ouverture et de fin, textes du hero, formules (produit, durée, prix, prix avant remise, mention de paiement, inclusions), choix du club requis ou non, conditions, FAQ. Elle pointe vers des produits (offre dédiée) ou vers une Promotion (remise). Une même fiche nourrit la landing, la barre promo et le bloc offre du moment de l'accueil.
 - **Soin** (FIT, ajoutée le 2026-10-28 avec la page Massage et physiothérapie) : un soin proposé en club par un praticien externe. Champs : nom, types (massage sportif, relaxant, ciblé), praticien ou partenaire, outil et lien de réservation (facultatif : la physio n'en a pas aujourd'hui), remboursement, tarifs et durées. Les clubs ne se saisissent pas sur le soin : c'est un champ « soins » de la fiche Club, comme les équipements, et la page en déduit où chaque soin est proposé.
-- **Remboursement** (FIT, ajoutée le 2026-12-10) : une fiche unique, le remboursement des formules par les assurances complémentaires. Champs : actif ou non, version active (2026 : remboursement après paiement ; 2027 : paiement direct par l'assurance), montant minimum, montant maximum, textes du bloc, du comparatif et de ses colonnes dans chaque version, liste des assurances (nom, montant pris en charge, paiement direct ou non), texte de la mention légale, question et étapes de la FAQ. Les textes acceptent des variables (montant minimum, maximum, montant de l'assurance, reste à payer, nom de l'assurance) remplies à l'affichage. L'éligibilité se coche sur chaque produit. Tout se modifie sans développeur. Détail en Annexe B.3 > Remboursement par l'assurance.
+- **Remboursement** (FIT, ajoutée le 2026-12-10) : une fiche unique, le remboursement des formules par les assurances complémentaires. Champs : actif ou non, version active (2026 : remboursement après paiement ; 2027 : paiement direct par l'assurance), montant minimum, montant maximum, texte du point d'info et de la ligne sous les formules dans chaque version, question et étapes de la FAQ (allégée le 2026-12-11 : pas de liste d'assurances ni de simulateur, le site informe sans s'engager sur un montant). Les textes acceptent les variables montant minimum et maximum, remplies à l'affichage. L'éligibilité se coche sur chaque produit. Tout se modifie sans développeur. Détail en Annexe B.3 > Remboursement par l'assurance.
 
 ## 7.3 Champs et structure de chaque collection
 

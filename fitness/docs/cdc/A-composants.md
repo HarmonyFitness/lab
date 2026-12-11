@@ -2,7 +2,7 @@
 
 > Source : Notion, "Annexe A – Spécifications des composants partagés"
 > (Livrables / Cahier des charges : Refonte digitale Harmony Groupe).
-> Miroir du 2026-12-10. **Notion fait foi.** Ce fichier en est une copie,
+> Miroir du 2026-12-11. **Notion fait foi.** Ce fichier en est une copie,
 > tenue à jour en même temps que la page Notion : toute décision se reporte
 > dans les deux, jamais dans un seul.
 
@@ -123,7 +123,7 @@ L'inventaire ci-dessus traite la page Tarifs comme une seule ligne de complexit�
 - **En-tête, hero et pied de landing** — FIT, MAA — M à eux trois. Variante de gabarit pour les pages de campagne, voir 6.1 et l'Annexe B.3. À valider par Harmony.
 - **Barre promo** — TOUS — S (2026-11-30). Une ligne en haut de toutes les pages pendant une campagne, dans la couleur choisie pour la campagne, lien vers sa landing. Plusieurs campagnes : un slider (une offre à la fois, pause au survol, flèches). Remplace le point de couleur sur l'entrée Tarifs du menu.
 - **Gabarit de landing d'offre** — TOUS — M (2026-11-30). Une campagne est une fiche (type promo chiffre ou remise, dates, couleur de campagne, hero, formules avec leur produit, conditions, FAQ), sur le modèle des pages d'offres.harmony.ch. Assemble des composants existants : hero immersif, carte produit de Tarifs, témoignages, carte des lieux, FAQ, bandeau d'essai en bloc de fin, barre récap en barre mobile. Deux pièces propres : le compte à rebours en cases (hero et bloc de fin) et l'encart récap des formules sur la photo. Offre ouverte ou terminée, déduite des dates. Le choix du lieu n'est demandé que si l'offre en dépend.
-- **Remboursement par l'assurance** — FIT — M (2026-12-10). Trois pièces lues dans une même fiche CMS : le bloc près du prix des formules remboursables (la carte d'une formule non remboursable garde la place vide pour l'alignement des prix), la ligne d'inclusion « Remboursable par l'assurance », et le comparatif sur 12 mois avec le choix de l'assurance, une phrase d'exemple calculée et la fourchette quand l'assurance n'est pas listée. Mention légale sous chaque montant. Deux versions de textes (2026 remboursement, 2027 paiement direct), basculées dans le CMS. Sur mobile, le tableau passe en une formule par bloc. Voir Annexe B.3.
+- **Remboursement par l'assurance** — FIT — S (2026-12-10, allégé le 11). Une information, pas un engagement : la ligne d'inclusion « Remboursable par l'assurance » avec un point d'info (fourchette, « selon votre contrat »), une ligne sous les formules avec « Comment faire » vers la FAQ, une question de FAQ. Rien sous le prix. Lu dans une fiche CMS, deux versions de textes (2026 remboursement, 2027 paiement direct). Voir Annexe B.3.
 
 ## A.3 Composants spécifiques par verticale
 

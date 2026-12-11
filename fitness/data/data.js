@@ -352,57 +352,35 @@ window.DATA = {
 
   /* ------------------------------------------------------------------ */
   /* Remboursement par l'assurance : section 7.2 > Remboursement           */
-  /* (Hugo, 2026-12-10). Une fiche unique dans le CMS : textes, montants, */
-  /* assurances, mention. L'éligibilité se coche sur chaque produit       */
-  /* (champ remboursable). Les textes existent en deux versions : 2026,   */
+  /* (Hugo, 2026-12-10, allégé le 2026-12-11 : on donne l'information,   */
+  /* on ne s'engage pas sur un montant, le visiteur vérifie auprès de son */
+  /* assurance). Une fiche unique dans le CMS. L'éligibilité se coche sur */
+  /* chaque produit (champ remboursable). Textes en deux versions : 2026, */
   /* le membre paie puis se fait rembourser ; 2027, l'assurance paie sa   */
-  /* part directement (fonctionnement à confirmer). La version active se  */
-  /* choisit dans le CMS, la page ne change pas.                          */
-  /* {max}, {min}, {montant}, {reste}, {assurance} : remplacés à          */
-  /* l'affichage, toujours formatés en CHF.                               */
+  /* part directement (à confirmer). La version active se choisit dans le */
+  /* CMS. {min} et {max} sont remplacés à l'affichage, en CHF.            */
   /* ------------------------------------------------------------------ */
   remboursement: {
     actif: true,
     versionActive: '2026',
     min: 200,
     max: 900,
-    mention: 'Montant indicatif, selon votre assurance et votre contrat.',
-    /* Liste à confirmer par Harmony : noms et montants fictifs. */
-    assurances: [
-      { id: 'assurance-a', nom: '[Assurance A]', montant: 200, paiementDirect: null },
-      { id: 'assurance-b', nom: '[Assurance B]', montant: 400, paiementDirect: null },
-      { id: 'assurance-c', nom: '[Assurance C]', montant: 600, paiementDirect: null },
-      { id: 'assurance-d', nom: '[Assurance D]', montant: 900, paiementDirect: null }
-    ],
     versions: {
       '2026': {
         nom: 'Remboursement après paiement',
-        bloc: "Jusqu'à {max} remboursés par votre assurance",
-        blocAssurance: '{montant} remboursés par {assurance}',
-        resteDes: 'Dès {reste} sur 12 mois après remboursement',
-        reste: '{reste} sur 12 mois après remboursement',
-        titre: "Le prix affiché n'est pas le prix que vous payez",
-        intro: "Votre assurance complémentaire rembourse une partie des formules Essential et Premium. Choisissez votre assurance pour voir ce qu'il vous reste à payer.",
-        colonneMontant: 'Remboursé',
-        colonneReste: 'Reste à payer',
-        nonEligible: 'Non remboursable'
+        infobulle: 'Votre assurance complémentaire peut rembourser une partie de votre abonnement, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle.',
+        note: 'Essential et Premium peuvent être remboursés en partie par votre assurance complémentaire, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
       },
       '2027': {
         nom: 'Paiement direct par l\'assurance',
-        bloc: "Jusqu'à {max} payés directement par votre assurance",
-        blocAssurance: '{montant} payés directement par {assurance}',
-        resteDes: 'Vous payez dès {reste} sur 12 mois',
-        reste: 'Vous payez {reste} sur 12 mois',
-        titre: 'Votre assurance paie une partie de votre abonnement',
-        intro: "Avec le paiement direct, votre assurance règle sa part à Harmony : vous ne payez que le reste. Choisissez votre assurance pour voir votre prix.",
-        colonneMontant: 'Payé par l\'assurance',
-        colonneReste: 'À payer',
-        nonEligible: 'Pas de prise en charge'
+        infobulle: 'Votre assurance complémentaire peut payer directement une partie de votre abonnement, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle.',
+        note: 'Avec certaines assurances complémentaires, une partie d\'Essential et de Premium est payée directement par l\'assurance, de {min} à {max} par an selon votre contrat. Renseignez-vous auprès d\'elle avant de souscrire.'
       }
     },
+    lienNote: 'Comment faire',
     faq: {
       q: 'Mon abonnement est-il remboursé par mon assurance ?',
-      r: "Oui pour les formules Essential et Premium, non pour la formule Gym. Selon votre contrat d'assurance complémentaire, le remboursement va de {min} à {max} par an. Pour en profiter :",
+      r: "Les formules Essential et Premium peuvent l'être, pas la formule Gym. Selon votre contrat d'assurance complémentaire, le remboursement va de {min} à {max} par an. Le montant dépend de votre assurance : vérifiez auprès d'elle. Pour en profiter :",
       etapes: [
         "Vérifiez dans votre contrat d'assurance complémentaire la prise en charge des abonnements de fitness.",
         'Choisissez une formule Essential ou Premium et souscrivez en ligne.',
@@ -411,6 +389,7 @@ window.DATA = {
       ]
     }
   },
+
 
   /* ------------------------------------------------------------------ */
   /* Produits : section 7.2 > Produit                                     */

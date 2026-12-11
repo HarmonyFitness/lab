@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-12-10a`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-12-11a`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
@@ -97,4 +97,4 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 7. **Composants principaux (30 novembre)** : carte formule, bandeau essai, carte club, avis. Prochaine étape probable : socle commun aux cinq sites et charte Harmony Corporate.
 8. **Charte (30 novembre)** : titres en Instrument Sans, en ligne. Le système de traits des en-têtes (filets + intro obligatoire) a été essayé puis retiré par Hugo : à laisser au UI designer. Il vit sur la branche `piste-traits` (ne pas la fusionner). Espace autour du point médian des noms de clubs : à régler.
 9. **Direction monochrome (30 novembre, en ligne)** sur le modèle de webflow.com : noir et blanc, une couleur par verticale (Fitness #0079BD), blocs gris clair à contour fin, bandeau essai anthracite, pied de page blanc, titres gras. Voir CLAUDE.md, « Fidélité attendue ». Règles regroupées en fin de `wireframe.css`. Reste : couleur de l'École de natation, sort du violet des offres, vraies photos.
-10. **Remboursement par l'assurance (10 décembre, en ligne)** : bloc près du prix, ligne du comparatif, simulateur, FAQ, mention, versions 2026 et 2027 ; clubs Gym retirés des clubs référents. Voir CLAUDE.md, « Règles métier », et B.3 > Remboursement par l'assurance. À confirmer : assurances et montants, paiement direct 2027, prix de lancement, Premium Platinum.
+10. **Remboursement par l'assurance (10 décembre, allégé le 11)** : ligne d'inclusion avec point d'info, une ligne sous les formules, question de FAQ ; pas de bloc sous le prix ni de simulateur. Clubs Gym retirés des clubs référents. Voir CLAUDE.md, « Règles métier », et B.3 > Remboursement par l'assurance. À confirmer : fourchette, paiement direct 2027, Premium Platinum.

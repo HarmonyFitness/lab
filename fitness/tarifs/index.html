@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-10a">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11a">
 </head>
 <body>
 
@@ -89,10 +89,9 @@
         </template>
       </div>
       <div x-html="HF.vues.ligneIndisponible(tous('formule'), etat)"></div>
-      <!-- Remboursement par l'assurance : comparatif sur 12 mois et choix
-           de l'assurance, juste sous les formules qu'il compare
-           (Hugo, 2026-12-10). -->
-      <div x-html="HF.vues.simulateurRemboursement(etat)"></div>
+      <!-- Remboursement par l'assurance : une ligne d'information, le
+           visiteur vérifie auprès de son assurance (Hugo, 2026-12-11). -->
+      <div x-html="HF.vues.noteRemboursement(etat)"></div>
 
       <!-- Extras juste en dessous des abonnements. L'ancre sert à la
            navigation automatique : choisir une formule emmène ici. -->
@@ -170,8 +169,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-10a"></script>
-<script src="../assets/components.js?v=2026-12-10a"></script>
+<script src="../data/data.js?v=2026-12-11a"></script>
+<script src="../assets/components.js?v=2026-12-11a"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -226,7 +225,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-10a"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11a"></script>
 
 </body>
 </html>
