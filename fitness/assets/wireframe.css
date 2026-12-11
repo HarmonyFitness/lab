@@ -2887,7 +2887,14 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
 .lien-bouton { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px; }
 .lien-bouton:hover { text-decoration-thickness: 2px; }
-/* La phrase ne doit pas élargir la colonne : sinon « Votre tarif » saute
-   d'un état à l'autre. Elle prend la largeur du sélecteur et passe à la
-   ligne. */
+/* La phrase tient sur une ligne (Hugo, 2026-12-11 : sur trois lignes elle
+   faisait descendre les formules). Sur ordinateur, la colonne Engagement a
+   une largeur fixe, celle de la phrase la plus longue : « Votre tarif » ne
+   bouge pas d'un état à l'autre. Sur mobile, la colonne prend toute la
+   largeur. */
 .reglage__aide { contain: inline-size; }
+@media (max-width: 899px) { .reglage--engagement { width: 100%; } }
+@media (min-width: 900px) {
+  .reglage--engagement { width: 27rem; }
+  .reglage__aide { contain: none; white-space: nowrap; }
+}
