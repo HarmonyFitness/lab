@@ -939,7 +939,8 @@ window.HF.vues = (function () {
   }
   /* Messages d'info (Hugo, 2026-12-11) : un changement d'horaires, une
      fermeture. Même barre que les promos, placés avant elles, fond bleu
-     pâle et pastille « i » pour ne pas être lus comme une offre. Un
+     pâle pour ne pas être lus comme une offre (pastille « i » retirée, Hugo,
+     2026-12-11 : trop grosse, inutile). Un
      message ciblé sur des clubs ne s'affiche que sur leurs pages. */
   function messagesEnCours() {
     var t = Date.now(), toutes = /[?&]promos=toutes/.test(location.search);
@@ -955,7 +956,6 @@ window.HF.vues = (function () {
       (m.lien ? ' href="' + (H.racineSite || '') + esc(m.lien.href) + '"' : '') +
       ' style="--campagne:var(--bleu-pale);--campagne-texte:var(--ink)"' +
       (i === 0 ? '' : ' aria-hidden="true"' + (m.lien ? ' tabindex="-1"' : '')) + '><span class="barre-promo__inner">' +
-      '<span class="barre-promo__icone" aria-hidden="true">i</span>' +
       '<span class="barre-promo__long">' + esc(m.texte) + '</span><span class="barre-promo__court">' + esc(m.texteCourt || m.texte) + '</span>' +
       (m.lien ? '<span class="barre-promo__lien"><span class="barre-promo__long">' + esc(m.lien.texte) + '</span><span class="barre-promo__court">' +
         esc(m.lien.texteCourt || m.lien.texte) + '</span></span>' : '') + '</span></' + tag + '>';
