@@ -373,6 +373,38 @@ window.DATA = {
   /* part directement (à confirmer). La version active se choisit dans le */
   /* CMS. {min} et {max} sont remplacés à l'affichage, en CHF.            */
   /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ */
+  /* Questions fréquentes (section 7 > Question FAQ) : saisies une fois,   */
+  /* reprises en FAQ contextuelle sur la page de leur thème et toutes      */
+  /* ensemble sous le formulaire de contact (Hugo, 2026-12-11 : une page   */
+  /* contact suffit, avec la FAQ en dessous). {seancesCoaching} est        */
+  /* remplacé par le nombre de séances lu sur les formules.                */
+  /* ------------------------------------------------------------------ */
+  themesFaq: [
+    { id: 'abonnement', nom: 'Abonnement et tarifs' },
+    { id: 'clubs', nom: 'Clubs' },
+    { id: 'cours', nom: 'Cours collectifs' },
+    { id: 'coaching', nom: 'Coaching personnel' }
+  ],
+  faq: [
+    { theme: 'abonnement', q: "Y a-t-il un engagement ?", r: "Vous avez le choix. Avec l'engagement 12 mois, vous payez 12 mois au prix de 10 mensualités. Sans engagement, vous payez au mois et vous pouvez arrêter quand vous voulez : le mois commencé reste dû." },
+    { theme: 'abonnement', q: "Y a-t-il des frais d'inscription ?", r: "Cela dépend de la formule. Le montant est indiqué sur chaque formule, sous le prix, et certaines sont sans frais d'inscription. Les frais se paient une seule fois, à l'inscription." },
+    { theme: 'abonnement', q: "Comment résilier mon abonnement ?", r: "Faites votre demande par écrit à votre club. Avec l'engagement 12 mois, l'abonnement prend fin au terme des 12 mois. Sans engagement, il s'arrête à la fin du mois en cours : un mois commencé est dû." },
+    { theme: 'abonnement', q: "Puis-je mettre mon abonnement en pause ?", r: "Oui, avec l'Extra Gel de l'abonnement. Il suspend votre abonnement le temps d'un voyage ou d'une blessure, puis vous reprenez là où vous en étiez." },
+    { theme: 'abonnement', q: "Mon enfant a moins de 18 ans, que faut-il ?", r: "Dès 16 ans, l'inscription est possible avec l'accord écrit d'un parent ou du représentant légal. Elle se fait au club, avec une pièce d'identité." },
+    { theme: 'clubs', q: "Puis-je aller dans plusieurs clubs ?", r: "Oui, selon votre formule. Gym donne accès au club Gym, Essential aux clubs Essential et Gym, Premium à tous nos clubs." },
+    { theme: 'clubs', q: "Comment changer de club référent ?", r: "Demandez-le à l'accueil de votre club. [Conditions et délai à confirmer]" },
+    { theme: 'clubs', q: "Les horaires sont-ils les mêmes partout ?", r: "Non, chaque club a ses horaires. Vous les trouvez sur la page de chaque club, jours fériés compris." },
+    { theme: 'cours', q: 'Faut-il réserver ?', r: "Oui, les places sont limitées. Réservez votre cours dans l'application." },
+    { theme: 'cours', q: 'Faut-il un niveau particulier ?', r: "Non. Le coach propose des variantes plus simples ou plus intenses : prenez celle qui vous convient." },
+    { theme: 'cours', q: 'Que faut-il apporter ?', r: "Une tenue de sport, des chaussures propres, une serviette et une bouteille d'eau. Le matériel du cours est fourni." },
+    { theme: 'coaching', q: 'Combien de séances sont incluses ?', r: "{seancesCoaching}. Elles servent au bilan de départ puis aux points de suivi, pour faire évoluer votre programme." },
+    { theme: 'coaching', q: 'Comment réserver une séance ?', r: "À l'accueil de votre club ou dans l'application, selon les disponibilités de votre coach." },
+    { theme: 'coaching', q: 'Puis-je changer de coach ?', r: "Oui. Dites-le à l'accueil de votre club, l'équipe vous propose un autre coach." },
+    { theme: 'coaching', q: 'Comment prendre des séances en plus ?', r: "Sur demande en club : c'est un Extra, il ne se vend pas en ligne. Demandez les tarifs à l'accueil de votre club." },
+    { theme: 'coaching', q: 'Et avec la formule Gym ?', r: "La formule Gym n'inclut pas de séances de coaching. Pour en profiter, choisissez une formule Essential ou Premium." }
+  ],
+
   /* Module « Catégories de clubs » : intro et explication du classement
      (Hugo, 2026-12-11). Les étoiles fitness-guide.ch comptent pour les
      assurances complémentaires, qui reconnaissent en général les centres

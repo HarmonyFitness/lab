@@ -353,6 +353,17 @@ window.HF = (function () {
        Premium Platinum » : lu sur les formules, groupé par nombre, dans
        l'ordre des formules (Hugo, 2026-10-28). Une phrase écrite dans une
        page ne suivrait pas un changement de formule. */
+    /* Les questions d'un thème, réponses complétées. Le thème Abonnement
+       commence par la question du remboursement quand elle est active. */
+    faqTheme: function (theme) {
+      var t = regles.seancesCoachingTexte ? regles.seancesCoachingTexte() : '';
+      var liste = (D.faq || []).filter(function (x) { return x.theme === theme; }).map(function (x) {
+        return { q: x.q, r: x.r.replace('{seancesCoaching}', t) };
+      });
+      var V = window.HF.vues;
+      var remb = theme === 'abonnement' && V && V.faqRemboursement ? V.faqRemboursement() : null;
+      return remb ? [remb].concat(liste) : liste;
+    },
     seancesCoachingTexte: function () {
       var groupes = [];
       D.produits.filter(function (p) { return p.type === 'formule' && p.inclus && p.inclus.coaching; })
@@ -1110,7 +1121,7 @@ window.HF.vues = (function () {
      une : le seul élément vivant en bas de page était le bandeau séance
      d'essai juste au-dessus, ce qui donnait au footer l'air de renvoyer là.
      Les liens vont maintenant aux pages qui existent. Celles qui ne sont
-     pas au périmètre du lab (Besoin d'aide ?, Espace membre, le téléphone)
+     pas au périmètre du lab (Espace membre, le téléphone)
      gardent « # » et s'affichent en grisé, pour qu'on voie que c'est voulu
      et pas oublié. */
   function pied(base) {
@@ -1131,7 +1142,6 @@ window.HF.vues = (function () {
          qu'un membre le cherche quand le header est replié sur mobile. Il
          vit chez l'outil métier, hors du lab, d'où le grisé. */
       { titre: 'Aide', liens: [
-        { nom: "Besoin d'aide ?" },
         { nom: 'Espace membre' },
         { nom: 'Actualités', href: b + 'actualites/' },
         /* Renvoi vers la page Entreprises du site corporate, hors du lab
@@ -1142,7 +1152,10 @@ window.HF.vues = (function () {
          formulaire, pour que toute demande soit comptée et dispatchée (Q37). */
       /* Pas de téléphone : on n'appelle pas Harmony (Hugo, 2026-10-23). */
       { titre: 'Contact', liens: [
-        { nom: 'Nous contacter', href: b + 'nous-contacter/' }
+        { nom: 'Nous contacter', href: b + 'nous-contacter/' },
+        /* Une seule page pour l'aide (Hugo, 2026-12-11) : la FAQ est sous
+           le formulaire de contact, plus de page « Besoin d'aide ? ». */
+        { nom: 'Questions fréquentes', href: b + 'nous-contacter/#questions' }
       ] }
     ];
     return '<footer class="pied" data-spec="B.3 > Arborescence > Footer"><div class="pied__inner">' +
@@ -2351,11 +2364,15 @@ Object.assign(window.HF.vues, (function () {
       '</div>';
   }
 
-  function faq(items, etat) {
+  /* cle : préfixe des numéros quand une page porte plusieurs FAQ (page
+     contact, une par thème), pour qu'ouvrir une question n'ouvre pas la
+     question de même rang dans les autres. */
+  function faq(items, etat, cle) {
     return '<section class="faq" data-spec="Annexe A > A.2 > FAQ contextuelle">' +
       items.map(function (it, i) {
-        var ouvert = etat.faqOuverte === i;
-        return '<button type="button" class="faq__q" data-act="faq" data-id="' + i + '"' +
+        var k = (cle ? cle + '-' : '') + i;
+        var ouvert = String(etat.faqOuverte) === k;
+        return '<button type="button" class="faq__q" data-act="faq" data-id="' + k + '"' +
           (it.id ? ' id="' + esc(it.id) + '"' : '') +
           ' aria-expanded="' + ouvert + '">' + esc(it.q) + '<span>' + (ouvert ? '−' : '+') + '</span></button>' +
           (ouvert ? '<div class="faq__r">' + esc(it.r) +
@@ -3314,10 +3331,10 @@ Object.assign(window.HF, (function () {
     'reinit-filtres': function (etat) {
       Object.keys(etat.filtres).forEach(function (k) { etat.filtres[k] = ''; });
     },
-    'faq': function (etat, id) { var n = Number(id); etat.faqOuverte = (etat.faqOuverte === n) ? null : n; },
+    'faq': function (etat, id) { etat.faqOuverte = (String(etat.faqOuverte) === String(id)) ? null : String(id); },
     /* Ouvre une question sans la refermer (lien « Comment faire » du
        remboursement, qui pointe vers la première question de la FAQ). */
-    'faq-ouvrir': function (etat, id) { etat.faqOuverte = Number(id); },
+    'faq-ouvrir': function (etat, id) { etat.faqOuverte = String(id); },
     'finaliser': function (etat) { etat.message = 'Redirection vers le tunnel de souscription.'; },
     /* Landing de campagne : pas de barre récap, le bouton part droit au
        tunnel. Le lien est paramétré par l'offre et le club référent, sans
@@ -5180,7 +5197,7 @@ window.HF.blocs = (function () {
     { type: 'cartes', nom: 'Cartes', champs: 'titre, intro, action, items (2 à 4 : titre, texte, photo, lien, libellé du bouton)', role: 'Des liens vers d\'autres pages : photo, titre, phrase, bouton. Toute la carte est cliquable.' },
     { type: 'temoignages', nom: 'Témoignages', champs: 'titre, nombre, note (note Google au-dessus), portrait (variante accueil), avisDe (les avis Google d\'un lieu)', role: 'Des avis de membres, publiés avec leur accord écrit.' },
     { type: 'galerie', nom: 'Galerie', champs: 'titre, médias (photos et vidéos verticales)', role: 'Photos et vidéos en stories verticales, avec visionneuse.' },
-    { type: 'faq', nom: 'FAQ', champs: 'titre, items (question, réponse), id', role: 'Questions en accordéon, une ouverte à la fois.' },
+    { type: 'faq', nom: 'FAQ', champs: 'titre, items (question, réponse), id, ou groupes (titre de thème et ses questions) pour la FAQ complète', role: 'Questions en accordéon, une ouverte à la fois.' },
     { type: 'appel', nom: 'Appel à l\'action', champs: 'titre, texte, action, photo', role: 'Le bandeau anthracite de fin de page. Un seul par page.' },
     { type: 'liste', nom: 'Liste dynamique', champs: 'titre de la source, source (formules, cours, clubs, actualites), nombre', role: 'Formules, cours, clubs ou actualités, lus dans les données. Sources : formules, cours, clubs, actualites.' }
   ];
@@ -5292,7 +5309,14 @@ window.HF.blocs = (function () {
       (c.note ? V.noteAvis({ phrase: true }) : '') + V.temoignages(c.nombre || 3, { portrait: c.portrait }));
   }
   function galerie(c, etat) { return section('galerie', c, V.storiesClub(c.lieu || { label: c.label || '' }, etat || {}, c.medias)); }
-  function faq(c, etat) { return section('faq', c, V.faq(c.items || [], etat || {})); }
+  /* groupes : [{ titre, items }] pour une FAQ complète rangée par thème
+     (page contact) : un titre de groupe, puis ses questions. */
+  function faq(c, etat) {
+    if (c.groupes) return section('faq', c, c.groupes.map(function (g, n) {
+      return '<h3 class="faq__groupe">' + esc(g.titre) + '</h3>' + V.faq(g.items || [], etat || {}, 'g' + n);
+    }).join(''));
+    return section('faq', c, V.faq(c.items || [], etat || {}, c.cle));
+  }
 
   /* Appel à l'action : le bandeau de fin de page. Sans champs, c'est
      l'appel à la séance d'essai (V.ctaEssai). */

@@ -46,7 +46,7 @@ Ce tableau recense les composants mutualisés entre plusieurs sites. La colonne 
 |---|---|---|---|---|
 | Header groupe (barre inter-sites) | Circulation entre les 5 univers de l'écosystème. Porte aussi, à droite, le lien « Espace membre », commun aux cinq sites | TOUS | Interactif | M |
 | Header verticale | Navigation propre à chaque site (4 à 5 entrées alignées à gauche après le logo), menus déroulants pour les sous-rubriques (trois niveaux), une entrée à un seul lien sans menu, burger en accordéon sur mobile. Pendant une campagne, la barre promo s'affiche au-dessus | TOUS | Interactif | M |
-| Footer commun | Liens Besoin d'aide, Espace membre, Actualités, mentions légales, confidentialité, lien vers le formulaire de contact. Aucune adresse e-mail affichée : un e-mail ne se compte pas, ne présélectionne pas le club et ne se dispatche pas | TOUS | Statique | S |
+| Footer commun | Liens Questions fréquentes (vers la FAQ de la page contact), Espace membre, Actualités, mentions légales, confidentialité, lien vers le formulaire de contact. Aucune adresse e-mail affichée : un e-mail ne se compte pas, ne présélectionne pas le club et ne se dispatche pas | TOUS | Statique | S |
 | Sélecteur de langue | Bascule entre FR / DE / EN (voir section 9) | TOUS | Interactif | S |
 
 ### Conversion et formulaires
@@ -84,7 +84,7 @@ Ce tableau recense les composants mutualisés entre plusieurs sites. La colonne 
 |---|---|---|---|---|
 | Bloc témoignage | Témoignages clients avec verticale et contexte associés, modules dynamiques par verticale | TOUS | Statique | S |
 | FAQ contextuelle | Questions liées à une page produit ou service, format accordéon | TOUS | Interactif | S |
-| FAQ complète | Page « Besoin d'aide ? » avec toutes les questions, filtrables par catégorie | Verticaux | Interactif | M |
+| FAQ complète | Toutes les questions, rangées par thème, sous le formulaire de la page Nous contacter. Pas de page « Besoin d'aide ? » à part (Hugo, 2026-12-11) : une seule page pour l'aide. Questions saisies une fois, reprises en FAQ contextuelle sur la page de leur thème | Verticaux | Interactif | S |
 | Bloc actualités (teaser) | Aperçu d'articles depuis la collection unique CMS, filtré par verticale | TOUS | Statique | S |
 | Page article standard | Gabarit unique pour tous les articles, filtrage par tag verticale | TOUS | Statique | S |
 | Galerie photos et vidéos | Médias maîtrisés, vidéos hébergées en externe (YouTube, Vimeo). Un seul dessin sur le site : stories verticales avec visionneuse (page club, espaces wellness, 2026-12-11) | TOUS | Interactif | M |

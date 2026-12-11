@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Nous contacter | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zj">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zk">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -16,7 +16,7 @@
   <main class="conteneur">
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Nous contacter'}])"></div>
 
-    <div x-html="HF.blocs.hero({ titre: 'Nous contacter', spec: 'B.3 > Contact', texte: 'Une question sur nos formules, un club, votre abonnement ? Dites-nous de quoi il s\'agit, votre message part à la bonne personne.' })"></div>
+    <div x-html="HF.blocs.hero({ titre: 'Nous contacter', spec: 'B.3 > Contact', texte: 'Une question sur nos formules, un club, votre abonnement ? Dites-nous de quoi il s\'agit, votre message part à la bonne personne.', actions: [{ libelle: 'Voir les questions fréquentes', href: '#questions', secondaire: true }] })"></div>
 
     <section data-spec="B.3 &gt; Contact">
       <!-- Même logique que la demande d'essai (critique du 2026-10-28) : un
@@ -102,18 +102,19 @@
       </div>
     </section>
 
-    <section data-spec="B.3 &gt; Contact">
-      <h2>Vous préférez venir sur place ?</h2>
-      <p>Chaque club vous accueille sans rendez-vous.
-         <a class="lien-texte" href="../clubs/">Voir nos clubs et leurs horaires</a></p>
-    </section>
+    <!-- La FAQ complète sous le formulaire (Hugo, 2026-12-11) : une seule
+         page pour l'aide, plus de page « Besoin d'aide ? ». Les questions
+         sont celles des pages de chaque thème, saisies une fois. -->
+    <div x-html="HF.blocs.faq({ id: 'questions', titre: 'Questions fréquentes', intro: 'Votre réponse est peut-être déjà ici.', spec: 'B.3 > Contact > FAQ complète', groupes: HF.data.themesFaq.map(function (t) { return { titre: t.nom, items: HF.regles.faqTheme(t.id) }; }) }, etat)"></div>
+
+    <div x-html="HF.blocs.texte({ titre: 'Vous préférez venir sur place ?', spec: 'B.3 > Contact', paragraphes: ['Chaque club vous accueille sans rendez-vous, aux horaires indiqués sur sa page.'], action: { libelle: 'Voir nos clubs et leurs horaires', href: '../clubs/' } })"></div>
 
     <div x-html="HF.vues.ctaEssai('../', 'B.3 &gt; Contact')"></div>
   </main>
   <div x-html="HF.vues.pied('../')"></div>
 </div>
-<script src="../data/data.js?v=2026-12-11zj"></script>
-<script src="../assets/components.js?v=2026-12-11zj"></script>
+<script src="../data/data.js?v=2026-12-11zk"></script>
+<script src="../assets/components.js?v=2026-12-11zk"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -154,6 +155,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zj"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zk"></script>
 </body>
 </html>

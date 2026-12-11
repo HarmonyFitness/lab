@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zj">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zk">
 </head>
 <body>
 
@@ -154,8 +154,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11zj"></script>
-<script src="../assets/components.js?v=2026-12-11zj"></script>
+<script src="../data/data.js?v=2026-12-11zk"></script>
+<script src="../assets/components.js?v=2026-12-11zk"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -164,18 +164,7 @@ document.addEventListener('alpine:init', function () {
       filtreCarnet: null,
       /* B.3 > Page Tarifs > trame > 6 : engagement, frais d'inscription,
          résiliation, pause, accord parental pour les moins de 18 ans. */
-      faqTarifs: [HF.vues.faqRemboursement()].filter(Boolean).concat([
-        { q: "Y a-t-il un engagement ?",
-          r: "Vous avez le choix. Avec l'engagement 12 mois, vous payez 12 mois au prix de 10 mensualités. Sans engagement, vous payez au mois et vous pouvez arrêter quand vous voulez : le mois commencé reste dû." },
-        { q: "Y a-t-il des frais d'inscription ?",
-          r: "Cela dépend de la formule. Le montant est indiqué sur chaque formule, sous le prix, et certaines sont sans frais d'inscription. Les frais se paient une seule fois, à l'inscription." },
-        { q: "Comment résilier mon abonnement ?",
-          r: "Faites votre demande par écrit à votre club. Avec l'engagement 12 mois, l'abonnement prend fin au terme des 12 mois. Sans engagement, il s'arrête à la fin du mois en cours : un mois commencé est dû." },
-        { q: "Puis-je mettre mon abonnement en pause ?",
-          r: "Oui, avec l'Extra Gel de l'abonnement. Il suspend votre abonnement le temps d'un voyage ou d'une blessure, puis vous reprenez là où vous en étiez." },
-        { q: "Mon enfant a moins de 18 ans, que faut-il ?",
-          r: "Dès 16 ans, l'inscription est possible avec l'accord écrit d'un parent ou du représentant légal. Elle se fait au club, avec une pièce d'identité." }
-      ]),
+      faqTarifs: HF.regles.faqTheme('abonnement'),
       reassurance: [
         { titre: 'Des clubs jamais surpeuplés', texte: 'Des espaces pensés pour vous entraîner au calme, sans attendre aux machines.' },
         { titre: 'Un groupe familial et local', texte: 'Harmony accompagne ses membres à Genève et dans le canton de Vaud depuis plus de 25 ans.' },
@@ -186,7 +175,7 @@ document.addEventListener('alpine:init', function () {
         HF.brancherSelecteur(this.$el, this.etat);
         /* Arrivée depuis « Comment se faire rembourser » (module Catégories
            de /clubs) : la question s'ouvre. */
-        if (location.hash === '#faq-remboursement') this.etat.faqOuverte = 0;
+        if (location.hash === '#faq-remboursement') this.etat.faqOuverte = '0';
       },
       tous: function (type) {
         return HF.data.produits.filter(function (p) { return p.type === type; });
@@ -213,7 +202,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11zj"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zk"></script>
 
 </body>
 </html>

@@ -58,7 +58,7 @@ Fonctionne comme un empilement libre de blocs modulaires, pris dans la biblioth�
 ### Micro-templates utilitaires
 
 - Page légale (mentions, confidentialité)
-- Page « Besoin d'aide ? » (FAQ complète, coordonnées, formulaire)
+- Page Nous contacter : formulaire, puis la FAQ complète rangée par thème (remplace la page « Besoin d'aide ? », Hugo, 2026-12-11)
 - Page de confirmation de formulaire
 - Page 404
 

@@ -16,7 +16,7 @@ Ce document dit quoi faire et pourquoi, en une phrase quand c'est utile. Le rend
 - **Barre groupe**, au-dessus du header, commune aux cinq sites : Harmony · Fitness · Sports de combat · École de natation · Famille, et « Espace membre » à droite (icône seule sur mobile). Sous-domaines techniques inchangés (maa.harmony.ch, aqua.harmony.ch).
 - **Barre promo**, pendant une campagne seulement, au-dessus de la barre groupe : voir Tarifs et offres.
 - **Header collant** qui se cache en descendant et revient en remontant, sauf sur une page qui a déjà sa barre collante (Tarifs, page club) et sur la landing (Q68).
-- **Footer** : Nous contacter, Offre entreprise, Besoin d'aide ?, Espace membre, Actualités, pages légales, et le formulaire newsletter (commun à toutes les pages).
+- **Footer** : Nous contacter, Questions fréquentes (vers la FAQ de la page contact), Offre entreprise, Espace membre, Actualités, pages légales, et le formulaire newsletter (commun à toutes les pages).
 - Trois niveaux de navigation. Mots fixes : « S'abonner » (jamais « S'inscrire », réservé à la newsletter), « Espace membre ».
 
 ## Arborescence
