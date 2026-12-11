@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Bien-être : sauna, hammam et soins | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11v">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11x">
 </head>
 <body>
 
@@ -39,10 +39,11 @@
     <!-- Storytelling. B.3 demande d'incarner la signature « Espaces de sport
          et de bien-être » : trois idées, pas une tartine. -->
     <section data-spec="B.3 &gt; Bien-être &gt; hub">
+      <h2 class="sr-only">Notre vision du bien-être</h2>
       <div class="grille grille--3">
         <template x-for="b in vision" :key="b.titre">
           <div class="colonne">
-            <h2 class="titre-carte" x-text="b.titre"></h2>
+            <h3 class="titre-carte" x-text="b.titre"></h3>
             <p x-text="b.texte"></p>
           </div>
         </template>
@@ -112,8 +113,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11v"></script>
-<script src="../assets/components.js?v=2026-12-11v"></script>
+<script src="../data/data.js?v=2026-12-11x"></script>
+<script src="../assets/components.js?v=2026-12-11x"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageBienEtre', function () {
@@ -162,7 +163,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11v"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11x"></script>
 
 </body>
 </html>

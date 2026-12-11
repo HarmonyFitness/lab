@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de musculation à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11v">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11x">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -17,19 +17,30 @@
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../../'},{nom:'Sport',href:'../'},{nom:'Plateau fitness'}])"></div>
 
     <section data-spec="B.3 &gt; Titres de la branche Sport">
-      <h1>Plateau fitness : musculation, cardio et fonctionnel</h1>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-         tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.</p>
-      <p class="mention"><strong>Inclus dans toutes les formules, Gym comprise.</strong></p>
+      <div class="hero-club">
+        <div>
+          <h1>Plateau fitness : musculation, cardio et fonctionnel</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+             tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.</p>
+          <p class="mention"><strong>Inclus dans toutes les formules, Gym comprise.</strong></p>
+          <div class="hero-club__actions">
+            <a class="btn" href="../../tarifs/">Voir les formules</a>
+            <a class="btn btn--secondaire" href="../../seance-essai/">Demander une séance d'essai</a>
+          </div>
+        </div>
+        <div x-html="HF.vues.blocImage('Photo : le plateau fitness, vue large', 'large')"></div>
+      </div>
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
       <h2>Les zones du plateau</h2>
       <div class="grille grille--2">
         <template x-for="z in zones" :key="z.nom">
-          <div class="bloc">
+          <!-- Contenu à lire, pas à cliquer : une colonne, pas une carte
+               grise (revue de cohérence du 2026-12-11). -->
+          <div class="colonne colonne--photo">
             <div x-html="HF.vues.blocImage(z.photo, 'large')"></div>
-            <h3 style="margin-top:14px" x-text="z.nom"></h3>
+            <h3 x-text="z.nom"></h3>
             <p x-text="z.texte"></p>
             <h4>Matériel</h4>
             <p class="mention" x-text="z.materiel"></p>
@@ -39,27 +50,21 @@
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Plateau fitness">
-      <h2>Le plateau dans chaque club</h2>
-      <p>Le détail du matériel se lit sur la page de chaque club, dans le bloc
-         Équipements.</p>
+      <div x-html="HF.vues.enteteSection('Le plateau dans chaque club', { intro: 'Le détail du matériel se lit sur la page de chaque club, dans le bloc Équipements.', action: { href: '../../clubs/', libelle: 'Voir les 10 clubs' } })"></div>
       <div class="grille grille--3">
         <template x-for="c in HF.data.clubs.slice(0, 3)" :key="c.id">
           <div x-html="HF.vues.carteClub(c, etat, { base: '../../' })"></div>
         </template>
       </div>
-      <p style="margin-top:14px"><a class="lien-texte" href="../../clubs/">Voir les 10 clubs</a></p>
     </section>
 
-    <section>
-      <p><a class="btn" href="../../tarifs/">Comparer les formules</a></p>
-    </section>
 
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Sport > Plateau fitness')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11v"></script>
-<script src="../../assets/components.js?v=2026-12-11v"></script>
+<script src="../../data/data.js?v=2026-12-11x"></script>
+<script src="../../assets/components.js?v=2026-12-11x"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -80,6 +85,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11v"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11x"></script>
 </body>
 </html>

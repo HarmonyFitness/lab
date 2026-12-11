@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sauna, hammam et jacuzzi à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11v">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11x">
 </head>
 <body>
 
@@ -42,12 +42,11 @@
       <h2>Nos espaces</h2>
       <div class="grille grille--cartes" style="margin-top:12px">
         <template x-for="e in espaces()" :key="e.id">
-          <div class="produit">
+          <!-- Une colonne : on lit, on ne clique pas (revue de cohérence
+               du 2026-12-11). -->
+          <div class="colonne colonne--photo">
             <div x-html="HF.vues.blocImage('Photo ' + e.nom.toLowerCase(), 'large')"></div>
-            <h3 style="margin-top:12px">
-              <span x-text="e.nom"></span>
-
-            </h3>
+            <h3 x-text="e.nom"></h3>
             <p x-text="description(e)"></p>
             <p class="mention" x-text="combienDeClubs(e)"></p>
           </div>
@@ -92,11 +91,9 @@
     <!-- ====================================================== BLOC 4 -->
     <section data-spec="B.3 &gt; Bien-être &gt; Espaces wellness">
       <h2>En images</h2>
-      <div class="grille grille--3" style="margin-top:12px">
-        <template x-for="g in galerie" :key="g">
-          <div x-html="HF.vues.blocImage(g, 'large')"></div>
-        </template>
-      </div>
+      <!-- La galerie de la page club, en stories verticales (revue de
+           cohérence du 2026-12-11) : un seul dessin de galerie sur le site. -->
+      <div x-html="HF.vues.storiesClub({ label: 'Harmony Espaces wellness' }, etat, medias)"></div>
     </section>
 
     <!-- ====================================================== BLOC 5 -->
@@ -104,7 +101,7 @@
       <h2>Bon à savoir</h2>
       <div class="grille grille--3" style="margin-top:12px">
         <template x-for="r in pratique" :key="r.titre">
-          <div class="bloc">
+          <div class="colonne">
             <h3 x-text="r.titre"></h3>
             <p x-text="r.texte"></p>
           </div>
@@ -125,8 +122,8 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11v"></script>
-<script src="../../assets/components.js?v=2026-12-11v"></script>
+<script src="../../data/data.js?v=2026-12-11x"></script>
+<script src="../../assets/components.js?v=2026-12-11x"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEspaces', function () {
@@ -137,6 +134,14 @@ document.addEventListener('alpine:init', function () {
         { titre: '[Accès]', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.' },
         { titre: '[À apporter]', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut.' },
         { titre: '[Règles]', texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.' }
+      ],
+      medias: [
+        { type: 'photo', legende: 'Photo : le sauna, lumière chaude' },
+        { type: 'video', legende: 'Vidéo : le hammam, vapeur', duree: '[0:12]' },
+        { type: 'photo', legende: 'Photo : le jacuzzi après la séance' },
+        { type: 'photo', legende: 'Photo : la piscine, vue large' },
+        { type: 'video', legende: 'Vidéo : les jets massants', duree: '[0:10]' },
+        { type: 'photo', legende: 'Photo : l\'espace de repos' }
       ],
       init: function () {
         HF.brancher(this.$el, this.etat);
@@ -158,7 +163,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11v"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11x"></script>
 
 </body>
 </html>

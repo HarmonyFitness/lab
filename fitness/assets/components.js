@@ -2777,7 +2777,9 @@ Object.assign(window.HF.vues, (function () {
       /* Un vrai bouton sous les formules (Hugo, 2026-10-23) : les lignes
          sont cliquables, mais rien ne le disait. C'est le moment de
          conversion de la page. */
-      '<p class="bloc__action"><a class="btn" href="' + b + 'tarifs/">Comparer les formules</a></p>' +
+      /* Bouton secondaire (revue de cohérence du 2026-12-11) : le bleu
+         plein reste à « S'abonner » et au bandeau d'essai. */
+      '<p class="bloc__action"><a class="btn btn--secondaire" href="' + b + 'tarifs/">Comparer les formules</a></p>' +
       '</section>';
   }
 
@@ -2792,12 +2794,10 @@ Object.assign(window.HF.vues, (function () {
        vit sur le hub, la règle « pas de slider sur une liste indexable »
        ne s'applique pas à ce teaser. */
     return '<section data-spec="B.3 > Accueil > cours en avant">' +
-      '<h2>Des cours à votre rythme</h2>' +
+      V.enteteSection('Des cours à votre rythme', { action: { href: b + 'sport/cours-collectifs/', libelle: 'Tous les cours' } }) +
       '<div class="grille grille--cartes defile-mobile">' + liste.map(function (co) {
         return V.carteCours(co, b, { photo: true, titre: 'h3' });
-      }).join('') + '</div>' +
-      '<p style="margin-top:14px"><a class="lien-texte" href="' + b +
-      'sport/cours-collectifs/">Tous les cours</a></p></section>';
+      }).join('') + '</div></section>';
   }
 
   /* En-tête de section (composant partagé, 2026-11-30) : le titre à
@@ -2907,6 +2907,21 @@ Object.assign(window.HF.vues, (function () {
         photo: 'Photo séance de coaching', inclus: V.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }),
         texte: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.' }
     ];
+  }
+
+  /* Les quatre pages Sport en cartes (hub Sport, revue de cohérence du
+     2026-12-11) : la même carte que les façons de s'entraîner de l'accueil,
+     photo en tête, titre, texte, ligne d'inclusion, carte cliquable avec
+     son bouton. Le hub n'avait pas le même dessin pour la même idée. */
+  function cartesPiliers(base) {
+    return '<div class="grille grille--cartes defile-mobile defile-mobile--egal piliers">' +
+      piliersSport((base || '') + 'sport/').map(function (x) {
+        return '<div class="produit produit--lien">' +
+          '<div class="produit__photo">' + V.blocImage(x.photo, 'large') + '</div>' +
+          '<h2 class="titre-carte"><a href="' + x.href + '">' + esc(x.titre) + '</a></h2>' +
+          '<p>' + esc(x.texte) + '</p><p class="mention">' + x.inclus + '</p>' +
+          V.actionCarte(x.lien) + '</div>';
+      }).join('') + '</div>';
   }
 
   /* Fusionné avec le manifeste le 2026-10-28 (Hugo) : les trois
@@ -3031,16 +3046,21 @@ Object.assign(window.HF.vues, (function () {
   /* Chaque média est un bouton qui l'ouvre en grand (Hugo, 2026-10-28 :
      c'est une galerie, on veut zoomer). La visionneuse se ferme, passe au
      suivant et au précédent, et se ferme à Échap. */
-  function storiesClub(c, etat) {
+  /* Une seule galerie pour le site (revue de cohérence du 2026-12-11) :
+     la page Espaces wellness la reprend avec ses propres médias et son
+     libellé (c.label). */
+  function storiesClub(c, etat, medias) {
     var e = etat || {};
-    var ouvert = typeof e.storyOuverte === 'number' ? STORIES[e.storyOuverte] : null;
-    return '<ul class="stories" aria-label="Photos et vidéos du ' + H.lieu() + '">' + STORIES.map(function (st, i) {
+    var liste = medias || STORIES;
+    var label = c.label || ('Harmony ' + c.nom);
+    var ouvert = typeof e.storyOuverte === 'number' ? liste[e.storyOuverte] : null;
+    return '<ul class="stories" aria-label="Photos et vidéos : ' + esc(label) + '">' + liste.map(function (st, i) {
       return '<li class="story"><button type="button" class="story__bouton" data-act="story" data-id="' + i + '"' +
         ' aria-label="Agrandir : ' + esc(st.legende) + '">' +
         '<span class="story__media img"><span class="img__legende">' + esc(st.legende) + '</span></span>' +
         '<div class="story__haut"><span class="story__barre"></span>' +
         '<span class="story__club"><span class="story__avatar" aria-hidden="true"></span>' +
-        esc('Harmony ' + c.nom) + '</span></div>' +
+        esc(label) + '</span></div>' +
         (st.type === 'video' ? '<span class="story__lecture">' + ICONE_LECTURE +
           '<span>' + esc(st.duree) + '</span></span>' : '') +
         '</button></li>';
@@ -3053,7 +3073,7 @@ Object.assign(window.HF.vues, (function () {
           (ouvert.type === 'video' ? '<span class="story__lecture">' + ICONE_LECTURE + '<span>' + esc(ouvert.duree) + '</span></span>' : '') +
           '</div>' +
           '<button type="button" class="visionneuse__nav visionneuse__nav--suiv" data-act="story-nav" data-id="1" aria-label="Suivante">›</button>' +
-          '<p class="visionneuse__compte">' + (e.storyOuverte + 1) + ' / ' + STORIES.length + '</p>' +
+          '<p class="visionneuse__compte">' + (e.storyOuverte + 1) + ' / ' + liste.length + '</p>' +
           '</div>'
         : '');
   }
@@ -3075,7 +3095,7 @@ Object.assign(window.HF.vues, (function () {
     teaserActualites: teaserActualites,
     pourquoiHarmony: pourquoiHarmony, apercuClubs: apercuClubs, teaserOffre: teaserOffre,
     teaserTarifs: teaserTarifs, coursEnAvant: coursEnAvant, teaserBienEtre: teaserBienEtre,
-    piliersSport: piliersSport, sportEnAvant: sportEnAvant, objectifsCours: objectifsCours,
+    piliersSport: piliersSport, cartesPiliers: cartesPiliers, sportEnAvant: sportEnAvant, objectifsCours: objectifsCours,
     cartesObjectif: cartesObjectif, enteteSection: enteteSection,
     blocPrix: blocPrix, ligneRemise: ligneRemise, annoncePromo: annoncePromo,
     infoClubs: infoClubs,
@@ -3644,7 +3664,10 @@ Object.assign(window.HF.vues, (function () {
     var extras = R.extrasDuClub(c.id);
     var estGym = c.categorie === 'gym';
     return '<section data-spec="B.3 > Trame de la page club > ' + (estGym ? '5 (variante Gym)' : '6') + '">' +
-      '<h2>Formules et Extras</h2>' +
+      /* L'action en en-tête de section, pas en bouton bleu sous la liste
+         (revue de cohérence du 2026-12-11). */
+      V.enteteSection('Formules et Extras', { action: { href: '../../tarifs/?club=' + c.id + '&amp;source=page-club',
+        libelle: 'Voir les tarifs à ' + c.nom } }) +
       '<div class="grille grille--cartes">' + formules.map(function (p) {
         /* Même prix que sur /tarifs : le teaser suit la promo en cours,
            sinon le club annoncerait un prix que la page Tarifs dément. */
@@ -3662,9 +3685,7 @@ Object.assign(window.HF.vues, (function () {
           extras.map(function (e) {
             return V.carteExtra(e, { club: c.id, extrasChoisis: [] }, { portee: 'club' });
           }).join('')
-        : '') +
-      '<p style="margin-top:14px"><a class="btn" href="../../tarifs/?club=' + c.id +
-      '&amp;source=page-club">Voir les tarifs à ' + esc(c.nom) + '</a></p></section>';
+        : '') + '</section>';
   }
 
   /* B.3 > Trame de la page club > 8 */

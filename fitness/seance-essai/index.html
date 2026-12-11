@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Séance d'essai | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11v">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11x">
 </head>
 <body>
 
@@ -27,7 +27,8 @@
          Une photo : on demande à quelqu'un de pousser la porte d'un club
          qu'il ne connaît pas, et une page sans visage ne donne envie à
          personne (Hugo, 2026-09-16). -->
-    <section style="padding-top:8px" data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
+    <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Séance d\'essai'}])"></div>
+    <section data-spec="B.3 &gt; Tarifs et offres &gt; Séance d'essai">
       <div class="hero-club">
         <div>
           <h1>Venez voir si c'est fait pour vous</h1>
@@ -200,7 +201,7 @@
       <h2>Bon à savoir</h2>
       <div class="grille grille--3" style="margin-top:12px">
         <template x-for="r in reassurance" :key="r.titre">
-          <div class="bloc">
+          <div class="colonne">
             <h3 x-text="r.titre"></h3>
             <p x-text="r.texte"></p>
           </div>
@@ -223,8 +224,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11v"></script>
-<script src="../assets/components.js?v=2026-12-11v"></script>
+<script src="../data/data.js?v=2026-12-11x"></script>
+<script src="../assets/components.js?v=2026-12-11x"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEssai', function () {
@@ -302,7 +303,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11v"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11x"></script>
 
 </body>
 </html>

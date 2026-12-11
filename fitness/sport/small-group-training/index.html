@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11v">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11x">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -22,8 +22,10 @@
          le format expliqué (comment ça marche) avant de montrer les
          trainings ; l'essai pour finir. -->
     <section class="sgt-hero" data-spec="B.3 &gt; Titres de la branche Sport">
+      <div class="hero-club">
+      <div>
       <h1>Small Group Training : l'entraînement en petit groupe</h1>
-      <p class="sgt-hero__sous-titre">Un coach pour quelques personnes, en Extra de votre abonnement.</p>
+      <p>Un coach pour quelques personnes, en Extra de votre abonnement.</p>
       <div class="sgt-prix" data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
         <p class="sgt-prix__ligne">
           <span class="extra__marque">Extra</span>
@@ -33,6 +35,9 @@
         <p class="mention">S'ajoute à toutes les formules. Compris dans la formule
           <span x-html="HF.nomProduitHtml(HF.regles.formuleAvecExtras())"></span>.</p>
         <p><a class="btn" href="../../tarifs/#extras">Ajouter à mon abonnement</a></p>
+      </div>
+      </div>
+      <div x-html="HF.vues.blocImage('Photo : un coach et un petit groupe en séance', 'large')"></div>
       </div>
     </section>
 
@@ -87,8 +92,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11v"></script>
-<script src="../../assets/components.js?v=2026-12-11v"></script>
+<script src="../../data/data.js?v=2026-12-11x"></script>
+<script src="../../assets/components.js?v=2026-12-11x"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -114,6 +119,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11v"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11x"></script>
 </body>
 </html>
