@@ -2919,3 +2919,11 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 /* « 12 mois : CHF X / mois » : un lien simple, sans gras, pour laisser le
    bouton seule action forte de la carte. */
 .produit__vers12 { font-weight: 400; }
+
+/* Cartes formule plus basses sans rien retirer (Hugo, 2026-12-11) :
+   photo moins haute, lignes d'inclusion plus serrées, espaces wellness en
+   texte, moins d'air au-dessus du prix. */
+.grille--tarifs .produit__photo .img { height: 100px; }
+.grille--tarifs .produit__inclus li { padding: 3px 0; }
+.grille--tarifs .produit__bas { padding-top: var(--e-4); }
+.produit__espaces { color: var(--ink-muted); }

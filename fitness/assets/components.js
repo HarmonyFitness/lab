@@ -1603,9 +1603,12 @@ Object.assign(window.HF.vues, (function () {
           return '<li class="non"><span class="produit__marque" aria-hidden="true"></span><span>' +
             esc(inc.libelle) + '</span><span class="produit__non">Non inclus</span></li>';
         }
+        /* Les espaces en texte après le libellé, pas en pastilles : même
+           information, une ligne de moins (Hugo, 2026-12-11 : cartes trop
+           hautes). */
         return '<li><span class="produit__marque">✓</span><span>' +
-          esc(inc.libelle) + tagsListe(espaces.map(function (e) { return e.nom; })) +
-          '</span></li>';
+          esc(inc.libelle) + ' : <span class="produit__espaces">' +
+          esc(espaces.map(function (e) { return e.nom.toLowerCase(); }).join(', ')) + '</span></span></li>';
       }
       /* Une ligne de cours dit combien de cours différents la formule ouvre,
          pas combien de séances : c'est ce qui sépare Essential de Premium. */
