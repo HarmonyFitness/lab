@@ -378,12 +378,12 @@ window.DATA = {
   textesCategories: {
     intro: 'Chaque club a une catégorie. Votre formule ouvre les clubs de sa catégorie et ceux des catégories en dessous.',
     etoiles: {
-      oui: 'Classé {n} étoiles par fitness-guide.ch : votre abonnement peut être remboursé en partie par votre assurance complémentaire.',
-      non: 'Sans classement fitness-guide.ch : pas de remboursement par l\'assurance.'
+      oui: 'Club référencé et labellisé fitness-guide.ch, {n} étoiles : votre abonnement peut être remboursé en partie par votre assurance complémentaire.',
+      non: 'Club non labellisé fitness-guide.ch : pas de remboursement par l\'assurance.'
     },
     pourquoi: {
-      titre: 'Pourquoi les étoiles comptent',
-      texte: 'fitness-guide.ch classe les centres de fitness suisses de 1 à 5 étoiles, selon l\'encadrement, la qualité et la sécurité. La plupart des assurances complémentaires ne participent à un abonnement que si le centre est classé. Nos clubs Essential ont 4 étoiles, nos clubs Premium 5 étoiles. Le montant dépend de votre contrat : renseignez-vous auprès de votre assurance avant de vous abonner.'
+      titre: 'Des clubs référencés et labellisés',
+      texte: 'Nos clubs Essential et Premium sont référencés et labellisés par fitness-guide.ch, le label de qualité des centres de fitness suisses : 4 étoiles pour Essential, 5 pour Premium. La plupart des assurances complémentaires ne participent à un abonnement que si le centre a ce label. Le montant dépend de votre contrat : renseignez-vous auprès de votre assurance avant de vous abonner.'
     }
   },
 

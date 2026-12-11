@@ -397,7 +397,7 @@ Contact
 - Les champs d'un formulaire sont écrits en clair dans la page, jamais rendus par `x-html` : un composant re-rendu à chaque frappe ferait perdre le curseur. Seules la liste des motifs et la règle de routage sont partagées.
 - Un `<select>` dont les options viennent d'un `x-for` se présélectionne avec `:selected` sur l'option, pas avec `x-model` : `x-model` s'applique avant que les options existent, et le menu reste vide alors que l'état est bon.
 
-- **Module Catégories et assurance** (Hugo, 2026-12-11) : intro, ligne étoiles par catégorie (« Classé N étoiles par fitness-guide.ch : votre abonnement peut être remboursé en partie… », Gym : pas de classement, pas de remboursement), encart « Pourquoi les étoiles comptent » et lien « Comment se faire rembourser » vers la FAQ de Tarifs (s'ouvre sur `#faq-remboursement`). Textes dans `data.textesCategories`. Source : CSS et Helsana reconnaissent les centres fitness-guide.ch dès 3 étoiles.
+- **Module Catégories et assurance** (Hugo, 2026-12-11) : intro, ligne étoiles par catégorie (« Classé N étoiles par fitness-guide.ch : votre abonnement peut être remboursé en partie… », Gym : pas de classement, pas de remboursement), encart « Des clubs référencés et labellisés » (le label, pas les étoiles seules) et lien « Comment se faire rembourser » vers la FAQ de Tarifs (s'ouvre sur `#faq-remboursement`). Textes dans `data.textesCategories`. Source : CSS et Helsana reconnaissent les centres fitness-guide.ch dès 3 étoiles.
 - **Typographie française dans `H.esc`** (2026-12-11) : espace insécable avant « : ; ? ! » et dans les guillemets, pour tout le texte rendu.
 
 ## Bibliothèque de blocs (Hugo, 2026-12-11, Annexe A > A.6)
