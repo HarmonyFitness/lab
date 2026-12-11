@@ -91,14 +91,15 @@ document.addEventListener('alpine:init', function () {
          actions visibles dès l'arrivée ; la photo à droite. */
       hero: function () {
         var co = this.cours, t = this.texte(), V = HF.vues;
-        var faits = [t.duree ? t.duree + ' min' : '[durée]'];
+        /* Pas de durée dans le haut de page (Hugo, 2026-12-11). */
+        var faits = [];
         /* « Intensité douce / modérée / intense » : le libellé du référentiel est au masculin. */
         if (co && V.nomIntensite(co.intensite)) faits.push('Intensité ' + V.nomIntensite(co.intensite).toLowerCase().replace(/^doux$/, 'douce').replace(/é$/, 'ée'));
         if (co && V.nomFormat(co.format)) faits.push(V.nomFormat(co.format));
         var acces = !co ? '' : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
         return { titre: this.titre(), variante: 'lieu', spec: 'B.3 > Cours collectifs > H1 et title des pages cours',
           photo: 'Photo ou vidéo du cours ' + this.titre(), texte: t.accroche,
-          corps: '<p class="faits-cours">' + faits.map(HF.esc).join(' · ') + '</p>' +
+          corps: (faits.length ? '<p class="faits-cours">' + faits.map(HF.esc).join(' · ') + '</p>' : '') +
             (acces ? '<p class="mention">' + acces + '</p>' : '') +
             (this.estFamille ? '<p class="mention">Plusieurs façons de la pratiquer, présentées plus bas.</p>' : ''),
           actions: [{ libelle: 'Voir les créneaux', href: '#creneaux' },
