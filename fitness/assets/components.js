@@ -1787,14 +1787,14 @@ Object.assign(window.HF.vues, (function () {
            est celui où l'on bascule (Hugo, 2026-12-11). */
         ? '<button type="button" class="produit__vers12" data-act="engagement" data-id="12mois">' +
           '12 mois : ' + prixTexte(pr12.valeur) + ' / mois</button>'
-        : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) +
-          /* 12 fois sans frais par HeyLight, sous réserve d'acceptation
-             (Hugo, 2026-12-11) : en clair sous le total, pas dans un point
-             d'info. C'est une condition sur le prix par mois affiché en
-             gros, elle doit se lire sans chercher. */
-          (etat.engagement === '12mois' && D.referentiels.paiementFractionne
-            ? '<span class="produit__fractionne">' + esc(D.referentiels.paiementFractionne.mention) + '</span>'
-            : '');
+        /* 12 mois (Hugo, 2026-12-11) : le prix par mois en gros, c'est la
+           mensualité HeyLight. La ligne dessous dit d'abord comment on la
+           paie, puis l'autre façon de payer, le total en une fois. Un seul
+           fil : par mois, puis en une fois. En clair, pas dans un point
+           d'info : c'est une condition sur le prix affiché. */
+        : (etat.engagement === '12mois' && D.referentiels.paiementFractionne
+          ? esc(D.referentiels.paiementFractionne.mention).replace('{total}', prixTexte(total))
+          : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total));
       bas =
         blocPrix(pr, '/ mois') +
         '<div class="produit__total">' + ligneTotal + '</div>';

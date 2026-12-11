@@ -79,11 +79,12 @@ window.DATA = {
 
     /* Paiement en plusieurs fois du 12 mois (Hugo, 2026-12-11) : par
        HeyLight, sous réserve d'acceptation. Le prix par mois affiché reste
-       le total / 12 ; la mention le dit sur la carte, dans un point d'info. */
+       le total / 12, la mensualité HeyLight ; la mention le dit sous le prix,
+       avec le total en une fois ({total}). */
     paiementFractionne: {
       partenaire: 'HeyLight',
       fois: 12,
-      mention: "Ou en 12 fois sans frais avec HeyLight, sous réserve d'acceptation."
+      mention: "En 12 fois sans frais avec HeyLight, sous réserve d'acceptation, ou {total} en une fois."
     },
 
     /* B.3 > Page Tarifs > trame > 4 : "plateau fitness, cours collectifs,
