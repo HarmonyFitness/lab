@@ -2975,7 +2975,6 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 [data-bloc] > .entete-section + *, [data-bloc] > h2 + * { margin-top: var(--e-5); }
 .bloc__pied { margin: var(--e-5) 0 0; }
 .bloc-texte__corps { max-width: 68ch; }
-.bloc-texte__corps p:first-child { font-size: var(--t-4); line-height: 28px; }
 .texte-photo--gauche .texte-photo__photo { order: -1; }
 .texte-photo .bloc__action { margin-top: var(--e-5); }
 @media (max-width: 800px) { .texte-photo--gauche .texte-photo__photo { order: 0; } }
@@ -2994,3 +2993,8 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .categories__pourquoi p { color: var(--ink-muted); }
 .faq__groupe { margin: var(--e-7) 0 var(--e-3); font-size: var(--t-4); }
 [data-bloc] > .entete-section + .faq__groupe { margin-top: var(--e-5); }
+/* Blocs Texte à la suite (pages légales, page libre) : une même lecture,
+   l'écart d'un chapitre, pas celui d'une nouvelle section. */
+.pile-sections > [data-bloc="texte"] + [data-bloc="texte"] { margin-top: var(--e-8); }
+.bloc-texte__corps .puces { margin: 0 0 var(--e-3); }
+.pied__bas a { color: inherit; }

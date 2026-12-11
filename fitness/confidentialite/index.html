@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Politique de confidentialité | Harmony</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zl">
+</head>
+<body>
+
+<div x-data="pageLibre" x-init="init()">
+
+  <!-- Outillage du wireframe, hors maquette -->
+
+  <div x-html="HF.vues.barreGroupe()"></div>
+  <div x-html="HF.vues.entete('', '../', etat)"></div>
+  <main class="conteneur">
+    <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Confidentialité'}])"></div>
+    <!-- Page légale (micro-template, section 7) montée avec les blocs Hero et
+         Texte de la bibliothèque (A.6). Faits repris de harmony.ch ; ce qui
+         n'y figure pas reste entre crochets, à fournir par Harmony. Texte à
+         faire relire par un juriste avant la mise en ligne. -->
+    <div class="pile-sections" x-html="HF.blocs.rendre(blocs, etat, '../')"></div>
+  </main>
+
+  <div x-html="HF.vues.pied('../')"></div>
+
+</div>
+
+<script src="../data/data.js?v=2026-12-11zl"></script>
+<script src="../assets/components.js?v=2026-12-11zl"></script>
+<script>
+document.addEventListener('alpine:init', function () {
+  Alpine.data('pageLibre', function () {
+    return {
+      etat: HF.etatInitial(),
+      blocs: [
+        {
+          "type": "hero",
+          "titre": "Politique de confidentialité",
+          "texte": "Quelles données nous collectons, pourquoi, avec qui nous les partageons et comment exercer vos droits.",
+          "mention": "Dernière mise à jour : [date de mise en ligne]"
+        },
+        {
+          "type": "texte",
+          "titre": "Qui est responsable",
+          "paragraphes": [
+            "HARMONY Gestion & Développement SA, Rue des Fléchères 7A, 1274 Signy, Suisse, est responsable du traitement de vos données sur ce site et dans nos clubs.",
+            "Pour toute question sur vos données : [adresse e-mail dédiée, aujourd'hui marketing@harmony.ch] ou par courrier à l'adresse ci-dessus.",
+            "Cette politique suit la loi fédérale sur la protection des données (LPD). Le règlement européen (RGPD) s'applique en plus quand il vous concerne, par exemple si vous résidez dans l'Union européenne."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Les données que nous collectons",
+          "paragraphes": [
+            "Celles que vous nous donnez :",
+            {
+              "liste": [
+                "vos coordonnées quand vous demandez une séance d'essai, nous écrivez ou vous inscrivez à la newsletter ;",
+                "les données de votre abonnement : formule, club, date de naissance, moyens de paiement ;",
+                "les informations que vous confiez à votre coach pour votre programme, avec votre accord."
+              ]
+            },
+            "Celles qui sont collectées quand vous utilisez le site : pages vues, appareil, provenance de la visite, au moyen de cookies, seulement si vous les acceptez (voir plus bas)."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Pourquoi nous les utilisons",
+          "paragraphes": [
+            {
+              "liste": [
+                "vous rappeler pour votre séance d'essai et répondre à vos messages ;",
+                "gérer votre abonnement, vos paiements et votre accès aux clubs ;",
+                "vous envoyer la newsletter, si vous l'avez demandée ;",
+                "mesurer l'audience du site et l'améliorer ;",
+                "vous montrer nos offres sur d'autres sites et réseaux sociaux, si vous l'avez accepté."
+              ]
+            },
+            "Nous ne vendons pas vos données."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Avec qui nous les partageons",
+          "paragraphes": [
+            "Seulement avec les prestataires qui nous aident à vous rendre service, et pour ce seul usage :",
+            {
+              "liste": [
+                "notre logiciel de gestion des membres et des abonnements ;",
+                "les prestataires de paiement (Stripe, TWINT) et, si vous payez en plusieurs fois, HeyLight ;",
+                "Mailjet pour l'envoi de la newsletter et des e-mails ;",
+                "Google (Analytics, Tag Manager, Ads, Maps, avis), Meta (Facebook, Instagram) et LinkedIn pour la mesure d'audience et la publicité ;",
+                "Axeptio pour enregistrer vos choix de cookies ;",
+                "[hébergeur du site]."
+              ]
+            },
+            "Les praticiens de massage et de physiothérapie qui consultent dans nos clubs gèrent eux-mêmes leurs rendez-vous et vos données de santé."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Données envoyées à l'étranger",
+          "paragraphes": [
+            "Certains prestataires, comme Google, Meta ou LinkedIn, traitent des données hors de Suisse, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues par la loi : pays reconnus par le Conseil fédéral, Swiss-US Data Privacy Framework ou clauses contractuelles types."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Cookies",
+          "paragraphes": [
+            "Les cookies nécessaires au fonctionnement du site sont toujours actifs. Les cookies de mesure d'audience et de publicité ne sont déposés qu'avec votre accord, donné dans le bandeau qui s'affiche à votre première visite.",
+            "Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Combien de temps nous les gardons",
+          "paragraphes": [
+            "Le temps nécessaire à l'usage prévu, puis nous les supprimons ou les rendons anonymes :",
+            {
+              "liste": [
+                "demande d'essai ou message sans suite : [durée, par exemple 12 mois] ;",
+                "données d'abonnement et factures : la durée de l'abonnement, puis 10 ans pour les pièces comptables (obligation légale) ;",
+                "newsletter : jusqu'à votre désinscription ;",
+                "cookies : [durée maximale, par exemple 13 mois]."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Vos droits",
+          "paragraphes": [
+            "Vous pouvez à tout moment :",
+            {
+              "liste": [
+                "savoir quelles données nous avons sur vous et en obtenir une copie ;",
+                "les faire corriger ou supprimer, sauf si la loi nous oblige à les garder ;",
+                "vous opposer à leur usage pour la publicité et vous désinscrire de la newsletter (lien dans chaque e-mail) ;",
+                "retirer votre accord aux cookies."
+              ]
+            },
+            "Écrivez-nous à l'adresse indiquée plus haut. Nous répondons dans les 30 jours. Si notre réponse ne vous convient pas, vous pouvez vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT)."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Sécurité",
+          "paragraphes": [
+            "Vos données sont stockées chez des prestataires qui appliquent des mesures de sécurité reconnues. Les paiements passent par des prestataires certifiés : nous ne voyons jamais votre numéro de carte."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Modifications",
+          "paragraphes": [
+            "Nous pouvons mettre cette politique à jour. La date de la dernière version est indiquée en haut de cette page."
+          ]
+        }
+      ],
+      init: function () {
+        HF.brancher(this.$el, this.etat);
+        HF.brancherSelecteur(this.$el, this.etat);
+      }
+    };
+  });
+});
+</script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zl"></script>
+
+</body>
+</html>

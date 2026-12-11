@@ -57,7 +57,7 @@ Fonctionne comme un empilement libre de blocs modulaires, pris dans la biblioth�
 
 ### Micro-templates utilitaires
 
-- Page légale (mentions, confidentialité)
+- Page légale (mentions, confidentialité) : blocs Hero et Texte de l'Annexe A (A.6), exemples sur https://lab.harmony.ch/fitness/mentions-legales/ et /confidentialite/. Lien « Gérer les cookies » dans le pied de page de chaque page (2026-12-11)
 - Page Nous contacter : formulaire, puis la FAQ complète rangée par thème (remplace la page « Besoin d'aide ? », Hugo, 2026-12-11)
 - Page de confirmation de formulaire
 - Page 404

@@ -1181,8 +1181,18 @@ window.HF.vues = (function () {
           }).join('') +
           '</ul></div>';
       }).join('') + '</div>' +
-      '<div class="pied__bas">Mentions légales · Confidentialité · ' + esc(D.site.nom) + '</div>' +
+      '<div class="pied__bas">' + liensLegaux(base) + ' · ' + esc(D.site.nom) + '</div>' +
       '</div></footer>';
+  }
+
+  /* Pages légales (Hugo, 2026-12-11), communes aux deux pieds de page.
+     « Gérer les cookies » rouvre le bandeau de consentement (Axeptio en
+     production) : retirer son accord doit être aussi simple que le donner. */
+  function liensLegaux(base) {
+    var b = base || '';
+    return '<a href="' + b + 'mentions-legales/">Mentions légales</a> · ' +
+      '<a href="' + b + 'confidentialite/">Confidentialité</a> · ' +
+      '<a class="pied__hors" href="#" title="Ouvre le bandeau cookies en production">Gérer les cookies</a>';
   }
 
   /* Pied de landing : la même logique que le header. On garde ce qu'on ne
@@ -1192,7 +1202,7 @@ window.HF.vues = (function () {
     return '<footer class="pied pied--landing" data-spec="B.3 > Tarifs et offres > Offre du moment (variante à valider)">' +
       '<div class="pied__inner"><div class="pied__bas">' +
       '<a href="' + (base || '') + 'nous-contacter/">Nous contacter</a> · ' +
-      'Mentions légales · Confidentialité · ' + esc(D.site.nom) + '</div></div></footer>';
+      liensLegaux(base) + ' · ' + esc(D.site.nom) + '</div></div></footer>';
   }
 
   /* Fil d'Ariane balisé en liste (revue SEO du 2026-11-30) : une liste
@@ -5189,7 +5199,7 @@ window.HF.blocs = (function () {
 
   var CATALOGUE = [
     { type: 'hero', nom: 'Hero', champs: 'titre, texte, mention, actions (2 au plus), photo, variante (outil, contenu, lieu)', role: "Haut de page : H1, une phrase, une ou deux actions. Variantes outil (texte seul), contenu (bandeau photo sous le texte), lieu (photo à droite). La variante immersive reste réservée à l'accueil et aux landings." },
-    { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (1 à 3), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
+    { type: 'texte', nom: 'Texte', champs: 'titre, paragraphes (texte ou liste à puces), action', role: 'Un titre et un à trois paragraphes, largeur de lecture limitée.' },
     { type: 'textePhoto', nom: 'Texte et photo', champs: 'titre, texte, puces, action, mention, photo, cote (droite, gauche)', role: 'Titre, texte, puces et une action à gauche, une photo à droite (ou l\'inverse).' },
     { type: 'colonnes', nom: 'Colonnes', champs: 'titre, intro, action, items (2 à 6 : titre, texte, photo, mention, lien du titre), nb (2, 3 ou 4), pied', role: 'Deux à quatre contenus de même rang à lire, avec ou sans photo. Pas cliquables : pour des liens, voir Cartes.' },
     { type: 'etapes', nom: 'Étapes', champs: 'titre, intro, items (3 à 6 : titre, texte)', role: 'Une suite numérotée, dans l\'ordre où les choses se passent. Seulement pour une vraie séquence.' },
@@ -5218,7 +5228,13 @@ window.HF.blocs = (function () {
       '</section>';
   }
   function nomDe(type) { return (CATALOGUE.filter(function (b) { return b.type === type; })[0] || { nom: type }).nom; }
-  function paragraphes(t) { return [].concat(t || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+  /* Un paragraphe = une chaîne ; { liste: [...] } = une liste à puces. */
+  function paragraphes(t) {
+    return [].concat(t || []).map(function (p) {
+      return p && p.liste ? '<ul class="puces">' + p.liste.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>'
+        : '<p>' + esc(p) + '</p>';
+    }).join('');
+  }
 
   /* Hero. c.texte : une phrase (texte brut) ; c.mention : une ligne
      discrète sous la phrase ; c.corps : HTML déjà rendu

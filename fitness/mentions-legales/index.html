@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mentions légales | Harmony</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11zl">
+</head>
+<body>
+
+<div x-data="pageLibre" x-init="init()">
+
+  <!-- Outillage du wireframe, hors maquette -->
+
+  <div x-html="HF.vues.barreGroupe()"></div>
+  <div x-html="HF.vues.entete('', '../', etat)"></div>
+  <main class="conteneur">
+    <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../'},{nom:'Mentions légales'}])"></div>
+    <!-- Page légale (micro-template, section 7) montée avec les blocs Hero et
+         Texte de la bibliothèque (A.6). Faits repris de harmony.ch ; ce qui
+         n'y figure pas reste entre crochets, à fournir par Harmony. Texte à
+         faire relire par un juriste avant la mise en ligne. -->
+    <div class="pile-sections" x-html="HF.blocs.rendre(blocs, etat, '../')"></div>
+  </main>
+
+  <div x-html="HF.vues.pied('../')"></div>
+
+</div>
+
+<script src="../data/data.js?v=2026-12-11zl"></script>
+<script src="../assets/components.js?v=2026-12-11zl"></script>
+<script>
+document.addEventListener('alpine:init', function () {
+  Alpine.data('pageLibre', function () {
+    return {
+      etat: HF.etatInitial(),
+      blocs: [
+        {
+          "type": "hero",
+          "titre": "Mentions légales",
+          "texte": "Qui édite ce site, qui l'héberge, et les règles pour en réutiliser le contenu.",
+          "mention": "Dernière mise à jour : [date de mise en ligne]"
+        },
+        {
+          "type": "texte",
+          "titre": "Éditeur du site",
+          "paragraphes": [
+            "HARMONY Gestion & Développement SA, Rue des Fléchères 7A, 1274 Signy, Suisse.",
+            "Numéro IDE : [CHE-xxx.xxx.xxx]. Inscrite au registre du commerce du canton de Vaud.",
+            "Contact : par le formulaire de la page Nous contacter."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Responsable de la publication",
+          "paragraphes": [
+            "[Nom et fonction de la personne responsable du contenu du site]"
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Conception et réalisation",
+          "paragraphes": [
+            "[Agence ou prestataire qui réalise le nouveau site]"
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Hébergement",
+          "paragraphes": [
+            "[Hébergeur du nouveau site]. Le site actuel est hébergé par Infomaniak Network SA, Avenue de la Praille 26, 1227 Carouge, Suisse."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Propriété intellectuelle",
+          "paragraphes": [
+            "Les textes, photos, vidéos, logos et marques de ce site appartiennent à Harmony ou à leurs auteurs. Vous ne pouvez pas les reproduire ni les réutiliser sans notre accord écrit.",
+            "Les noms des programmes Les Mills et des autres marques citées appartiennent à leurs propriétaires."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Exactitude des informations",
+          "paragraphes": [
+            "Nous mettons à jour les horaires, les plannings et les tarifs avec soin. Ils peuvent toutefois changer : en cas de doute, la page de votre club et son accueil font foi. Les tarifs et conditions applicables sont ceux affichés au moment de la souscription."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Liens vers d'autres sites",
+          "paragraphes": [
+            "Ce site renvoie vers des sites que nous ne gérons pas (boutique en ligne, réservation des soins, fitness-guide.ch, réseaux sociaux). Nous ne sommes pas responsables de leur contenu."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Droit applicable",
+          "paragraphes": [
+            "Ces mentions et l'utilisation du site sont soumises au droit suisse. Le for est à [lieu du for, à confirmer]."
+          ]
+        },
+        {
+          "type": "texte",
+          "titre": "Données personnelles",
+          "paragraphes": [
+            "La façon dont nous traitons vos données est décrite dans notre politique de confidentialité."
+          ],
+          "action": {
+            "libelle": "Lire la politique de confidentialité",
+            "href": "../confidentialite/"
+          }
+        }
+      ],
+      init: function () {
+        HF.brancher(this.$el, this.etat);
+        HF.brancherSelecteur(this.$el, this.etat);
+      }
+    };
+  });
+});
+</script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11zl"></script>
+
+</body>
+</html>
