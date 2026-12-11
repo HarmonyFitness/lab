@@ -2953,10 +2953,10 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .modes h2.titre-carte { font-size: var(--t-5); line-height: 30px; font-weight: 600; margin-bottom: var(--e-1); }
 
 /* Revue de cohérence du 2026-12-11 : une colonne peut s'ouvrir sur une
-   photo (zones du plateau, espaces wellness), le trait passe sous la photo. */
+   photo (zones du plateau, espaces wellness). Pas de trait : la photo sépare
+   déjà les colonnes, un trait sous elle faisait doublon (Hugo, 2026-12-11). */
 .colonne--photo { border-top: 0; padding-top: 0; }
-.colonne--photo > div:first-child { margin-bottom: var(--e-3); }
-.colonne--photo h3 { padding-top: var(--e-3); border-top: 1px solid var(--line-strong); }
+.colonne--photo > div:first-child { margin-bottom: var(--e-4); }
 /* Hub Sport : les quatre pages en cartes, le dessin des façons de
    s'entraîner de l'accueil (revue de cohérence du 2026-12-11). */
 .piliers .produit { background: var(--surface); border: 1px solid var(--line-bloc); border-radius: var(--rayon); overflow: hidden; }
