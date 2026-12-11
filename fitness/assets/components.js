@@ -4139,6 +4139,43 @@ Object.assign(window.HF.vues, (function () {
       }).join('') + '</select>';
   }
 
+  /* Filtres de la page Small Group Training (Hugo, 2026-12-11 : « comme
+     pour la page cours co »). Les mêmes menus que le catalogue, réduits à
+     ce qui distingue un training d'un autre : club, objectif, intensité.
+     Pas de formule (l'Extra s'ajoute à toutes) ni de format (tous en petit
+     groupe). Chaque menu ne propose que les valeurs portées par au moins
+     un training : pas d'option qui mène à une liste vide. */
+  function filtresSgt(etat) {
+    var f = etat.filtres || {};
+    var sgt = R.smallGroupTrainings();
+    var aDesSeances = function (idClub) {
+      return sgt.some(function (co) {
+        return R.coursDeLaFiche(co.id).some(function (x) {
+          return R.seancesDuClub(idClub).some(function (s) { return s.cours === x.id; });
+        });
+      });
+    };
+    var objectifs = D.referentiels.objectifs.filter(function (o) {
+      return sgt.some(function (co) { return co.objectifPrincipal === o.id; });
+    });
+    var intensites = D.referentiels.intensites.filter(function (i) {
+      return sgt.some(function (co) { return co.intensite === i.id; });
+    });
+    return '<div class="filtres filtres--sgt" data-spec="B.3 > Sport > Small Group Training (hub)">' +
+      selectFiltre(D.clubs.filter(function (c) { return aDesSeances(c.id); })
+        .map(function (c) { return { id: c.id, nom: c.nom }; }), f.club, 'club', 'Tous clubs') +
+      selectFiltre(objectifs, f.objectif, 'objectif', 'Tous objectifs') +
+      selectFiltre(intensites, f.intensite, 'intensite', 'Toutes intensités') +
+      '</div>';
+  }
+  /* Les trainings qui passent les filtres et la recherche. */
+  function sgtFiltres(etat) {
+    var f = etat.filtres || {};
+    return R.smallGroupTrainings().filter(function (co) {
+      return R.coursFiltre(co, { club: f.club, objectif: f.objectif, intensite: f.intensite, recherche: f.recherche });
+    });
+  }
+
   /* Les filtres du hub : catégorie de clubs, club, objectif, intensité,
      format. Une seule barre pour toute la page : elle pilote le catalogue et
      le planning en même temps. Le filtre « type » n'existe plus.
@@ -4497,6 +4534,7 @@ Object.assign(window.HF.vues, (function () {
   return {
     attributsCours: attributsCours, nomObjectif: nomObjectif,
     nomIntensite: nomIntensite, nomFormat: nomFormat,
+    filtresSgt: filtresSgt, sgtFiltres: sgtFiltres,
     filtresCours: filtresCours, planningType: planningType, catalogueCours: catalogueCours,
     carteCours: carteCours, coursMemeObjectif: coursMemeObjectif,
     blocVariantes: blocVariantes,

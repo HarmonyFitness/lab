@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11u">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11v">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -47,11 +47,30 @@
 
     <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
       <div x-html="HF.vues.enteteSection('Nos Small Group Training', { intro: sgt().length + ' trainings, tous compris dans le même Extra.' })"></div>
+      <!-- Recherche et filtres, comme le catalogue des cours collectifs
+           (Hugo, 2026-12-11). Le champ est écrit en clair dans la page, pas
+           rendu par x-html : un composant re-rendu à chaque frappe ferait
+           perdre le curseur. -->
+      <div class="recherche-cours">
+        <div class="recherche-cours__champ">
+          <label class="sr-only" for="recherche">Rechercher un training</label>
+          <input id="recherche" type="search" class="champ champ--recherche"
+                 placeholder="Rechercher un training"
+                 x-model="etat.filtres.recherche">
+          <button type="button" class="btn btn--discret btn--petit"
+                  x-show="etat.filtres.recherche"
+                  @click="etat.filtres.recherche = ''">Effacer</button>
+        </div>
+        <div x-html="HF.vues.filtresSgt(etat)"></div>
+      </div>
+      <p class="mention" x-show="filtreActif()" x-text="liste().length + (liste().length > 1 ? ' trainings' : ' training')"></p>
+      <p class="planning__vide" x-show="!liste().length">Aucun training ne correspond à ces filtres.
+        <button type="button" class="btn btn--tertiaire btn--petit btn--sans-fleche" data-act="reinit-filtres">Réinitialiser les filtres</button></p>
       <!-- Une carte par training, sans prix : le prix est celui de l'Extra,
            dit une fois plus haut. Les clubs se lisent sur le planning : un
            training apparaît dans les clubs où une séance est programmée. -->
       <div class="grille grille--cartes">
-        <template x-for="co in sgt()" :key="co.id">
+        <template x-for="co in liste()" :key="co.id">
           <div class="produit produit--lien">
             <h3><a :href="HF.lienCours(co, '../../')" x-text="co.nom"></a></h3>
             <div x-html="HF.vues.attributsCours(co)"></div>
@@ -68,8 +87,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11u"></script>
-<script src="../../assets/components.js?v=2026-12-11u"></script>
+<script src="../../data/data.js?v=2026-12-11v"></script>
+<script src="../../assets/components.js?v=2026-12-11v"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -82,6 +101,8 @@ document.addEventListener('alpine:init', function () {
       ],
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); },
       sgt: function () { return HF.regles.smallGroupTrainings(); },
+      liste: function () { return HF.vues.sgtFiltres(this.etat); },
+      filtreActif: function () { var f = this.etat.filtres; return !!(f.club || f.objectif || f.intensite || f.recherche); },
       extra: function () { return HF.regles.extraDesSgt(); },
       /* Prix lus sur l'Extra (le 12 mois en total annuel), jamais écrits ici. */
       prixAn: function () { var e = this.extra(); return e ? HF.prixTexte(HF.regles.prixExtra(e, '12mois').total) : ''; },
@@ -93,6 +114,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11u"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11v"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@ part ailleurs. Il n'est pas publié (`fitness/docs/` est exclu du déploiement).
 - Vérifier le rendu à 1280 et 375 px avant de pousser (Playwright).
 - Après le déploiement, relire le journal du workflow : seuls des fichiers de
   `fitness/` doivent partir, jamais `docs/`, `CLAUDE.md` ni `.github/`.
-- Jeton de version actuel : `2026-12-11u`. Le changer dans toutes les pages
+- Jeton de version actuel : `2026-12-11v`. Le changer dans toutes les pages
   dès qu'on touche `assets/` ou `data/`, puis vérifier qu'aucune page n'a gardé
   l'ancien.
 - Une décision validée va dans CLAUDE.md, `docs/questions.md`, le miroir
