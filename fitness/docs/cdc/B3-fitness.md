@@ -153,7 +153,7 @@ Une page, deux états, un gabarit. `/tarifs` : aucun club choisi. `/tarifs/[slug
 
 **Pourquoi.** Les assurances complémentaires remboursent les formules Essential et Premium, de 200 à 900 CHF selon l'assurance et le contrat. La formule Gym n'est pas remboursée. Après remboursement, Essential peut coûter moins cher que Gym : un prospect qui prend Gym pour payer moins peut payer plus au final, et Harmony perd une vente. Le site donne l'information sans s'engager sur un montant : le visiteur vérifie auprès de son assurance (Hugo, 2026-12-11, après une première version avec bloc et simulateur jugée trop lourde). Sur le futur site seulement, pas sur le site actuel.
 
-1. **Ligne d'inclusion** « Remboursable par l'assurance » sur toutes les cartes formule. Sur une formule remboursable : une coche et un point d'info (« Votre assurance complémentaire peut rembourser une partie de votre abonnement, de CHF 200.– à CHF 900.– par an selon votre contrat. Renseignez-vous auprès d'elle. »). Sur Gym : « Non ». Rien sous le prix : le bouton de souscription ne descend pas.
+1. **Ligne d'inclusion** « Remboursable par l'assurance » sur toutes les cartes formule. Sur une formule remboursable : une coche et un point d'info (« Votre assurance complémentaire peut rembourser une partie de votre abonnement, de CHF 200.– à CHF 900.– par an selon votre contrat. Renseignez-vous auprès d'elle. »). Sur Gym : « Non ». Sur Premium Platinum, la même ligne après ses Extras (Hugo, 2026-12-11). Rien sous le prix : le bouton de souscription ne descend pas.
 2. **Une ligne sous les formules**, du poids des autres mentions de la section : « Essential et Premium peuvent être remboursés en partie par votre assurance complémentaire, de CHF 200.– à CHF 900.– par an selon votre contrat. Renseignez-vous auprès d'elle avant de souscrire. » Puis « Comment faire », qui ouvre la question de FAQ.
 3. **FAQ tarifs**, en première question : « Mon abonnement est-il remboursé par mon assurance ? », avec la marche à suivre en étapes.
 
@@ -165,7 +165,7 @@ Pas de montant exact, pas de prix après remboursement, pas de liste d'assurance
 
 **Critères de validation**
 
-- La coche et le point d'info s'affichent sur Essential et Premium, « Non » sur Gym.
+- La coche et le point d'info s'affichent sur Essential, Premium et Premium Platinum, « Non » sur Gym.
 - Le bouton de souscription des cartes ne descend pas : rien d'ajouté sous le prix.
 - Montants et textes viennent du CMS : changer un montant met à jour le point d'info, la ligne et la FAQ.
 - Partout où un montant apparaît, il est donné en fourchette, « selon votre contrat ».
@@ -173,7 +173,7 @@ Pas de montant exact, pas de prix après remboursement, pas de liste d'assurance
 - Remettre les clubs Gym en clubs référents se fait dans le CMS, sans développement.
 - Tout fonctionne sur mobile : le point d'info s'ouvre au doigt.
 
-**À confirmer** (laissés en variables) : la fourchette de 200 à 900 CHF ; le paiement direct en 2027 (date de démarrage, assurances concernées, lien avec Echino) ; Premium Platinum remboursable ou non (oui dans la maquette) ; la marche à suivre exacte (attestation dans l'espace membre ?).
+**À confirmer** (laissés en variables) : la fourchette de 200 à 900 CHF ; le paiement direct en 2027 (date de démarrage, assurances concernées, lien avec Echino) ; la marche à suivre exacte (attestation dans l'espace membre ?).
 
 ### Page Offre du moment
 

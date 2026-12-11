@@ -1544,7 +1544,12 @@ Object.assign(window.HF.vues, (function () {
         H.nomProduitHtml(base) + '</strong>, plus :</span></li>' +
         compris.map(function (e) {
           return '<li class="produit__extra"><span class="produit__marque">+</span><span>' + esc(e.nom) + '</span></li>';
-        }).join('') + '</ul>';
+        }).join('') +
+        /* Le remboursement se redit ici (Hugo, 2026-12-11) : « Tout ce
+           qui est inclus » ne suffit pas à le faire voir. */
+        (p.remboursable && D.remboursement && D.remboursement.actif && H.vues.infoRemboursement
+          ? '<li class="produit__inclus-assurance"><span class="produit__marque">✓</span><span>Remboursable par l\'assurance ' +
+            H.vues.infoRemboursement(etat) + '</span></li>' : '') + '</ul>';
     }
     return '<ul class="produit__inclus">' + D.referentiels.inclusions.map(function (inc) {
       var v = p.inclus ? p.inclus[inc.id] : false;

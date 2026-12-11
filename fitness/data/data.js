@@ -470,7 +470,7 @@ window.DATA = {
       accroche: 'Tout Premium, Extras compris.',
       souscriptionDepuis: ['premium'],
       inclutExtras: true,
-      /* Remboursable comme Premium, à confirmer avec Harmony. */
+      /* Remboursable comme Premium (Hugo, 2026-12-11). */
       remboursable: true,
       inclus: { plateau: true, cours: true, aqua: true, coaching: '6 séances', extras: true },
       /* Pas de tarif Ado, Jeune ni Senior en ligne (boutique, 2026-10-28) :

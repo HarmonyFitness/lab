@@ -2865,3 +2865,6 @@ p.indispo:has(.lien-texte)::before { margin-right: 0; }
 .remb-note .lien-texte { color: var(--ink); }
 .faq__etapes { margin: var(--e-2) 0 0; padding-left: 1.3em; }
 .faq__etapes li { margin-bottom: 4px; }
+/* Premium Platinum : la ligne du remboursement après les Extras, séparée
+   d'eux par un peu d'air. */
+.produit__inclus--base .produit__inclus-assurance { margin-top: var(--e-2); }
