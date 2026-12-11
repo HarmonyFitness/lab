@@ -2145,8 +2145,8 @@ Manquent : confirmation d'Harmony (ou du prestataire SEO) qu'on renonce aux
 chaque club (à lire sur la fiche Google Business en production).
 **Placeholder :** aucun, champs omis du JSON-LD.
 
-### Q79
-
+### Q79 · Textes rédigés (passe copywriting) et infos manquantes
+**Statut :** ouverte
 **Question :** valider les textes rédigés le 2026-12-11 (passe copywriting) et
 fournir les infos qui manquent pour finir les autres.
 **Source :** demande de Hugo, 2026-12-11. Textes écrits dans la voix Harmony
