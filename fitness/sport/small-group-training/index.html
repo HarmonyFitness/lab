@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -92,17 +92,17 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11y"></script>
-<script src="../../assets/components.js?v=2026-12-11y"></script>
+<script src="../../data/data.js?v=2026-12-11z"></script>
+<script src="../../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
       principe: [
-        { titre: 'Un coach', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.' },
-        { titre: 'Quelques personnes', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.' },
-        { titre: 'Un objectif', texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.' }
+        { titre: 'Un coach', texte: 'Il prépare chaque séance, corrige vos mouvements et adapte les charges à votre niveau.' },
+        { titre: 'Quelques personnes', texte: 'Un petit groupe : le coach a le temps de s\'occuper de chacun, et le groupe vous motive.' },
+        { titre: 'Un objectif', texte: 'Chaque training a un but clair, par exemple gagner en force ou préparer une course Hyrox.' }
       ],
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); },
       sgt: function () { return HF.regles.smallGroupTrainings(); },
@@ -119,6 +119,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11z"></script>
 </body>
 </html>

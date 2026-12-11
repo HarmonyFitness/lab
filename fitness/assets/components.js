@@ -2733,7 +2733,7 @@ Object.assign(window.HF.vues, (function () {
     var offres = R.offresVisibles(etat);
     var corps = offres.length
       ? '<p>' + offres.map(function (p) { return '<strong>' + H.nomProduitHtml(p) + '</strong>'; }).join(' · ') +
-        '<br><span class="mention">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></p>'
+        '<br><span class="mention">Dates et conditions sur la page de l\'offre.</span></p>'
       : V.annoncePromo(etat, { lienBase: b + 'tarifs/', spec: 'B.3 > Accueil > bloc offre du moment' });
     return '<section data-spec="B.3 > Accueil > bloc offre du moment (compteur)">' +
       '<div class="bloc bloc--offre">' +
@@ -2896,16 +2896,16 @@ Object.assign(window.HF.vues, (function () {
     return [
       { titre: 'Plateau fitness', href: b + 'plateau-fitness/', lien: 'Voir le plateau fitness',
         photo: 'Photo plateau musculation', inclus: V.ligneInclusion('plateau'),
-        texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.' },
+        texte: 'Musculation, cardio et fonctionnel en accès libre, avec du matériel récent et de la place pour vous entraîner.' },
       { titre: 'Cours collectifs', href: b + 'cours-collectifs/', lien: 'Voir les cours collectifs',
         photo: 'Photo cours collectif en salle', inclus: V.ligneInclusion('cours'),
-        texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.' },
+        texte: 'Plus de 400 cours par semaine, du yoga aux programmes Les Mills, pour bouger en groupe avec un coach.' },
       { titre: 'Small Group Training', href: b + 'small-group-training/', lien: 'Voir le Small Group Training',
         photo: 'Photo entraînement en petit groupe', inclus: V.ligneExtra(),
-        texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.' },
+        texte: 'Un coach, quelques personnes et un objectif précis, comme gagner en force ou préparer une course Hyrox.' },
       { titre: 'Coaching personnel', href: b + 'coaching-personnel/', lien: 'Voir le coaching personnel',
         photo: 'Photo séance de coaching', inclus: V.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }),
-        texte: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.' }
+        texte: 'Un bilan, un programme fait pour vous et un coach qui vous suit pour progresser sans vous blesser.' }
     ];
   }
 
@@ -3758,7 +3758,7 @@ Object.assign(window.HF.vues, (function () {
     if (!c.bassin) return '';
     return '<section data-spec="B.3 > Trame de la page club > 10">' +
       '<div class="produit"><h2>École de natation</h2>' +
-      '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>' +
+      '<p>Cours de natation pour enfants et adultes, dans le bassin du club. Planning et inscriptions sur le site de l\'école de natation.</p>' +
       '<p><a class="btn btn--secondaire" href="#">Voir ' + esc(c.nom) +
       ' sur le site de l\'école de natation</a></p>' +
       '<p class="mention">Aquagym et aquabike restent au planning fitness.</p>' +

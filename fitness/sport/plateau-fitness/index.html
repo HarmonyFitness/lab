@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de musculation à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -20,8 +20,9 @@
       <div class="hero-club">
         <div>
           <h1>Plateau fitness : musculation, cardio et fonctionnel</h1>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-             tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.</p>
+          <p>Musculation, cardio, fonctionnel et cross training : le plateau réunit
+             le matériel pour vous entraîner librement, à votre rythme. Du matériel
+             récent, de l'espace, et pas de file d'attente aux machines.</p>
           <p class="mention"><strong>Inclus dans toutes les formules, Gym comprise.</strong></p>
           <div class="hero-club__actions">
             <a class="btn" href="../../tarifs/">Voir les formules</a>
@@ -65,8 +66,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11y"></script>
-<script src="../../assets/components.js?v=2026-12-11y"></script>
+<script src="../../data/data.js?v=2026-12-11z"></script>
+<script src="../../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -74,19 +75,19 @@ document.addEventListener('alpine:init', function () {
       etat: HF.etatInitial(),
       zones: [
         { nom: 'Musculation', photo: 'Photo plateau musculation', materiel: '[liste du matériel]',
-          texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt.' },
+          texte: 'Charges libres, bancs, racks et machines guidées pour travailler chaque groupe musculaire, que vous débutiez ou non.' },
         { nom: 'Cardio', photo: 'Photo zone cardio', materiel: '[liste du matériel]',
-          texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.' },
+          texte: 'Tapis de course, vélos, rameurs et elliptiques pour l\'endurance, l\'échauffement ou une séance complète.' },
         { nom: 'Fonctionnel', photo: 'Photo espace fonctionnel', materiel: '[liste du matériel]',
-          texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.' },
+          texte: 'Un espace dégagé pour la mobilité, le gainage et les mouvements du quotidien, avec tapis, kettlebells et élastiques.' },
         { nom: 'Cross training', photo: 'Photo zone cross training', materiel: '[liste du matériel]',
-          texte: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.' }
+          texte: 'Barres, box, cordes et sacs lestés pour des séances courtes et intenses, seul ou à plusieurs.' }
       ],
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); }
     };
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11z"></script>
 </body>
 </html>

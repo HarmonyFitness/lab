@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tarifs et abonnements fitness à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 
@@ -170,8 +170,8 @@
 
 </div>
 
-<script src="../data/data.js?v=2026-12-11y"></script>
-<script src="../assets/components.js?v=2026-12-11y"></script>
+<script src="../data/data.js?v=2026-12-11z"></script>
+<script src="../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageTarifs', function () {
@@ -182,20 +182,20 @@ document.addEventListener('alpine:init', function () {
          résiliation, pause, accord parental pour les moins de 18 ans. */
       faqTarifs: [HF.vues.faqRemboursement()].filter(Boolean).concat([
         { q: "Y a-t-il un engagement ?",
-          r: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+          r: "Vous avez le choix. Avec l'engagement 12 mois, vous payez 12 mois au prix de 10 mensualités. Sans engagement, vous payez au mois et vous pouvez arrêter quand vous voulez, avec un préavis de [délai]." },
         { q: "Y a-t-il des frais d'inscription ?",
-          r: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
+          r: "Cela dépend de la formule. Le montant est indiqué sur chaque formule, sous le prix, et certaines sont sans frais d'inscription. Les frais se paient une seule fois, à l'inscription." },
         { q: "Comment résilier mon abonnement ?",
-          r: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+          r: "Faites votre demande par écrit à votre club. Avec l'engagement 12 mois, l'abonnement prend fin au terme des 12 mois. Sans engagement, il s'arrête à la fin du préavis de [délai]." },
         { q: "Puis-je mettre mon abonnement en pause ?",
-          r: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
+          r: "Oui, avec l'Extra Gel de l'abonnement. Il suspend votre abonnement le temps d'un voyage ou d'une blessure, puis vous reprenez là où vous en étiez." },
         { q: "Mon enfant a moins de 18 ans, que faut-il ?",
-          r: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam." }
+          r: "Dès 16 ans, l'inscription est possible avec l'accord écrit d'un parent ou du représentant légal. Elle se fait au club, avec une pièce d'identité." }
       ]),
       reassurance: [
-        { titre: '[Engagement 1]', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.' },
-        { titre: '[Engagement 2]', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut.' },
-        { titre: '[Engagement 3]', texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.' }
+        { titre: 'Des clubs jamais surpeuplés', texte: 'Des espaces pensés pour vous entraîner au calme, sans attendre aux machines.' },
+        { titre: 'Un groupe familial et local', texte: 'Harmony accompagne ses membres à Genève et dans le canton de Vaud depuis plus de 25 ans.' },
+        { titre: 'Un essai avant de décider', texte: 'Testez le club pendant une séance d\'essai, déduite de votre abonnement avec engagement.' }
       ],
       init: function () {
         HF.brancher(this.$el, this.etat);
@@ -226,7 +226,7 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../assets/alpine.min.js?v=2026-12-11z"></script>
 
 </body>
 </html>

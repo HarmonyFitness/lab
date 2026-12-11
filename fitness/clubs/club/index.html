@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Salle de sport | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 
@@ -154,10 +154,10 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11y"></script>
+<script src="../../data/data.js?v=2026-12-11z"></script>
 <!-- Copie Google du jour : la date dans l'adresse, pour qu'un navigateur ne garde pas celle de la veille. -->
-<script>document.write('<script src="../../data/google.js?v=2026-12-11y&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
-<script src="../../assets/components.js?v=2026-12-11y"></script>
+<script>document.write('<script src="../../data/google.js?v=2026-12-11z&j=' + new Date().toISOString().slice(0, 10) + '"><\/script>');</script>
+<script src="../../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageClub', function () {
@@ -211,18 +211,18 @@ document.addEventListener('alpine:init', function () {
       /* B.3 > Trame de la page club > 13 : parking, vestiaires, enfants, piscine. */
       faqLocale: function () {
         var c = this.club, q = [
-          { q: 'Y a-t-il un parking ?', r: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.' },
-          { q: 'Comment sont les vestiaires ?', r: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea.' },
-          { q: 'Les enfants sont-ils acceptés ?', r: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.' }
+          { q: 'Y a-t-il un parking ?', r: c.equipements && c.equipements.indexOf('parking') !== -1 ? "Oui, le club dispose d'un parking. [Gratuit ou payant, nombre de places]" : "Le club n'a pas de parking. Il est accessible en transports publics, voir l'adresse plus haut." },
+          { q: 'Comment sont les vestiaires ?', r: "Vestiaires femmes et hommes avec douches et casiers. Pensez à votre cadenas. [Équipements à confirmer par club]" },
+          { q: 'Les enfants sont-ils acceptés ?', r: "Le club est ouvert aux membres dès 16 ans. [Garderie ou cours enfants, à confirmer]" }
         ];
-        if (c.bassin) q.push({ q: 'La piscine est-elle accessible ?', r: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.' });
+        if (c.bassin) q.push({ q: 'La piscine est-elle accessible ?', r: "Oui, pour les formules qui l'incluent, en dehors des cours aquatiques et de l'école de natation. Les créneaux libres sont affichés au club." });
         return q;
       }
     };
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11z"></script>
 
 </body>
 </html>

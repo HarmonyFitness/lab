@@ -2144,3 +2144,27 @@ Manquent : confirmation d'Harmony (ou du prestataire SEO) qu'on renonce aux
 étoiles dans les résultats pour les pages clubs, et les coordonnées exactes de
 chaque club (à lire sur la fiche Google Business en production).
 **Placeholder :** aucun, champs omis du JSON-LD.
+
+### Q79
+
+**Question :** valider les textes rédigés le 2026-12-11 (passe copywriting) et
+fournir les infos qui manquent pour finir les autres.
+**Source :** demande de Hugo, 2026-12-11. Textes écrits dans la voix Harmony
+(vouvoiement, registre simple, « jamais surpeuplés », groupe familial et local
+depuis plus de 25 ans) : intros Sport, Cours collectifs, Plateau et ses 4
+zones, cartes du hub Sport, principe du SGT, étapes et FAQ du coaching, idées
+et espaces Bien-être, étapes et réassurance de l'essai, FAQ et engagements
+Tarifs, FAQ Clubs, FAQ page club et fiche cours, descriptions des familles de
+cours et des Extras, conditions des formules, offres et carnets, passerelle
+natation, mention de l'offre du moment.
+Volontairement non écrits (ne s'inventent pas) : descriptions et bénéfices
+des cours (base Notion, depuis harmony.ch/cours), témoignages (vrais membres),
+présentation et atouts de chaque club (Q77), corps des articles, programmes du
+coaching, tarifs des soins.
+Manquent : délai de préavis, règle d'accès aux autres clubs et changement de
+club référent, âge minimum et accord parental, réservation des cours et des
+séances de coaching, parking et vestiaires par club, garderie, durée de
+validité des carnets, tenue dans les espaces bien-être, nombre exact de cours
+par semaine (« plus de 400 » repris de harmony.ch).
+**Placeholder :** entre crochets dans le texte ([délai], [durée de validité],
+[règle d'accès aux autres clubs]…).

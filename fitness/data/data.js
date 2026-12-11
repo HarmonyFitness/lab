@@ -141,13 +141,13 @@ window.DATA = {
        n'a pas de séance à son nom (Les Mills, Aqua). */
     familles: [
       { id: 'pilates',   nom: 'Pilates',   slug: 'pilates',   coursGenerique: 'pilates',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+        description: 'Un travail en douceur des muscles profonds pour gagner en gainage, en posture et en souplesse. Sur tapis, avec ou sans petit matériel.' },
       { id: 'yoga',      nom: 'Yoga',      slug: 'yoga',      coursGenerique: 'yoga',
-        description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.' },
+        description: 'Postures, respiration et relâchement pour gagner en mobilité et faire baisser la pression. Des séances dynamiques aux plus calmes.' },
       { id: 'les-mills', nom: 'Les Mills', slug: 'les-mills', coursGenerique: null,
-        description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.' },
+        description: 'Des programmes chorégraphiés sur de la musique actuelle, renouvelés tous les trois mois : cardio, renforcement, vélo ou combat.' },
       { id: 'aqua',      nom: 'Aqua',      slug: 'aqua',      coursGenerique: null, slugAValider: true,
-        description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.' }
+        description: "Des cours dans l'eau pour bouger sans choc sur les articulations, comme l'aquagym ou l'aquabike, dans nos clubs avec piscine." }
     ],
 
     /* B.3 > Destination des cours : « sa fiche, la page de famille avec ancre
@@ -429,7 +429,7 @@ window.DATA = {
          seulement. Le 12 mois standard (699) est programmé mais pas en
          ligne : la boutique vend une version remisée à 599 (produit 55871). */
       fraisInscription: { sans: 49 },
-      conditions: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      conditions: 'Engagement 12 mois ou sans engagement. Paiement mensuel par carte ou TWINT. Dès 16 ans, avec l\'accord d\'un parent avant 18 ans.',
       idMetier: { adulte: { '12mois': 42524, sans: 15961 } }
     },
     {
@@ -445,7 +445,7 @@ window.DATA = {
         jeune:  { sans: 95.90,  '12mois': 959.20 / 12 },
         senior: { sans: 95.90,  '12mois': 959.20 / 12 }
       },
-      conditions: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      conditions: 'Engagement 12 mois ou sans engagement. Paiement mensuel par carte ou TWINT. Dès 16 ans, avec l\'accord d\'un parent avant 18 ans.',
       idMetier: { adulte: { '12mois': 91, sans: 107 }, ado: { '12mois': 93, sans: 110 },
         jeune: { '12mois': 94, sans: 109 }, senior: { '12mois': 7060, sans: 7058 } }
     },
@@ -460,7 +460,7 @@ window.DATA = {
         jeune:  { sans: 127.90, '12mois': 1279.20 / 12 },
         senior: { sans: 127.90, '12mois': 1279.20 / 12 }
       },
-      conditions: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      conditions: 'Engagement 12 mois ou sans engagement. Paiement mensuel par carte ou TWINT. Dès 16 ans, avec l\'accord d\'un parent avant 18 ans.',
       idMetier: { adulte: { '12mois': 95, sans: 111 }, ado: { '12mois': 97, sans: 113 },
         jeune: { '12mois': 98, sans: 114 }, senior: { '12mois': 7061, sans: 7056 } }
     },
@@ -491,7 +491,7 @@ window.DATA = {
       prix: {
         adulte: { sans: 249.90, '12mois': 2499 / 12 }
       },
-      conditions: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      conditions: 'Engagement 12 mois ou sans engagement. Paiement mensuel par carte ou TWINT. Dès 16 ans, avec l\'accord d\'un parent avant 18 ans.',
       idMetier: { adulte: { '12mois': 99, sans: 103 } }
     },
 
@@ -503,7 +503,7 @@ window.DATA = {
       duree: '7 mois', dureeMois: 7,
       inclus: { plateau: true, cours: true, aqua: true, coaching: '[X] séances' },
       prix: { adulte: { unique: 777 } },
-      conditions: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.',
+      conditions: 'Offre réservée aux nouvelles inscriptions, pendant les dates de la campagne. Engagement 12 mois.',
       validite: { debut: '2026-11-21', fin: '2026-12-01' },
       idMetier: null
     },
@@ -512,7 +512,7 @@ window.DATA = {
       duree: '7 mois et 7 semaines', dureeMois: 8.61,
       inclus: { plateau: true, cours: true, aqua: false, coaching: '[X] séances' },
       prix: { adulte: { unique: 777 } },
-      conditions: 'Excepteur sint occaecat cupidatat non proident sunt in culpa.',
+      conditions: 'Offre réservée aux nouvelles inscriptions, pendant les dates de la campagne. Engagement 12 mois.',
       validite: { debut: '2026-11-21', fin: '2026-12-01' },
       idMetier: null
     },
@@ -525,24 +525,24 @@ window.DATA = {
        lettres, affichée telle quelle. */
     { id: 'carnet-gym-5', photo: 'Photo entrée du club', type: 'carnet', nom: 'Carnet de 5 entrées Gym', categorie: 'gym', ordre: 1,
       nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', idMetier: null },
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null },
     { id: 'carnet-gym-10', photo: 'Photo entrée du club', type: 'carnet', nom: 'Carnet de 10 entrées Gym', categorie: 'gym', ordre: 2,
       nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', idMetier: null },
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null },
 
     { id: 'carnet-essential-5', photo: 'Photo cours collectif en salle', type: 'carnet', nom: 'Carnet de 5 entrées Essential', categorie: 'essential', ordre: 3,
       nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Sed do eiusmod tempor incididunt ut labore et dolore magna.', idMetier: null },
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null },
     { id: 'carnet-essential-10', photo: 'Photo cours collectif en salle', type: 'carnet', nom: 'Carnet de 10 entrées Essential', categorie: 'essential', ordre: 4,
       nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Sed do eiusmod tempor incididunt ut labore et dolore magna.', idMetier: null },
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null },
 
     { id: 'carnet-premium-5', photo: 'Photo cours aquatique', type: 'carnet', nom: 'Carnet de 5 entrées Premium', categorie: 'premium', ordre: 5,
       nbEntrees: 5, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.', idMetier: null },
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null },
     { id: 'carnet-premium-10', photo: 'Photo cours aquatique', type: 'carnet', nom: 'Carnet de 10 entrées Premium', categorie: 'premium', ordre: 6,
       nbEntrees: 10, duree: null, prix: { adulte: { unique: null } },
-      conditions: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.', idMetier: null }
+      conditions: 'Entrées valables [durée de validité] dans tous les clubs de la catégorie. Une entrée par jour.', idMetier: null }
   ],
 
   /* ------------------------------------------------------------------ */
@@ -608,7 +608,7 @@ window.DATA = {
       remise: { type: 'pourcentage', valeur: 20 },
       produits: ['carnet-gym-10', 'carnet-essential-10', 'carnet-premium-10'],
       validite: { debut: '2026-09-01', fin: '2026-09-30' },
-      conditions: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+      conditions: 'Remise valable sur les carnets achetés pendant la période de l\'offre. Non cumulable.'
     },
     {
       id: 'abos-essential-premium',
@@ -621,7 +621,7 @@ window.DATA = {
          Le libellé de l'engagement se lit dans le référentiel, jamais ici. */
       engagements: ['12mois'],
       validite: { debut: '2026-09-01', fin: '2026-09-30' },
-      conditions: 'Sed do eiusmod tempor incididunt ut labore et dolore magna.'
+      conditions: 'Remise valable sur les nouveaux abonnements souscrits pendant la période de l\'offre. Non cumulable.'
     }
   ],
 
@@ -659,7 +659,7 @@ window.DATA = {
       modeVente: 'en-ligne', prix: { '12mois': 300 / 12, sans: 50 },
       formules: ['gym', 'essential', 'premium'], compris: true,
       idMetier: null, cours: null,
-      description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.' },
+      description: 'Des entraînements en petit groupe avec un coach, sur un objectif précis comme la force ou la préparation Hyrox.' },
 
     /* Deux services distincts, linge et pressing (Hugo, 2026-10-28, Q27) :
        « Service linge » avait été fondu dans « Service Pressing » le
@@ -671,7 +671,7 @@ window.DATA = {
       modeVente: 'en-ligne', prix: { '12mois': 300 / 12, sans: 300 / 10 },
       formules: ['essential', 'premium'], compris: true,
       idMetier: null, cours: null,
-      description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.' },
+      description: 'Des serviettes propres à chaque visite : vous venez les mains libres et vous repartez sans linge sale.' },
 
     /* Sur demande en Essential et Premium, compris dans Premium Platinum
        (Hugo, 2026-10-28) : vendu en club, donc sans prix ici. */
@@ -681,7 +681,7 @@ window.DATA = {
       modeVente: 'en-club', prix: null,
       formules: ['essential', 'premium'], compris: true,
       idMetier: null, cours: null,
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt.' },
+      description: 'Déposez vos vêtements au club et récupérez-les nettoyés à votre prochaine visite. Tarifs à l\'accueil.' },
 
     /* CHF 100.– à l'année pour Gym, Essential et Premium, mensuel 100 / 10
        (Hugo, 2026-10-28). Gym compris : il est
@@ -692,7 +692,7 @@ window.DATA = {
       modeVente: 'en-ligne', prix: { '12mois': 100 / 12, sans: 100 / 10 },
       formules: ['gym', 'essential', 'premium'], compris: true,
       idMetier: null, cours: null,
-      description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.' },
+      description: 'Suspendez votre abonnement le temps d\'un voyage ou d\'une blessure, puis reprenez là où vous en étiez.' },
 
     /* B.3 > Catégories de clubs : « Les séances en plus sont un Extra vendu
        en club uniquement. » Donc pas de prix ni de bouton. */
@@ -702,7 +702,7 @@ window.DATA = {
       modeVente: 'en-club', prix: null,
       formules: ['essential', 'premium'], compris: false,
       idMetier: null, cours: null,
-      description: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.' }
+      description: 'Des séances avec votre coach en plus de celles comprises dans votre formule, pour aller plus loin. Sur demande au club.' }
   ],
 
   /* ------------------------------------------------------------------ */

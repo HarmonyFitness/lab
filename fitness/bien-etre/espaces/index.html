@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sauna, hammam et jacuzzi à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 
@@ -124,8 +124,8 @@
 
 </div>
 
-<script src="../../data/data.js?v=2026-12-11y"></script>
-<script src="../../assets/components.js?v=2026-12-11y"></script>
+<script src="../../data/data.js?v=2026-12-11z"></script>
+<script src="../../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('pageEspaces', function () {
@@ -133,9 +133,9 @@ document.addEventListener('alpine:init', function () {
       etat: HF.etatInitial(),
       galerie: ['Photo espace détente', 'Photo hammam', 'Photo jets massants'],
       pratique: [
-        { titre: '[Accès]', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.' },
-        { titre: '[À apporter]', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut.' },
-        { titre: '[Règles]', texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.' }
+        { titre: 'Accès', texte: "L'accès dépend de votre formule. Le détail est indiqué sur chaque formule, dans la page Tarifs." },
+        { titre: 'À apporter', texte: "Une grande serviette et des sandales. La tenue demandée est indiquée à l'entrée de chaque espace." },
+        { titre: 'Les bons réflexes', texte: "Douchez-vous avant d'entrer, restez au calme et ne dépassez pas 15 minutes au sauna. Demandez l'avis d'un médecin si vous êtes enceinte ou suivi pour un problème de santé." }
       ],
       medias: [
         { type: 'photo', legende: 'Photo : le sauna, lumière chaude' },
@@ -155,17 +155,23 @@ document.addEventListener('alpine:init', function () {
         var n = HF.regles.clubsAvecEspace(e.id).length;
         return n === 1 ? 'Dans 1 club' : 'Dans ' + n + ' clubs';
       },
-      /* Les descriptions sont du remplissage : B.3 ne les fournit pas et
-         elles ne s'inventent pas mieux qu'un prix. */
-      description: function () {
-        return 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do ' +
-          'eiusmod tempor incididunt ut labore et dolore magna.';
+      /* Textes génériques par espace (copywriting, 2026-12-11), les mêmes
+         dans tous les clubs. Les détails propres à un club vont sur sa page. */
+      description: function (e) {
+        var t = {
+          piscine: 'Un bassin pour nager à votre rythme, en dehors des cours aquatiques. Les créneaux libres sont affichés au club.',
+          sauna: 'Une chaleur sèche qui détend les muscles après l\'entraînement. Comptez 10 à 15 minutes par passage.',
+          hammam: 'Une chaleur humide et douce pour se détendre et bien respirer après l\'effort.',
+          jacuzzi: 'Un bain chaud à remous pour relâcher les tensions, seul ou à plusieurs.',
+          jets: 'Des jets d\'eau ciblés sur le dos et les jambes pour masser les muscles après la séance.'
+        };
+        return t[(e || {}).id] || '';
       }
     };
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11z"></script>
 
 </body>
 </html>

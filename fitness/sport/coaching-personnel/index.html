@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Coach sportif à Genève et Vaud | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11y">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11z">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -146,8 +146,8 @@
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11y"></script>
-<script src="../../assets/components.js?v=2026-12-11y"></script>
+<script src="../../data/data.js?v=2026-12-11z"></script>
+<script src="../../assets/components.js?v=2026-12-11z"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -156,18 +156,18 @@ document.addEventListener('alpine:init', function () {
       filtreClub: '',
       filtreBadge: '',
       etapes: [
-        { titre: 'Un bilan avec un coach', texte: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt.' },
-        { titre: 'Un programme personnalisé', texte: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.' },
-        { titre: 'Un suivi dans l\'application', texte: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.' }
+        { titre: 'Un bilan avec un coach', texte: 'Au club, votre coach fait le point avec vous : vos objectifs, votre niveau, vos douleurs éventuelles et vos disponibilités.' },
+        { titre: 'Un programme personnalisé', texte: 'Il construit un plan d\'entraînement à votre mesure : les bons exercices, les bonnes charges et un rythme que vous pouvez tenir.' },
+        { titre: 'Un suivi dans l\'application', texte: 'Vous retrouvez vos séances dans l\'application. Votre coach ajuste le programme au fil de vos progrès.' }
       ],
       /* B.3 > Page Coaching personnel > 7 : combien de séances incluses,
          comment les réserver, changer de coach, séances en plus, formule Gym. */
       faqCoaching: [
-        { q: 'Combien de séances sont incluses ?', r: HF.regles.seancesCoachingTexte() + '. Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
-        { q: 'Comment réserver une séance ?', r: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.' },
-        { q: 'Puis-je changer de coach ?', r: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.' },
-        { q: 'Comment prendre des séances en plus ?', r: "Sur demande en club : c'est un Extra, il ne se vend pas en ligne. Excepteur sint occaecat cupidatat non proident." },
-        { q: 'Et avec la formule Gym ?', r: "La formule Gym n'inclut pas de séances de coaching. Sed ut perspiciatis unde omnis iste natus error sit voluptatem." }
+        { q: 'Combien de séances sont incluses ?', r: HF.regles.seancesCoachingTexte() + ". Elles servent au bilan de départ puis aux points de suivi, pour faire évoluer votre programme." },
+        { q: 'Comment réserver une séance ?', r: "Demandez à l'accueil de votre club ou directement à votre coach. Il vous propose un créneau selon vos disponibilités." },
+        { q: 'Puis-je changer de coach ?', r: "Oui. Dites-le à l'accueil de votre club, l'équipe vous propose un autre coach." },
+        { q: 'Comment prendre des séances en plus ?', r: "Sur demande en club : c'est un Extra, il ne se vend pas en ligne. Demandez les tarifs à l'accueil de votre club." },
+        { q: 'Et avec la formule Gym ?', r: "La formule Gym n'inclut pas de séances de coaching. Pour en profiter, choisissez une formule Essential ou Premium." }
       ],
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); },
       badges: function () {
@@ -189,6 +189,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11y"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11z"></script>
 </body>
 </html>
