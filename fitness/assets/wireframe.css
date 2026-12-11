@@ -2998,3 +2998,6 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .pile-sections > [data-bloc="texte"] + [data-bloc="texte"] { margin-top: var(--e-8); }
 .bloc-texte__corps .puces { margin: 0 0 var(--e-3); }
 .pied__bas a { color: inherit; }
+/* Fiche cours : les faits clés sous l'accroche, une ligne lisible plutôt
+   que des pastilles de filtre (2026-12-11). */
+.faits-cours { font-weight: 600; color: var(--ink); margin: var(--e-3) 0 var(--e-1); }

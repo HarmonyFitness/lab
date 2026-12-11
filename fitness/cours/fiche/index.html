@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cours | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zl">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11zm">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -29,24 +29,23 @@
         <!-- Hero. H1 = le nom du cours ou de la famille, seul. -->
         <div x-html="HF.blocs.hero(hero())"></div>
 
-        <section x-show="cours && cours.benefices.length"
-                 data-spec="B.3 &gt; Sport &gt; Fiches cours">
-          <h2>Ce que ça vous apporte</h2>
-          <ul><template x-for="b in (cours ? cours.benefices : [])" :key="b"><li x-text="b"></li></template></ul>
-        </section>
+        <!-- Le cours décrit avant le où et le quand (Hugo, 2026-12-11) :
+             ce qu'il est, pour qui, comment se passe une séance, ce qu'il
+             apporte. Blocs Texte, Étapes et Colonnes de la bibliothèque. -->
+        <div class="pile-sections" x-html="HF.blocs.rendre(presentation(), etat, '../../')"></div>
 
         <!-- Bloc conditionnel : actif seulement sur une page de famille -->
-        <div style="margin-top:32px" x-show="estFamille"
+        <div x-show="estFamille"
              x-html="estFamille ? HF.vues.blocVariantes(famille.id, '../../') : ''"></div>
 
         <!-- Small Group Training : clubs sur le planning, prix sur l'Extra.
              Le bloc sort aussi sur une fiche partagée, dont l'entrée
              principale est un cours collectif : c'est là qu'il faut dire que
              dans certains clubs, la même pratique est un Extra. -->
-        <div style="margin-top:32px" x-show="aUnExtra()"
+        <div x-show="aUnExtra()"
              x-html="cours ? HF.vues.blocExtraDuCours(cours, '../../') : ''"></div>
 
-        <div x-html="creneaux()"></div>
+        <div id="creneaux" x-html="creneaux()"></div>
 
         <section x-show="coachs().length"
                  data-spec="B.3 &gt; Sport &gt; Fiches cours">
@@ -59,34 +58,60 @@
         <div x-html="cours ? HF.vues.coursMemeObjectif(cours, '../../') : ''"></div>
         <div x-html="HF.blocs.faq({ titre: 'Questions sur ' + (estFamille ? 'cette discipline' : 'ce cours'), spec: 'B.3 > Sport > Fiches cours', items: faq() }, etat)"></div>
 
-        <section>
-          <!-- Secondaire (revue de cohérence du 2026-12-11) : le bleu plein
-               reste au bandeau d'essai qui suit. -->
-          <p><a class="btn btn--secondaire" href="../../tarifs/">Comparer les formules</a></p>
-        </section>
-
         <div x-html="HF.vues.ctaEssai('../../', 'B.3 &gt; Sport &gt; Fiches cours')"></div>
       </main>
       <div x-html="HF.vues.pied('../../')"></div>
     </div>
   </template>
 </div>
-<script src="../../data/data.js?v=2026-12-11zl"></script>
-<script src="../../assets/components.js?v=2026-12-11zl"></script>
+<script src="../../data/data.js?v=2026-12-11zm"></script>
+<script src="../../assets/components.js?v=2026-12-11zm"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
-      /* Hero du bloc A.6, variante contenu. H1 = le nom du cours ou de la
-         famille, seul. */
+      /* Le texte du cours. Sur une page de famille, c'est celui du cours
+         générique de la famille (le Pilates pour la famille Pilates). Un
+         champ absent garde sa place entre crochets : le lab montre la trame. */
+      texte: function () {
+        var c = this.cours || {};
+        var desc = [].concat(c.description || []);
+        var bens = (c.benefices || []).map(function (b) { return typeof b === 'string' ? { titre: b } : b; });
+        return {
+          accroche: c.accroche || desc[0] || '',
+          description: c.accroche ? desc : ['[Description : 2 ou 3 paragraphes, à rédiger à partir de la page harmony.ch du cours]'],
+          pourQui: c.pourQui || '[Pour qui : niveau, profils, contre-indications éventuelles]',
+          deroule: c.deroule || [{ titre: '[Début de séance]', texte: '[À rédiger]' }, { titre: '[Cœur de séance]', texte: '[À rédiger]' }, { titre: '[Fin de séance]', texte: '[À rédiger]' }],
+          benefices: bens,
+          duree: c.duree
+        };
+      },
+      /* Hero du bloc A.6, variante lieu : nom, accroche, faits clés et deux
+         actions visibles dès l'arrivée ; la photo à droite. */
       hero: function () {
-        var co = this.cours;
-        return { titre: this.titre(), variante: 'contenu', spec: 'B.3 > Cours collectifs > H1 et title des pages cours',
-          photo: 'Photo ' + this.titre(),
-          corps: (this.estFamille ? '<p class="mention">Plusieurs façons de la pratiquer, présentées plus bas.</p>' : '') +
-            (co && co.estExtra ? '<p><span class="extra__marque">Extra</span><span class="mention"> Ce cours se prend en Extra, en option de votre formule. Détail plus bas.</span></p>' : '') +
-            '<p>' + HF.esc(this.description() || '') + '</p>' + (co ? HF.vues.attributsCours(co) : '') };
+        var co = this.cours, t = this.texte(), V = HF.vues;
+        var faits = [t.duree ? t.duree + ' min' : '[durée]'];
+        /* « Intensité douce / modérée / intense » : le libellé du référentiel est au masculin. */
+        if (co && V.nomIntensite(co.intensite)) faits.push('Intensité ' + V.nomIntensite(co.intensite).toLowerCase().replace(/^doux$/, 'douce').replace(/é$/, 'ée'));
+        if (co && V.nomFormat(co.format)) faits.push(V.nomFormat(co.format));
+        var acces = !co ? '' : co.estExtra ? V.ligneExtra() : V.ligneInclusion(co.format === 'aqua' ? 'aqua' : 'cours');
+        return { titre: this.titre(), variante: 'lieu', spec: 'B.3 > Cours collectifs > H1 et title des pages cours',
+          photo: 'Photo ou vidéo du cours ' + this.titre(), texte: t.accroche,
+          corps: '<p class="faits-cours">' + faits.map(HF.esc).join(' · ') + '</p>' +
+            (acces ? '<p class="mention">' + acces + '</p>' : '') +
+            (this.estFamille ? '<p class="mention">Plusieurs façons de la pratiquer, présentées plus bas.</p>' : ''),
+          actions: [{ libelle: 'Voir les créneaux', href: '#creneaux' },
+            { libelle: 'Essayer ce cours', href: '../../seance-essai/' + (co ? '?cours=' + co.id : ''), secondaire: true }] };
+      },
+      presentation: function () {
+        var t = this.texte(), quoi = this.estFamille ? 'cette discipline' : 'ce cours';
+        var b = [];
+        if (t.description.length) b.push({ type: 'texte', titre: 'En quoi consiste ' + quoi + ' ?', paragraphes: t.description });
+        b.push({ type: 'texte', titre: 'Pour qui ?', paragraphes: [t.pourQui] });
+        b.push({ type: 'etapes', titre: 'Comment se passe une séance', items: t.deroule });
+        if (t.benefices.length) b.push({ type: 'colonnes', titre: 'Ce que ça vous apporte', items: t.benefices });
+        return b;
       },
       id: new URLSearchParams(window.location.search).get('cours') || 'pilates',
 
@@ -184,6 +209,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11zl"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11zm"></script>
 </body>
 </html>

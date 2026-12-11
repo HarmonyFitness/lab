@@ -782,8 +782,30 @@ window.DATA = {
       objectifPrincipal: 'se-renforcer', objectifSecondaire: 'bouger-mieux', objectifsAValider: true,
       intensite: 'modere', format: 'salle', estExtra: false, extra: null,
       coachs: ['sofia'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, quis nostrud exercitation ullamco laboris.',
-      benefices: ['Lorem ipsum dolor sit amet', 'Consectetur adipiscing elit', 'Sed do eiusmod tempor'] },
+      /* Cours de démonstration du template fiche cours (Hugo, 2026-12-11),
+         écrit à partir de harmony.ch/cours/pilates relu en entier. Champs :
+         accroche (hero, une phrase), description (2 ou 3 paragraphes),
+         pourQui, deroule (étapes d'une séance), benefices (titre + phrase),
+         duree (minutes, absente de harmony.ch). À valider dans la base
+         Notion des cours avec les autres textes. */
+      texteAValider: true,
+      duree: null,
+      accroche: 'Un renforcement en douceur des muscles profonds, guidé par la respiration, pour un dos solide et une meilleure posture.',
+      description: [
+        'Le Pilates est une méthode créée au début du XXe siècle par Joseph Pilates. Chaque exercice se fait au rythme de la respiration, pour travailler à la fois la force, la souplesse et le contrôle du corps.',
+        'Il cible les muscles profonds du tronc : abdominaux, bas du dos et plancher pelvien. Ce sont eux qui tiennent votre posture et votre équilibre au quotidien, et les physiothérapeutes recommandent souvent le Pilates pour prévenir les blessures ou s\'en remettre.'
+      ],
+      pourQui: 'Pour tous les niveaux, que vous débutiez ou que vous pratiquiez déjà. Idéal si vous voulez renforcer votre dos, améliorer votre posture ou reprendre le sport en douceur.',
+      deroule: [
+        { titre: 'Échauffement', texte: 'Respiration et mobilité douce pour réveiller le corps.' },
+        { titre: 'Le cœur de la séance', texte: 'Des exercices allongé, assis ou debout pour les abdominaux, le dos, les fessiers et les jambes, parfois avec un anneau, un ballon ou un élastique.' },
+        { titre: 'Retour au calme', texte: 'Étirements et relâchement, pour repartir détendu.' }
+      ],
+      benefices: [
+        { titre: 'Un tronc solide', texte: 'Abdominaux, bas du dos et plancher pelvien travaillent ensemble.' },
+        { titre: 'Plus de souplesse', texte: 'Des mouvements amples qui redonnent de la mobilité.' },
+        { titre: 'Un corps mieux protégé', texte: 'Mieux aligné et mieux contrôlé, il se blesse moins.' }
+      ] },
     /* Small Group Training, pas un cours collectif (Harmony, 2026-09-16) :
        il n'est donné qu'à Genève · La Praille, et là-bas c'est un Extra.
        Il reste membre de la famille Pilates : la famille dit la pratique,
