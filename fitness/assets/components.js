@@ -1771,9 +1771,13 @@ Object.assign(window.HF.vues, (function () {
         /* Frais d'inscription configurés dans la boutique (Gym sans
            engagement, 2026-10-28) : un coût réel. Au-dessus du prix, comme
            toute mention de hauteur variable, pour garder les prix alignés. */
-        (p.fraisInscription && typeof p.fraisInscription[etat.engagement] === 'number'
+        /* Sur toutes les formules (Hugo, 2026-12-11) : les frais quand il
+           y en a, « Sans frais d'inscription » sinon. Toutes les cartes ont
+           la ligne, les prix restent alignés. */
+        (p.fraisInscription && typeof p.fraisInscription[etat.engagement] === 'number' && p.fraisInscription[etat.engagement] > 0
           ? '<p class="mention">+ ' + prixTexte(p.fraisInscription[etat.engagement]) +
-            ' de frais d\'inscription</p>' : '');
+            ' de frais d\'inscription</p>'
+          : '<p class="mention">Sans frais d\'inscription</p>');
       /* Sans engagement, « Total sans engagement : CHF 119.90 » répétait
          le prix. La ligne dit à la place ce que coûte le même mois avec
          12 mois (Hugo, 2026-12-11) : même hauteur, et l'économie se lit. */
