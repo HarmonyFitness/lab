@@ -19,13 +19,19 @@
     <!-- ================================================== BLOC 1 -->
     <div x-html="HF.blocs.hero(hero)"></div>
 
+    <!-- Le récit de la page (Hugo, 2026-12-11) : pourquoi l'accompagnement
+         compte (l'esprit Harmony), comment il marche (un programme dans
+         l'application, l'autonomie, des points dans l'année), ce que
+         l'abonnement comprend, puis les programmes. Uniquement des blocs. -->
     <!-- ================================================== BLOC 2 -->
-    <div x-html="HF.blocs.etapes({ titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: etapes })"></div>
-    <div x-html="HF.blocs.colonnes({ spec: 'B.3 > Page Coaching personnel > 2', items: inclus() })"></div>
+    <div x-html="HF.blocs.texte(pourquoi)"></div>
+    <div x-html="HF.blocs.etapes(etapes)"></div>
+    <div x-html="HF.blocs.textePhoto(appli)"></div>
+    <div x-html="HF.blocs.colonnes(inclus())"></div>
 
     <!-- ================================================== BLOC 3 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 3">
-      <h2>Les programmes</h2>
+      <h2>Des programmes selon votre objectif</h2>
       <p class="mention">Rangés selon les 6 objectifs des cours collectifs, pour
          garder le même vocabulaire sur toute la branche Sport. Liste à fournir
          par Harmony.</p>
@@ -43,14 +49,6 @@
         </tbody>
       </table>
     </section>
-
-    <!-- ================================================== BLOC 4 -->
-    <!-- Une section simple (Hugo, 2026-12-11) : l'application est un outil
-         en plus, qui peut changer, et elle s'installe avec le coach au
-         premier rendez-vous. Pas de captures en série ni de boutons des
-         magasins d'applications : un texte à gauche, une illustration à
-         droite. -->
-    <div x-html="HF.blocs.textePhoto({ titre: 'Un suivi dans une application', spec: 'B.3 > Page Coaching personnel > 4', texte: 'Votre coach vous installe l\'application au premier rendez-vous. Vous y retrouvez :', puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos progrès, d\'une séance à l\'autre.'], photo: 'Illustration : l\'application de suivi sur un téléphone' })"></div>
 
     <!-- ================================================== BLOC 5 -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 5">
@@ -97,23 +95,46 @@ document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
-      hero: { titre: 'Coaching personnel : un coach et un programme pour vous', variante: 'contenu',
-        spec: 'B.3 > Page Coaching personnel > 1', photo: 'Photo séance de coaching',
-        corps: '<p>' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + ', un suivi dans une application.</p>',
+      hero: { titre: 'Coaching personnel : un coach à vos côtés', variante: 'lieu',
+        spec: 'B.3 > Page Coaching personnel > 1', photo: 'Photo : un coach corrige un mouvement pendant une séance',
+        texte: "Votre coach construit votre programme, vous l'avez toujours avec vous dans l'application, et il fait le point avec vous plusieurs fois dans l'année.",
+        corps: '<p class="mention">' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + '</p>',
         actions: [{ libelle: 'Voir les formules', href: '../../tarifs/' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] },
+      pourquoi: { titre: 'Pourquoi être accompagné change tout', spec: 'B.3 > Page Coaching personnel > 2',
+        paragraphes: [
+          "Seul, on refait souvent les mêmes exercices, pas toujours de la bonne façon, et la motivation baisse au bout de quelques semaines. Avec un programme construit pour vous et un coach qui vérifie vos mouvements, chaque séance compte.",
+          "C'est vrai quel que soit votre objectif : perdre du poids, gagner en force, soulager votre dos, préparer une course ou simplement reprendre. Le bon programme vous fait progresser, la bonne exécution vous évite de vous blesser.",
+          "Chez Harmony, accompagner nos membres n'est pas une option de luxe : c'est notre façon de voir le sport. C'est pour cela que des séances de coaching sont comprises dans nos formules."
+        ] },
+      etapes: { titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: [
+        { titre: 'Un bilan avec votre coach', texte: 'Au club, il fait le point avec vous : vos objectifs, votre niveau, vos douleurs éventuelles et vos disponibilités.' },
+        { titre: 'Un programme fait pour vous', texte: "Il construit votre plan d'entraînement et vous l'installe dans l'application : les bons exercices, les bonnes charges, un rythme que vous pouvez tenir." },
+        { titre: 'Vous vous entraînez en autonomie', texte: "Vous venez quand vous voulez et vous suivez votre programme, séance par séance. L'application vous guide." },
+        { titre: "Des points de suivi dans l'année", texte: 'Votre coach regarde vos progrès, corrige vos mouvements et fait évoluer le programme, ou vous fixe un nouvel objectif.' }
+      ] },
+      appli: { titre: 'Votre programme toujours avec vous', spec: 'B.3 > Page Coaching personnel > 4', cote: 'gauche',
+        texte: "Entre deux rendez-vous, vous n'êtes pas seul : l'application de suivi vous dit quoi faire, et comment.",
+        puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos charges et vos progrès, enregistrés d\'une séance à l\'autre.'],
+        photo: "Illustration : l'application de suivi sur un téléphone" },
+      /* Une colonne par nombre de séances, lu sur les formules ; « par an »
+         (Hugo : des points dans l'année). */
       inclus: function () {
-        return [
-          { titre: 'Ce qui est inclus', texte: HF.regles.seancesCoachingTexte() + '.', mention: 'Pas de séances de coaching incluses dans la formule Gym.' },
-          { titre: 'Envie de plus', texte: 'Des séances supplémentaires en Extra, sur demande en club. Elles ne se vendent pas en ligne.' }
-        ];
+        var items = [];
+        HF.data.produits.filter(function (p) { return p.type === 'formule' && p.inclus && p.inclus.coaching; })
+          .sort(function (a, b) { return a.ordre - b.ordre; })
+          .forEach(function (p) {
+            var g = items.filter(function (x) { return x.valeur === p.inclus.coaching; })[0];
+            if (g) g.noms.push(p.nom); else items.push({ valeur: p.inclus.coaching, noms: [p.nom] });
+          });
+        var cols = items.map(function (g) {
+          return { titre: g.valeur + ' par an', texte: 'Avec ' + (g.noms.length > 1 ? 'les formules ' + g.noms.slice(0, -1).join(', ') + ' et ' + g.noms[g.noms.length - 1] : 'la formule ' + g.noms[0]) + '.' };
+        });
+        cols.push({ titre: 'Envie de plus ?', texte: 'Des séances supplémentaires en Extra, sur demande à l\'accueil de votre club.' });
+        return { titre: 'Ce que comprend votre abonnement', spec: 'B.3 > Page Coaching personnel > 2', items: cols,
+          mention: 'La formule Gym, en autonomie, ne comprend pas de séances de coaching.' };
       },
       filtreClub: '',
       filtreBadge: '',
-      etapes: [
-        { titre: 'Un bilan avec un coach', texte: 'Au club, votre coach fait le point avec vous : vos objectifs, votre niveau, vos douleurs éventuelles et vos disponibilités.' },
-        { titre: 'Un programme personnalisé', texte: 'Il construit un plan d\'entraînement à votre mesure : les bons exercices, les bonnes charges et un rythme que vous pouvez tenir.' },
-        { titre: 'Un suivi dans l\'application', texte: 'Vous retrouvez vos séances dans l\'application. Votre coach ajuste le programme au fil de vos progrès.' }
-      ],
       /* B.3 > Page Coaching personnel > 7 : combien de séances incluses,
          comment les réserver, changer de coach, séances en plus, formule Gym. */
       faqCoaching: HF.regles.faqTheme('coaching'),

@@ -360,14 +360,18 @@ Slug du plateau : `/sport/plateau-fitness`, ou `/sport/musculation` si la recher
 
 Rien ne se vend en ligne ici : les séances incluses font partie des formules, les séances en plus se prennent en club.
 
-1. **Hero** : H1, sous-titre, « Voir les formules » et « Demander une séance d'essai »
-2. **Comment ça marche** : bilan, programme personnalisé, suivi dans l'application ; séances incluses (phrase déduite des formules) ; séances en plus sur demande en club
-3. **Les programmes**, rangés par les 6 objectifs (liste à fournir par Harmony)
-4. **Un suivi dans une application** : une section simple, titre, texte et puces à gauche (programme, exercices en vidéo, progrès), illustration de l'application à droite. L'application est installée par le coach au premier rendez-vous et peut changer : pas de nom mis en avant, ni de captures en série, ni de liens vers les magasins d'applications (Hugo, 2026-12-11)
-5. **Les coachs** : grille filtrable par club et spécialité
-6. **Témoignages**, avec un résultat concret et l'accord écrit du membre
-7. **FAQ** : séances incluses, réservation, changer de coach, séances en plus, formule Gym
-8. **CTA final** : tarifs et essai
+Le message (Hugo, 2026-12-11) : un programme fait pour vous, disponible dans une application ; vous vous entraînez en autonomie ; votre coach fait des points avec vous dans l'année. Être accompagné dans le programme et dans l'exécution est ce qui fait atteindre ses objectifs, quels qu'ils soient, et c'est l'esprit Harmony d'accompagner ses membres. Page montée uniquement avec les blocs de l'Annexe A (A.6).
+
+1. **Hero** (photo à droite) : « Coaching personnel : un coach à vos côtés », une phrase qui dit programme + application + points dans l'année, ligne « Des séances incluses dès la formule Essential », « Voir les formules » et « Demander une séance d'essai »
+2. **Pourquoi être accompagné change tout** (bloc Texte) : seul on stagne et on se blesse, quel que soit l'objectif ; accompagner ses membres est l'esprit Harmony, d'où des séances comprises dans les formules
+3. **Comment ça marche** (Étapes) : bilan avec le coach, programme installé dans l'application, entraînement en autonomie, points de suivi dans l'année
+4. **Votre programme toujours avec vous** (Texte et photo, photo à gauche) : l'application de suivi, sans nom ni captures (elle peut changer)
+5. **Ce que comprend votre abonnement** (Colonnes) : une colonne par nombre de séances par an, lu sur les formules (4 Essential, 6 Premium), « Envie de plus ? » en Extra sur demande au club ; mention : pas de coaching dans Gym
+6. **Des programmes selon votre objectif**, rangés par les 6 objectifs (liste à fournir par Harmony)
+7. **Les coachs** : grille filtrable par club et spécialité
+8. **Témoignages**, avec un résultat concret et l'accord écrit du membre
+9. **FAQ** : séances incluses, réservation, changer de coach, séances en plus, formule Gym
+10. **CTA final** : essai
 
 ## Cours collectifs : périmètre et pages retenues
 
