@@ -2168,3 +2168,13 @@ validité des carnets, tenue dans les espaces bien-être, nombre exact de cours
 par semaine (« plus de 400 » repris de harmony.ch).
 **Placeholder :** entre crochets dans le texte ([délai], [durée de validité],
 [règle d'accès aux autres clubs]…).
+Réponses de Hugo (2026-12-11) : un mois commencé est dû ; accès aux clubs
+selon la formule (Gym : Gym ; Essential : Essential et Gym ; Premium : tous) ;
+dès 16 ans avec accord parental, confirmé ; cours réservés dans l'application ;
+coaching réservé à l'accueil ou dans l'application ; 4 séances Essential, 6
+Premium ; carnets valables 3 mois dans les clubs de leur formule ; soins
+réservés aux membres ; promesses Essential et Premium validées ; présentations
+des clubs à rédiger d'après harmony.ch (fait). Restent ouverts : Gel de
+l'abonnement (durée, motifs), parking, vestiaires et garderie par club
+(collecte en cours), tenue dans les espaces bien-être, tarifs et rendez-vous
+des soins, programmes du coaching, changement de coach et de club référent.

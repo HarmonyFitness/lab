@@ -409,7 +409,7 @@ Contact
 - H1, sous-titres et titles : reprendre exactement ceux de B.3.
 - Donnée inconnue : placeholder visible entre crochets, par exemple "[adresse]", "[X] séances", "[nom de l'application]".
 - Texte rédigé mais pas encore validé par Harmony : affiché tel quel, sans marqueur à l'écran (retirés le 2026-10-23), et noté dans `docs/questions.md`. Ne pas le remplacer par un placeholder, le texte existe.
-- **Passe copywriting** (Hugo, 2026-12-11) : textes de page écrits partout (Q79). Ne pas inventer : descriptions des cours (base Notion), témoignages, présentation et atouts des clubs, articles, programmes du coaching, tarifs des soins. Ces blocs gardent leur lorem ou leurs crochets. Chiffre repris de harmony.ch : « plus de 400 cours par semaine ».
+- **Passe copywriting** (Hugo, 2026-12-11) : textes de page écrits partout (Q79). Ne pas inventer : descriptions des cours (base Notion), témoignages, présentation et atouts des clubs, articles, programmes du coaching, tarifs des soins. Ces blocs gardent leur lorem ou leurs crochets. « Plus de 300 cours par semaine » : somme des compteurs des pages clubs de harmony.ch (environ 360, celui de Denges est incertain), le planning du lab étant inventé. Résiliation sans engagement : un mois commencé est dû. Carnets valables 3 mois, dans les clubs de leur formule. Soins réservés aux membres. Présentations et atouts des clubs rédigés d'après harmony.ch (Hugo, 2026-12-11) : pas de parking ni de transports tant qu'Harmony ne les a pas fournis.
 
 ## Documents pour le client
 

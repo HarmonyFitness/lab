@@ -2899,7 +2899,7 @@ Object.assign(window.HF.vues, (function () {
         texte: 'Musculation, cardio et fonctionnel en accès libre, avec du matériel récent et de la place pour vous entraîner.' },
       { titre: 'Cours collectifs', href: b + 'cours-collectifs/', lien: 'Voir les cours collectifs',
         photo: 'Photo cours collectif en salle', inclus: V.ligneInclusion('cours'),
-        texte: 'Plus de 400 cours par semaine, du yoga aux programmes Les Mills, pour bouger en groupe avec un coach.' },
+        texte: 'Plus de 300 cours par semaine, du yoga aux programmes Les Mills, pour bouger en groupe avec un coach.' },
       { titre: 'Small Group Training', href: b + 'small-group-training/', lien: 'Voir le Small Group Training',
         photo: 'Photo entraînement en petit groupe', inclus: V.ligneExtra(),
         texte: 'Un coach, quelques personnes et un objectif précis, comme gagner en force ou préparer une course Hyrox.' },
