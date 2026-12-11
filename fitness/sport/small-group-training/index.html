@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Small Group Training et Hyrox à Genève | Harmony</title>
 <link rel="icon" href="../../favicon.png">
-<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11q">
+<link rel="stylesheet" href="../../assets/wireframe.css?v=2026-12-11r">
 </head>
 <body>
 <div x-data="page" x-init="init()">
@@ -16,48 +16,32 @@
   <main class="conteneur">
     <div x-html="HF.vues.filAriane([{nom:'Accueil',href:'../../'},{nom:'Sport',href:'../'},{nom:'Small Group Training'}])"></div>
 
-    <section data-spec="B.3 &gt; Titres de la branche Sport">
+    <!-- Ordre revu le 2026-12-11 (Hugo : « la liste des SGT arrive trop
+         tard, on a à la fois une section prix et un CTA prix après la
+         liste »). Le prix une fois, dans le hero, avec une seule action ;
+         la liste juste après ; le principe ensuite, pour qui veut en savoir
+         plus ; l'essai pour finir. -->
+    <section class="sgt-hero" data-spec="B.3 &gt; Titres de la branche Sport">
       <h1>Small Group Training : l'entraînement en petit groupe</h1>
-      <p>Un coach pour quelques personnes, en Extra de votre abonnement.</p>
-      <p><span class="extra__marque">Extra</span>
-         <span class="mention"> Un seul Extra pour tous : en option de votre
-         formule, compris dans Premium <span class="niveau">Platinum</span>.</span></p>
-    </section>
-
-    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-      <h2>Le principe</h2>
-      <div class="grille grille--3">
-        <template x-for="b in principe" :key="b.titre">
-          <div class="bloc"><h3 x-text="b.titre"></h3><p x-text="b.texte"></p></div>
-        </template>
+      <p class="sgt-hero__sous-titre">Un coach pour quelques personnes, en Extra de votre abonnement.</p>
+      <div class="sgt-prix" data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
+        <p class="sgt-prix__ligne">
+          <span class="extra__marque">Extra</span>
+          Un seul Extra pour tous les trainings :
+          <strong x-text="prixAn()"></strong> par an, ou <strong x-text="prixMois()"></strong> par mois sans engagement.
+        </p>
+        <p class="mention">S'ajoute à toutes les formules. Compris dans la formule
+          <span x-html="HF.nomProduitHtml(HF.regles.formuleAvecExtras())"></span>.</p>
+        <p><a class="btn" href="../../tarifs/#extras">Ajouter à mon abonnement</a></p>
       </div>
     </section>
 
     <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-      <h2>Ce que ça coûte</h2>
-      <!-- Le prix est celui de l'Extra, une fois, pas celui de chaque
-           training : c'est toute la logique voulue par Hugo le 2026-09-16.
-           On l'annonce donc ici, en haut, avant la liste. -->
-      <div class="produit">
-        <h3><span x-text="extra().nom"></span>
-            <span class="extra__marque">Extra</span></h3>
-        <p x-text="extra().description"></p>
-        <p><strong x-text="HF.prixTexte(extra().prix)"></strong>
-           <span class="mention">quel que soit le nombre de Small Group Training pratiqués</span></p>
-        <p class="mention">Compris dans la formule
-           <span x-html="HF.nomProduitHtml(HF.regles.formuleAvecExtras())"></span>.</p>
-        <p><a class="btn" href="../../tarifs/">Ajouter cet Extra</a></p>
-      </div>
-    </section>
-
-    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
-      <h2>Nos Small Group Training</h2>
-      <!-- Une carte par training, sans prix : le prix est sur l'Extra, plus
-           haut. Un training n'est pas un produit, c'est un cours en petit
-           groupe auquel l'Extra donne accès. -->
+      <div x-html="HF.vues.enteteSection('Nos Small Group Training', { intro: sgt().length + ' trainings, tous compris dans le même Extra.' })"></div>
+      <!-- Une carte par training, sans prix : le prix est celui de l'Extra,
+           dit une fois plus haut. Les clubs se lisent sur le planning : un
+           training apparaît dans les clubs où une séance est programmée. -->
       <div class="grille grille--cartes">
-        <!-- Toute la carte est cliquable, et un bouton le montre (Q47,
-             revue par Hugo le 2026-10-23). -->
         <template x-for="co in sgt()" :key="co.id">
           <div class="produit produit--lien">
             <h3><a :href="HF.lienCours(co, '../../')" x-text="co.nom"></a></h3>
@@ -68,23 +52,23 @@
           </div>
         </template>
       </div>
-      <p class="mention" style="margin-top:12px">
-
-        Les clubs se lisent sur le planning : un training apparaît ici dans les
-        clubs où une séance est programmée.
-      </p>
     </section>
 
-    <section>
-      <p><a class="btn" href="../../tarifs/#extras">Voir les Extras et leurs prix</a></p>
+    <section data-spec="B.3 &gt; Sport &gt; Small Group Training (hub)">
+      <h2>Comment ça marche</h2>
+      <div class="grille grille--3">
+        <template x-for="b in principe" :key="b.titre">
+          <div class="colonne"><h3 x-text="b.titre"></h3><p x-text="b.texte"></p></div>
+        </template>
+      </div>
     </section>
 
     <div x-html="HF.vues.ctaEssai('../../', 'B.3 > Sport > Small Group Training (hub)')"></div>
   </main>
   <div x-html="HF.vues.pied('../../')"></div>
 </div>
-<script src="../../data/data.js?v=2026-12-11q"></script>
-<script src="../../assets/components.js?v=2026-12-11q"></script>
+<script src="../../data/data.js?v=2026-12-11r"></script>
+<script src="../../assets/components.js?v=2026-12-11r"></script>
 <script>
 document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
@@ -98,6 +82,9 @@ document.addEventListener('alpine:init', function () {
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); },
       sgt: function () { return HF.regles.smallGroupTrainings(); },
       extra: function () { return HF.regles.extraDesSgt(); },
+      /* Prix lus sur l'Extra (le 12 mois en total annuel), jamais écrits ici. */
+      prixAn: function () { var e = this.extra(); return e ? HF.prixTexte(HF.regles.prixExtra(e, '12mois').total) : ''; },
+      prixMois: function () { var e = this.extra(); return e ? HF.prixTexte(HF.regles.prixExtra(e, 'sans').valeur) : ''; },
       clubsDe: function (co) {
         return HF.regles.clubsDuCours(co.id).map(function (c) { return c.nom; }).join(', ');
       }
@@ -105,6 +92,6 @@ document.addEventListener('alpine:init', function () {
   });
 });
 </script>
-<script defer src="../../assets/alpine.min.js?v=2026-12-11q"></script>
+<script defer src="../../assets/alpine.min.js?v=2026-12-11r"></script>
 </body>
 </html>

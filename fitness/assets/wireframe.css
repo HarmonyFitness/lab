@@ -2928,3 +2928,13 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .grille--tarifs .produit__bas { padding-top: var(--e-4); }
 .produit__espaces { color: var(--ink-muted); }
 .produit__total-fort { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+/* Small Group Training (2026-12-11) : le prix une fois, dans le hero, en
+   bloc sous le sous-titre ; la liste vient juste après. */
+.sgt-hero__sous-titre { font-size: var(--t-4); margin: var(--e-2) 0 0; }
+.sgt-prix { margin-top: var(--e-5); padding: var(--e-4) var(--e-5); max-width: 760px;
+  background: var(--surface-tint); border: 1px solid var(--line-bloc); border-radius: var(--rayon); }
+.sgt-prix__ligne { margin: 0 0 var(--e-1); font-size: var(--t-3); }
+.sgt-prix__ligne .extra__marque { margin-right: 6px; vertical-align: 2px; }
+.sgt-prix .btn { margin-top: var(--e-3); }
+.sgt-prix__ligne strong { white-space: nowrap; }
