@@ -1796,7 +1796,9 @@ Object.assign(window.HF.vues, (function () {
            fil : par mois, puis en une fois. En clair, pas dans un point
            d'info : c'est une condition sur le prix affiché. */
         : (etat.engagement === '12mois' && D.referentiels.paiementFractionne
-          ? esc(D.referentiels.paiementFractionne.mention).replace('{total}', prixTexte(total))
+          /* Le total en une fois est un vrai prix à payer : en gras, en
+             noir, pas noyé dans la phrase grise (Hugo, 2026-12-11). */
+          ? esc(D.referentiels.paiementFractionne.mention).replace('{total}', '<strong class="produit__total-fort">' + prixTexte(total) + '</strong>')
           : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total));
       bas =
         blocPrix(pr, '/ mois') +

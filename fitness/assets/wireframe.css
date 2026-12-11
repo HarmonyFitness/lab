@@ -2927,3 +2927,4 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 .grille--tarifs .produit__inclus li { padding: 3px 0; }
 .grille--tarifs .produit__bas { padding-top: var(--e-4); }
 .produit__espaces { color: var(--ink-muted); }
+.produit__total-fort { color: var(--ink); font-weight: 600; white-space: nowrap; }
