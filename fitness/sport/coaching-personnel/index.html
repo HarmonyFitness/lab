@@ -19,69 +19,25 @@
     <!-- ================================================== BLOC 1 -->
     <div x-html="HF.blocs.hero(hero)"></div>
 
-    <!-- Le récit de la page (Hugo, 2026-12-11) : pourquoi l'accompagnement
-         compte (l'esprit Harmony), comment il marche (un programme dans
-         l'application, l'autonomie, des points dans l'année), ce que
-         l'abonnement comprend, puis les programmes. Uniquement des blocs. -->
-    <!-- ================================================== BLOC 2 -->
-    <!-- Le comment d'abord, en images ; l'application mise en avant ; le
-         pourquoi en trois points courts ; ce que l'abonnement comprend en
-         chiffres (Hugo, 2026-12-11 : « trop de texte, pas assez visuel »). -->
+    <!-- Ordre revu après la critique visiteur (Hugo, 2026-12-11, « ok pour
+         tout ») : la réalité du service dès le haut (compris dans
+         l'abonnement, combien de rendez-vous), le comment en images,
+         l'application une seule fois, puis la preuve (témoignages) avant
+         les coachs. Plus de tableau de programmes vide ni de « pourquoi »
+         générique. -->
+    <div x-html="HF.blocs.chiffres(inclus())"></div>
     <div x-html="HF.blocs.etapes(etapes)"></div>
     <div x-html="HF.blocs.textePhoto(appli)"></div>
-    <div x-html="HF.blocs.colonnes(pourquoi)"></div>
-    <div x-html="HF.blocs.chiffres(inclus())"></div>
+    <div x-html="HF.blocs.temoignages({ titre: 'Leurs résultats', spec: 'B.3 > Page Coaching personnel > 6', mention: 'Accord écrit du membre avant publication.' })"></div>
 
-    <!-- ================================================== BLOC 3 -->
-    <section data-spec="B.3 &gt; Page Coaching personnel &gt; 3">
-      <h2>Des programmes selon votre objectif</h2>
-      <p class="mention">Rangés selon les 6 objectifs des cours collectifs, pour
-         garder le même vocabulaire sur toute la branche Sport. Liste à fournir
-         par Harmony.</p>
-      <table class="tableau tableau-large">
-        <thead><tr><th>Programme</th><th>Durée</th><th>Rythme</th><th>Pour qui</th></tr></thead>
-        <tbody>
-          <template x-for="o in HF.data.referentiels.objectifs" :key="o.id">
-            <tr>
-              <td x-text="o.nom"></td>
-              <td>[durée]</td>
-              <td>[rythme]</td>
-              <td>[pour qui]</td>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ================================================== BLOC 5 -->
+    <!-- ================================================== Coachs -->
+    <!-- Sans filtres : quatre coachs se lisent d'un coup d'œil. -->
     <section data-spec="B.3 &gt; Page Coaching personnel &gt; 5">
-      <h2>Les coachs</h2>
-      <div class="filtres">
-        <label>Club
-          <select x-model="filtreClub">
-            <option value="">Tous les clubs</option>
-            <template x-for="c in HF.data.clubs" :key="c.id">
-              <option :value="c.id" x-text="c.nom"></option>
-            </template>
-          </select>
-        </label>
-        <label>Spécialité
-          <select x-model="filtreBadge">
-            <option value="">Toutes les spécialités</option>
-            <template x-for="b in badges()" :key="b">
-              <option :value="b" x-text="b"></option>
-            </template>
-          </select>
-        </label>
-      </div>
+      <div x-html="HF.vues.enteteSection('Les coachs', { intro: 'Ils vous suivent dans nos clubs. Vous pouvez demander à changer de coach à tout moment.' })"></div>
       <div x-html="HF.vues.grilleCoachs(coachs(), etat)"></div>
-      <p class="mention" x-show="coachs().length === 0">
-        Aucun coach personnel ne correspond à ces filtres.
-      </p>
     </section>
 
     <!-- ================================================== BLOC 6 -->
-    <div x-html="HF.blocs.temoignages({ titre: 'Leurs résultats', spec: 'B.3 > Page Coaching personnel > 6', mention: 'Accord écrit du membre avant publication.' })"></div>
 
     <!-- ================================================== BLOC 7 -->
     <div x-html="HF.blocs.faq({ titre: 'Questions sur le coaching', spec: 'B.3 > Page Coaching personnel > 7', items: faqCoaching }, etat)"></div>
@@ -98,29 +54,21 @@ document.addEventListener('alpine:init', function () {
   Alpine.data('page', function () {
     return {
       etat: HF.etatInitial(),
-      hero: { titre: 'Coaching personnel : un coach à vos côtés', variante: 'lieu',
+      hero: { titre: 'Coaching personnel compris dans votre abonnement', variante: 'lieu',
         spec: 'B.3 > Page Coaching personnel > 1', photo: 'Photo : un coach corrige un mouvement pendant une séance',
-        texte: "Votre coach construit votre programme, vous l'avez toujours avec vous dans l'application, et il fait le point avec vous plusieurs fois dans l'année.",
+        texte: "Un programme sur mesure et un coach qui vous suit : un bilan pour commencer, votre programme dans l'application, puis des rendez-vous dans l'année.",
         corps: '<p class="mention">' + HF.vues.ligneInclusion('coaching', { prefixe: 'Des séances incluses' }) + '</p>',
-        actions: [{ libelle: 'Voir les formules', href: '../../tarifs/' }, { libelle: "Demander une séance d'essai", href: '../../seance-essai/', secondaire: true }] },
+        actions: [{ libelle: "Demander une séance d'essai", href: '../../seance-essai/' }, { libelle: 'Voir les formules', href: '../../tarifs/', secondaire: true }] },
       etapes: { titre: 'Comment ça marche', spec: 'B.3 > Page Coaching personnel > 2', items: [
         { titre: 'Un bilan avec votre coach', texte: 'Vos objectifs, votre niveau, vos disponibilités.', photo: 'Photo : bilan avec un coach' },
-        { titre: 'Votre programme dans l\'application', texte: 'Les bons exercices, les bonnes charges, un rythme tenable.', photo: 'Photo : le coach montre le programme sur le téléphone' },
-        { titre: 'Vous vous entraînez en autonomie', texte: 'Quand vous voulez, l\'application vous guide.', photo: 'Photo : un membre suit son programme sur le plateau' },
-        { titre: 'Des points dans l\'année', texte: 'Votre coach corrige, ajuste et fixe la suite.', photo: 'Photo : un point de suivi avec le coach' }
+        { titre: 'Un programme fait pour vous', texte: 'Les bons exercices, les bonnes charges, un rythme tenable.', photo: 'Photo : le coach explique le programme' },
+        { titre: 'Vous vous entraînez à votre rythme', texte: 'Quand vous voulez, en suivant votre programme.', photo: 'Photo : un membre s\'entraîne sur le plateau' },
+        { titre: 'Des rendez-vous dans l\'année', texte: 'Votre coach corrige, ajuste et fixe la suite.', photo: 'Photo : un rendez-vous de suivi avec le coach' }
       ] },
       appli: { titre: 'Votre programme toujours avec vous', spec: 'B.3 > Page Coaching personnel > 4', encadre: true,
         texte: "Entre deux rendez-vous, vous n'êtes pas seul : l'application de suivi vous dit quoi faire, et comment.",
         puces: ['votre programme, séance par séance ;', 'les exercices expliqués en vidéo ;', 'vos charges et vos progrès, d\'une séance à l\'autre.'],
         photo: "Illustration : l'application de suivi sur un téléphone" },
-      pourquoi: { titre: 'Pourquoi être accompagné change tout', spec: 'B.3 > Page Coaching personnel > 2',
-        intro: 'Quel que soit votre objectif : perdre du poids, gagner en force, soulager votre dos ou reprendre le sport.',
-        items: [
-          { titre: 'Vous progressez', texte: 'Un programme fait pour vous, qui évolue avec vous.' },
-          { titre: 'Vous ne vous blessez pas', texte: 'Votre coach vérifie vos mouvements et ajuste les charges.' },
-          { titre: 'Vous tenez dans la durée', texte: 'Des rendez-vous dans l\'année et un objectif clair.' }
-        ],
-        mention: "Accompagner ses membres, c'est l'esprit Harmony : c'est pour cela que des séances de coaching sont comprises dans nos formules." },
       /* Les séances par an, lues sur les formules, en chiffres clés. */
       inclus: function () {
         var g = [];
@@ -130,33 +78,18 @@ document.addEventListener('alpine:init', function () {
             var x = g.filter(function (y) { return y.valeur === p.inclus.coaching; })[0];
             if (x) x.noms.push(p.nom); else g.push({ valeur: p.inclus.coaching, noms: [p.nom] });
           });
-        return { titre: 'Ce que comprend votre abonnement', spec: 'B.3 > Page Coaching personnel > 2',
+        return { titre: 'Vos rendez-vous avec un coach', spec: 'B.3 > Page Coaching personnel > 2',
+          intro: "Accompagner ses membres, c'est l'esprit Harmony : ces séances sont comprises dans votre formule.",
           items: g.map(function (x) {
             return { valeur: x.valeur.replace(/ séances?$/, ''), libelle: 'séances par an avec ' + x.noms.join(' et ') };
           }),
           pied: { texte: 'Envie de plus ? Des séances supplémentaires en Extra, sur demande à l\'accueil. La formule Gym ne comprend pas de coaching.' } };
       },
-      filtreClub: '',
-      filtreBadge: '',
       /* B.3 > Page Coaching personnel > 7 : combien de séances incluses,
          comment les réserver, changer de coach, séances en plus, formule Gym. */
       faqCoaching: HF.regles.faqTheme('coaching'),
       init: function () { HF.brancher(this.$el, this.etat); HF.brancherSelecteur(this.$el, this.etat); },
-      badges: function () {
-        var vus = [];
-        HF.regles.coachsPersonnels().forEach(function (k) {
-          k.badges.forEach(function (b) { if (vus.indexOf(b) === -1) vus.push(b); });
-        });
-        return vus.sort();
-      },
-      coachs: function () {
-        var cl = this.filtreClub, bg = this.filtreBadge;
-        return HF.regles.coachsPersonnels().filter(function (k) {
-          if (cl && k.lieux.indexOf(cl) === -1) return false;
-          if (bg && k.badges.indexOf(bg) === -1) return false;
-          return true;
-        });
-      }
+      coachs: function () { return HF.regles.coachsPersonnels(); }
     };
   });
 });

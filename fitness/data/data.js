@@ -398,6 +398,7 @@ window.DATA = {
     { theme: 'cours', q: 'Faut-il réserver ?', r: "Oui, les places sont limitées. Réservez votre cours dans l'application." },
     { theme: 'cours', q: 'Faut-il un niveau particulier ?', r: "Non. Le coach propose des variantes plus simples ou plus intenses : prenez celle qui vous convient." },
     { theme: 'cours', q: 'Que faut-il apporter ?', r: "Une tenue de sport, des chaussures propres, une serviette et une bouteille d'eau. Le matériel du cours est fourni." },
+    { theme: 'coaching', q: 'Je suis déjà membre : comment demander mon bilan ?', r: "À l'accueil de votre club ou dans l'application. Votre coach vous propose un créneau." },
     { theme: 'coaching', q: 'Combien de séances sont incluses ?', r: "{seancesCoaching}. Elles servent au bilan de départ puis aux points de suivi, pour faire évoluer votre programme." },
     { theme: 'coaching', q: 'Comment réserver une séance ?', r: "À l'accueil de votre club ou dans l'application, selon les disponibilités de votre coach." },
     { theme: 'coaching', q: 'Puis-je changer de coach ?', r: "Oui. Dites-le à l'accueil de votre club, l'équipe vous propose un autre coach." },

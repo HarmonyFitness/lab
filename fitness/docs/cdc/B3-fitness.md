@@ -362,16 +362,18 @@ Rien ne se vend en ligne ici : les séances incluses font partie des formules, l
 
 Le message (Hugo, 2026-12-11) : un programme fait pour vous, disponible dans une application ; vous vous entraînez en autonomie ; votre coach fait des points avec vous dans l'année. Être accompagné dans le programme et dans l'exécution est ce qui fait atteindre ses objectifs, quels qu'ils soient, et c'est l'esprit Harmony d'accompagner ses membres. Page montée uniquement avec les blocs de l'Annexe A (A.6).
 
-1. **Hero** (photo à droite) : « Coaching personnel : un coach à vos côtés », une phrase qui dit programme + application + points dans l'année, ligne « Des séances incluses dès la formule Essential », « Voir les formules » et « Demander une séance d'essai »
-2. **Comment ça marche** d'abord (Étapes avec photos, en ligne) : bilan avec le coach, programme dans l'application, entraînement en autonomie, points dans l'année. Une phrase courte par étape (Hugo, 2026-12-11 : « trop de texte, pas assez visuel », le comment avant le pourquoi)
-3. **Votre programme toujours avec vous** (Texte et photo encadré : bande bleu pâle, titre centré, photo à gauche, texte à droite) : l'application de suivi, sans nom ni captures
-4. **Pourquoi être accompagné change tout** (Colonnes, 3 points courts : vous progressez, vous ne vous blessez pas, vous tenez dans la durée), mention « Accompagner ses membres, c'est l'esprit Harmony »
-5. **Ce que comprend votre abonnement** (Chiffres clés) : séances par an lues sur les formules (4 Essential, 6 Premium) ; pied : séances en plus en Extra, pas de coaching dans Gym
-6. **Des programmes selon votre objectif**, rangés par les 6 objectifs (liste à fournir par Harmony)
-7. **Les coachs** : grille filtrable par club et spécialité
-8. **Témoignages**, avec un résultat concret et l'accord écrit du membre
-9. **FAQ** : séances incluses, réservation, changer de coach, séances en plus, formule Gym
-10. **CTA final** : essai
+Revue « visiteur » du 2026-12-11 (validée par Hugo) : dire la réalité du service dès le haut (un programme sur mesure, des rendez-vous dans l'année, compris dans l'abonnement), pour ne pas laisser croire à un coach privé à chaque séance.
+
+1. **Hero** (photo à droite) : « Coaching personnel compris dans votre abonnement », « Un programme sur mesure et un coach qui vous suit : un bilan pour commencer, votre programme dans l'application, puis des rendez-vous dans l'année. », ligne « Des séances incluses dès la formule Essential », « Demander une séance d'essai » en principal, « Voir les formules » en secondaire
+2. **Vos rendez-vous avec un coach** (Chiffres clés) : séances par an lues sur les formules (4 Essential, 6 Premium) ; intro « Accompagner ses membres, c'est l'esprit Harmony » ; pied : séances en plus en Extra, pas de coaching dans Gym
+3. **Comment ça marche** (Étapes avec photos) : bilan, programme fait pour vous, entraînement à votre rythme, rendez-vous dans l'année. L'application n'y est pas citée
+4. **Votre programme toujours avec vous** (Texte et photo encadré) : l'application, dite une seule fois sur la page
+5. **Leurs résultats** (Témoignages) : un résultat concret et l'accord écrit du membre ; la preuve remplace les arguments génériques
+6. **Les coachs** : grille sans filtres, « Vous pouvez demander à changer de coach »
+7. **FAQ**, en tête « Je suis déjà membre : comment demander mon bilan ? »
+8. **CTA final** : essai
+
+Retirés : le tableau des programmes par objectif (vide, et « programme » y voulait dire autre chose que le programme sur mesure), le bloc « Pourquoi » en trois colonnes.
 
 ## Cours collectifs : périmètre et pages retenues
 
