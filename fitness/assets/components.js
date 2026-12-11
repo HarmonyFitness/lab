@@ -1787,7 +1787,14 @@ Object.assign(window.HF.vues, (function () {
            est celui où l'on bascule (Hugo, 2026-12-11). */
         ? '<button type="button" class="produit__vers12" data-act="engagement" data-id="12mois">' +
           'Passer à 12 mois : ' + prixTexte(pr12.valeur) + ' / mois</button>'
-        : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total);
+        : 'Total ' + esc(H.engagement(etat.engagement).nom.toLowerCase()) + ' : ' + prixTexte(total) +
+          /* 12 fois sans frais par HeyLight, sous réserve d'acceptation
+             (Hugo, 2026-12-11) : dit dans un point d'info, la carte ne
+             grandit pas. */
+          (etat.engagement === '12mois' && D.referentiels.paiementFractionne
+            ? '<span class="infobulle"><button type="button" class="infobulle__point" aria-label="Modes de paiement">i</button>' +
+              '<span class="infobulle__contenu" role="note">' + esc(D.referentiels.paiementFractionne.mention) + '</span></span>'
+            : '');
       bas =
         blocPrix(pr, '/ mois') +
         '<div class="produit__total">' + ligneTotal + '</div>';

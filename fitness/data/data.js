@@ -77,6 +77,15 @@ window.DATA = {
       { id: 'sans',   nom: 'Sans engagement' }
     ],
 
+    /* Paiement en plusieurs fois du 12 mois (Hugo, 2026-12-11) : par
+       HeyLight, sous réserve d'acceptation. Le prix par mois affiché reste
+       le total / 12 ; la mention le dit sur la carte, dans un point d'info. */
+    paiementFractionne: {
+      partenaire: 'HeyLight',
+      fois: 12,
+      mention: "Payable en une fois, ou en 12 fois sans frais avec HeyLight, sous réserve d'acceptation."
+    },
+
     /* B.3 > Page Tarifs > trame > 4 : "plateau fitness, cours collectifs,
        aqua, séances de coaching". Les 3 cartes formule affichent ces 4
        lignes, dans cet ordre, avec "Non inclus" quand c'est le cas (Q4). */
@@ -1507,7 +1516,7 @@ window.DATA.campagnesLanding = [
       { q: 'Quelle différence entre Essential et Premium ?', r: '888 Essential : 12 mois dans 7 clubs. 888 Premium : 8 mois dans les 10 clubs, avec les espaces aquatiques et le linge.' },
       { q: "Puis-je prendre le 888 Premium si mon club n'est pas un club Premium ?", r: "Oui. Le 888 Premium vous ouvre les 10 clubs Harmony, votre club actuel compris. L'occasion de découvrir les espaces aquatiques et plus de cours collectifs." },
       { q: 'Quand démarre mon abonnement ?', r: "Quand vous le souhaitez : vous choisissez votre date de début, entre le jour de votre achat et le 31 décembre 2026." },
-      { q: 'Comment fonctionne HeyLight ?', r: 'Vous payez en 12x (Essential) ou 6x (Premium) sans frais. La demande se fait au moment du paiement.' },
+      { q: 'Comment fonctionne HeyLight ?', r: "Vous payez en 12x (Essential) ou 6x (Premium) sans frais, sous réserve d'acceptation par HeyLight. La demande se fait au moment du paiement." },
       { q: 'Je suis déjà membre, je peux en profiter ?', r: "Oui, si votre abonnement actuel est sans engagement : c'est l'occasion de passer à une formule avec engagement, au prix Black Friday." }
     ]
   },
@@ -1537,7 +1546,7 @@ window.DATA.campagnesLanding = [
     final: { titre: "L'offre de rentrée se termine bientôt", photo: 'Photo : un cours collectif en club' },
     faq: [
       { q: "L'offre s'applique-t-elle au renouvellement ?", r: 'Oui pour Essential : votre renouvellement passe automatiquement au tarif de rentrée.' },
-      { q: 'Puis-je payer en plusieurs fois ?', r: 'Oui, en 12 mensualités sans frais avec HeyLight.' }
+      { q: 'Puis-je payer en plusieurs fois ?', r: "Oui, en 12 mensualités sans frais avec HeyLight, sous réserve d'acceptation." }
     ]
   },
   {
