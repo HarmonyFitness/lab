@@ -3046,3 +3046,18 @@ p.indispo:has(.lien-texte) .lien-texte { color: var(--ink); }
 @media (min-width: 801px) { .texte-photo-encadre__ligne:has(.telephone) { grid-template-columns: auto minmax(0, 46ch); justify-content: center; gap: var(--e-7); } }
 .texte-photo-encadre__photo .telephone { margin: 0; }
 @media (max-width: 800px) { .texte-photo-encadre__photo .telephone { margin: 0 auto; } }
+/* Téléphone plus grand, coupé par le bas de la bande : il sort du bord
+   comme une main qui le tend (Hugo, 2026-12-11). Le texte garde la marge
+   basse de la bande. */
+.texte-photo-encadre:has(.telephone) { padding-bottom: 0; }
+.texte-photo-encadre__ligne:has(.telephone) { align-items: end; }
+.texte-photo-encadre__photo:has(.telephone) { height: 440px; overflow: hidden; }
+.texte-photo-encadre__photo .telephone { width: 280px; border-radius: 44px 44px 0 0; padding-bottom: 0;
+  box-shadow: none; }
+.texte-photo-encadre__photo .telephone__ecran { border-radius: 34px 34px 0 0; align-items: center; }
+.texte-photo-encadre__ligne:has(.telephone) .texte-photo-encadre__texte { align-self: center; padding-bottom: var(--e-7); }
+@media (max-width: 800px) {
+  .texte-photo-encadre__photo:has(.telephone) { height: 320px; order: 2; }
+  .texte-photo-encadre__photo .telephone { width: 220px; }
+  .texte-photo-encadre__ligne:has(.telephone) .texte-photo-encadre__texte { padding-bottom: 0; }
+}
