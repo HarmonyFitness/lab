@@ -122,7 +122,7 @@ Une page, deux états, un gabarit. `/tarifs` : aucun club choisi. `/tarifs/[slug
 **Trame**
 
 1. **Hero** : H1 « Tarifs Harmony Fitness » (état club : « Tarifs à [club] »), sous-titre « Le prix dépend des clubs que vous voulez fréquenter. »
-2. **Choix du club référent**, dans la page (pas de pop-up, pas de géolocalisation). Ordinateur : liste par canton à gauche, carte à droite, survol synchronisé. Mobile : pastilles par canton et « Voir sur la carte » en plein écran. Une fois choisi, le bloc se replie en une ligne : « Club référent : [club] · Modifier ». Seuls les clubs dont la catégorie peut être club référent sont proposés (réglage de la catégorie dans le CMS). Les clubs Gym en sont retirés pour le moment (Hugo, 2026-12-10) : la formule Gym ne se souscrit donc plus en ligne. Les remettre est un réglage, pas un développement.
+2. **Choix du club référent**, dans la page (pas de pop-up, pas de géolocalisation). Ordinateur : liste par canton à gauche, carte à droite, survol synchronisé. Mobile : pastilles par canton et « Voir sur la carte » en plein écran. Une fois choisi, le bloc se replie en une ligne : « Club référent : [club] · Modifier ». Seuls les clubs dont la catégorie peut être club référent sont proposés (réglage de la catégorie dans le CMS). Les clubs Gym en font partie : retirés le 2026-12-10, rétablis le 2026-12-17 (Hugo). La formule Gym se souscrit depuis Pâquis, comme Essential et Premium ; le visiteur est seulement averti qu'elle n'est pas remboursée (« Non » sur la carte, « Pas remboursée par l'assurance complémentaire » dans la barre récap).
 3. **Offre du moment** : les produits promo dédiés en cartes (durée aussi visible que le prix, accès en nombre de clubs, « soit env. CHF X.– par mois »). Une promotion sur des produits existants s'annonce en une ligne (« Jusqu'au [date] : [nom] ») avec un lien vers le produit. Jamais de carte en double : un produit, une carte, un bouton.
 4. **Abonnements** : en tête, le sélecteur d'engagement (« 12 mois » en premier et présélectionné, puis « Sans engagement ») et « Votre tarif » (Adulte par défaut). Puis les quatre formules : Gym, Essential, Premium, Premium Platinum. Sous les formules, une ligne sur le remboursement par l'assurance (voir plus bas). Puis les **Extras** du club, bouton « Ajouter » ; ceux qui se vendent en club affichent « Sur demande en club », sans prix ni bouton, en bas de liste.
 5. **Carnets d'entrées** : 5 et 10 entrées dans chacune des trois catégories (6 carnets), avec leur durée de validité. Prix ramené à l'entrée. « Acheter ce carnet ». Pas de cartes cadeaux.
@@ -173,7 +173,7 @@ Pas de montant exact, pas de prix après remboursement, pas de liste d'assurance
 - Montants et textes viennent du CMS : changer un montant met à jour le point d'info, la ligne et la FAQ.
 - Partout où un montant apparaît, il est donné en fourchette, « selon votre contrat ».
 - Passer de la version 2026 à 2027 dans le CMS change les textes sans toucher à la page.
-- Remettre les clubs Gym en clubs référents se fait dans le CMS, sans développement.
+- Formule Gym choisie : la barre récap affiche « Pas remboursée par l'assurance complémentaire ». Retirer une catégorie des clubs référents reste un réglage du CMS, sans développement.
 - Tout fonctionne sur mobile : le point d'info s'ouvre au doigt.
 
 **À confirmer** (laissés en variables) : la fourchette de 200 à 900 CHF ; le paiement direct en 2027 (date de démarrage, assurances concernées, lien avec Echino) ; la marche à suivre exacte (attestation dans l'espace membre ?).
