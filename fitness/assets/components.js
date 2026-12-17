@@ -2289,7 +2289,12 @@ Object.assign(window.HF.vues, (function () {
          effet (critique du 2026-10-28). */
       (extras.length ? '<span class="barre-recap__extras"> + ' + extras.length + ' Extra' +
         (extras.length > 1 ? 's' : '') + '</span>' : '') +
-      '<div class="barre-recap__detail">' + esc(detail.join(' · ')) + '</div></div>' +
+      '<div class="barre-recap__detail">' + esc(detail.join(' · ')) + '</div>' +
+      /* Formule non remboursable (Gym) : on peut la prendre, on est
+         prévenu au moment de finaliser (Hugo, 2026-12-17). */
+      (p.type === 'formule' && p.remboursable === false
+        ? '<div class="barre-recap__avertissement">Pas remboursée par l\'assurance complémentaire</div>' : '') +
+      '</div>' +
       '<div class="barre-recap__total">' + prixTexte(total) +
       (p.type === 'formule' ? ' / mois' : '') + '</div>' +
       '<button type="button" class="btn" data-act="finaliser">' + esc(libelle) + '</button>' +
@@ -3594,8 +3599,7 @@ Object.assign(window.HF, (function () {
           return '<option value="' + k + '"' + (etat.remb === k ? ' selected' : '') + '>' + k + ' · ' +
             esc(D.remboursement.versions[k].nom) + '</option>';
         }).join('') + '</select></span>' +
-        '<span class="wf-champ"><label><input type="checkbox" data-etat="gymReferent"' +
-        (etat.gymReferent ? ' checked' : '') + '> Gym référent</label></span>' : '') +
+        '' : '') +
       (url ? '<span class="wf-champ"><label>URL</label><code>' + esc(url) + '</code></span>' : '') +
       '<span class="wf-champ" style="margin-left:auto"><a href="' + (o.base || '') + 'sommaire/">Sommaire du lab</a></span>' +
       '</div></div>';

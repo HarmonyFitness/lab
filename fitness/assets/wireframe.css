@@ -3124,3 +3124,5 @@ body.popin-ouverte { overflow: hidden; }
   .popin__texte { margin-bottom: var(--e-3); font-size: var(--t-1); }
   .popin__non { margin-top: 4px; }
 }
+/* Barre récap : avertissement formule non remboursable (Hugo, 2026-12-17). */
+.barre-recap__avertissement { margin-top: 2px; font-size: var(--t-1); color: rgba(255, 255, 255, .8); }

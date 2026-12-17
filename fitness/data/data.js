@@ -190,12 +190,12 @@ window.DATA = {
   categories: [
     {
       id: 'gym',
-      /* Club référent possible ou non pour les produits Fitness (champ CMS,
-         Hugo, 2026-12-10). Les clubs Gym sont retirés des clubs référents
-         pour le moment : la formule Gym n'est pas remboursée par les
-         assurances, un prospect qui la prend pour payer moins peut payer
-         plus au final. Remettre true suffit à les rendre à nouveau. */
-      referent: false,
+      /* Club référent possible ou non (champ CMS). Retiré le 2026-12-10,
+         rétabli le 2026-12-17 (Hugo) : on peut prendre la formule Gym, et
+         Essential ou Premium depuis Pâquis. Le visiteur est seulement
+         averti que Gym n'est pas remboursée par l'assurance (ligne
+         « Non » sur la carte, avertissement dans la barre récap). */
+      referent: true,
       /* Ce que la catégorie ouvre, en version courte : pastille longue
          (hero de la page club, choix du club). À valider par Harmony. */
       ouvre: 'plateau fitness en autonomie, 7 jours sur 7',
